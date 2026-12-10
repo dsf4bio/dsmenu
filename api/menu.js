@@ -5,6 +5,7 @@
 // sta in questo repository: si modifica solo dal gestionale.
 //   /<slug>               menu pubblicato (in cache ~1 minuto)
 //   /anteprima/<token>    anteprima di una bozza (link segreto, mai in cache)
+//   /prova/<codice>       anteprima preparata da Lia per un locale, con "Attiva la prova"
 // =====================================================================
 import fs from 'node:fs';
 import path from 'node:path';
@@ -457,9 +458,127 @@ function structuredData(r, url) {
   return `<script type="application/ld+json">${json(ld)}</script>\n`;
 }
 
-function render(r, { preview = false } = {}) {
+// ---------- scritte fisse dei temi nella lingua del menu (fr, en) ----------
+// Si traducono nel TEMA prima di inserire i piatti (i nomi dei piatti non si toccano).
+const UI_TR = [
+  ['Per informazioni su allergeni e intolleranze chiedi al personale di sala. I piatti possono contenere tracce di altri allergeni.',
+    'Pour toute information sur les allergènes et intolérances, demandez au personnel de salle. Les plats peuvent contenir des traces d’autres allergènes.',
+    'For information on allergens and intolerances, please ask our staff. Dishes may contain traces of other allergens.'],
+  ['Per informazioni su allergeni e intolleranze chiedi al personale.', 'Pour toute information sur les allergènes et intolérances, demandez au personnel.',
+    'For information on allergens and intolerances, please ask our staff.'],
+  ['I piatti possono contenere tracce di altri allergeni.', 'Les plats peuvent contenir des traces d’autres allergènes.', 'Dishes may contain traces of other allergens.'],
+  ["Tocca un'esigenza per vedere solo i piatti adatti. Per allergie gravi chiedi sempre conferma al personale.",
+    'Touchez un besoin pour ne voir que les plats adaptés. En cas d’allergie grave, demandez toujours confirmation au personnel.',
+    'Tap a need to see only suitable dishes. For serious allergies, always check with our staff.'],
+  ["In questa sezione non ci sono piatti adatti. Prova un\\'altra categoria o chiedi al personale.",
+    'Aucun plat adapté dans cette section. Essayez une autre catégorie ou demandez au personnel.',
+    'No suitable dishes in this section. Try another category or ask our staff.'],
+  ['Menu del giorno · primo, secondo, contorno, acqua e caffè', 'Menu du jour · entrée, plat, accompagnement, eau et café', 'Set menu · starter, main, side, water and coffee'],
+  ["Pesce fresco al peso: scegli il pesce e la cottura (alla griglia, al forno, all'acqua pazza).",
+    'Poisson frais au poids : choisissez le poisson et la cuisson (grillé, au four, à la nage).',
+    'Fresh fish by weight: choose the fish and how it is cooked (grilled, baked or poached).'],
+  ['Nessun piatto entro questo livello di piccante. Alza il cursore 🌶', 'Aucun plat à ce niveau de piquant. Montez le curseur 🌶', 'No dishes at this heat level. Raise the slider 🌶'],
+  ["waiter:'Mostra questa schermata al cameriere per ordinare. Il menu non invia ordini.'",
+    "waiter:'Montrez cet écran au serveur pour commander. Le menu n’envoie pas de commandes.'", "waiter:'Show this screen to your waiter to order. This menu does not send orders.'"],
+  ["add:'Aggiungi',added:'Aggiunto!',choice:'La mia scelta'", "add:'Ajouter',added:'Ajouté !',choice:'Mon choix'", "add:'Add',added:'Added!',choice:'My choice'"],
+  ["swipe:'← scorri per cambiare categoria →'", "swipe:'← glissez pour changer de catégorie →'", "swipe:'← swipe to change category →'"],
+  ["total:'Totale indicativo'", "total:'Total indicatif'", "total:'Estimated total'"],
+  ["clear:'Svuota la lista'", "clear:'Vider la liste'", "clear:'Clear list'"],
+  ["items:'proposte'", "items:'propositions'", "items:'items'"],
+  ["LBL = ['Per niente','Delicato','Leggero','Medio','Forte','Estremo'];", "LBL = ['Pas du tout','Doux','Léger','Moyen','Fort','Extrême'];", "LBL = ['Not at all','Mild','Light','Medium','Hot','Extreme'];"],
+  ['Tutte le birre contengono glutine.', 'Toutes les bières contiennent du gluten.', 'All beers contain gluten.'],
+  ['title="Consigliato">★ consigliato', 'title="Conseillé">★ conseillé', 'title="Recommended">★ recommended'],
+  ['Cerca una pizza o un ingrediente…', 'Chercher une pizza ou un ingrédient…', 'Search for a pizza or an ingredient…'],
+  ['Legenda allergeni', 'Légende des allergènes', 'Allergen legend'],
+  ['Senza frutta a guscio', 'Sans fruits à coque', 'No tree nuts'],
+  ['Senza lattosio', 'Sans lactose', 'Lactose-free'],
+  ['Senza uova', 'Sans œufs', 'Egg-free'],
+  ["'🌱 Vegetariano'", "'🌱 Végétarien'", "'🌱 Vegetarian'"],
+  ["'🌿 Vegano'", "'🌿 Végan'", "'🌿 Vegan'"],
+  ['🌱 Vegetariano<', '🌱 Végétarien<', '🌱 Vegetarian<'],
+  ['🌿 Vegano<', '🌿 Végan<', '🌿 Vegan<'],
+  ['Piccante max', 'Piquant max', 'Max heat'],
+  ['aria-label="Piccante: ', 'aria-label="Piquant : ', 'aria-label="Heat: '],
+  ['"Categorie e piccante"', '"Catégories et piquant"', '"Categories and heat"'],
+  ['"Categorie del menu"', '"Catégories du menu"', '"Menu categories"'],
+  ['"Sezioni del menu"', '"Sections du menu"', '"Menu sections"'],
+  ['aria-label="Categorie"', 'aria-label="Catégories"', 'aria-label="Categories"'],
+  ['aria-label="Sezioni"', 'aria-label="Sections"', 'aria-label="Sections"'],
+  ['"Categoria precedente"', '"Catégorie précédente"', '"Previous category"'],
+  ['"Categoria successiva"', '"Catégorie suivante"', '"Next category"'],
+  ['"mazzo di carte"', '"jeu de cartes"', '"deck of cards"'],
+  ['👉 scorri', '👉 glissez', '👉 swipe'],
+  ['Nessun allergene dichiarato', 'Aucun allergène déclaré', 'No allergens declared'],
+  ['Nessun piatto trovato per “', 'Aucun plat trouvé pour « ', 'No dishes found for “'],
+  ['Nessuna birra di questo stile alla spina oggi.', 'Pas de bière de ce style à la pression aujourd’hui.', 'No beer of this style on tap today.'],
+  ['Non hai ancora scelto nulla. Tocca “Aggiungi” sui piatti.', 'Vous n’avez encore rien choisi. Touchez « Ajouter » sur les plats.', 'You haven’t picked anything yet. Tap “Add” on the dishes.'],
+  ['Mostra questa schermata al banco. Il menu non invia ordini.', 'Montrez cet écran au comptoir. Le menu n’envoie pas de commandes.', 'Show this screen at the counter. The menu does not send orders.'],
+  ['Tocca uno spicchio per scegliere la categoria', 'Touchez une part pour choisir la catégorie', 'Tap a slice to choose a category'],
+  [', scorri per vedere tutti i piatti', ', faites défiler pour voir tous les plats', ', scroll to see all dishes'],
+  [' · tocca un piatto per i dettagli', ' · touchez un plat pour les détails', ' · tap a dish for details'],
+  ['Torna alla pizza delle categorie', 'Retour aux catégories', 'Back to categories'],
+  ["' piatto nascosto' : ' piatti nascosti'", "' plat masqué' : ' plats masqués'", "' dish hidden' : ' dishes hidden'"],
+  ["' piatto' : ' piatti'", "' plat' : ' plats'", "' dish' : ' dishes'"],
+  ['Piatto successivo', 'Plat suivant', 'Next dish'],
+  ['Piatto precedente', 'Plat précédent', 'Previous dish'],
+  ['Consigliati dallo chef', 'Les conseils du chef', 'Chef’s picks'],
+  ['Proposta dello chef', 'Suggestion du chef', 'Chef’s suggestion'],
+  ['Oggi in lavagna ', 'Aujourd’hui à l’ardoise ', 'Today on the board '],
+  ['Cerca nel menu', 'Rechercher dans le menu', 'Search the menu'],
+  ['Senza glutine', 'Sans gluten', 'Gluten-free'],
+  ["'Togli uno'", "'Retirer un'", "'Remove one'"],
+  ["'Aggiungi uno'", "'Ajouter un'", "'Add one'"],
+  ['"in servizio"', '"en service"', '"serving now"'],
+  ['>Tutte<', '>Toutes<', '>All<'],
+  ['"Indietro"', '"Retour"', '"Back"'],
+  ["'Chiudi'", "'Fermer'", "'Close'"],
+  ['"Chiudi"', '"Fermer"', '"Close"'],
+  ['"Allergeni"', '"Allergènes"', '"Allergens"'],
+  ["'Il più scelto'", "'Le plus choisi'", "'Most popular'"],
+  ["'Novità'", "'Nouveau'", "'New'"],
+];
+const AL_NAMES = {
+  fr: { Glutine: 'Gluten', Crostacei: 'Crustacés', Uova: 'Œufs', Pesce: 'Poisson', Arachidi: 'Arachides', Soia: 'Soja', Latte: 'Lait',
+    'Frutta a guscio': 'Fruits à coque', Sedano: 'Céleri', Senape: 'Moutarde', Sesamo: 'Sésame', Solfiti: 'Sulfites', Lupini: 'Lupin', Molluschi: 'Mollusques' },
+  en: { Glutine: 'Gluten', Crostacei: 'Crustaceans', Uova: 'Eggs', Pesce: 'Fish', Arachidi: 'Peanuts', Soia: 'Soy', Latte: 'Milk',
+    'Frutta a guscio': 'Tree nuts', Sedano: 'Celery', Senape: 'Mustard', Sesamo: 'Sesame', Solfiti: 'Sulphites', Lupini: 'Lupin', Molluschi: 'Molluscs' },
+};
+// etichette dei piatti scritte da themeData/toTheme (esatte, dentro il codice della pagina)
+const TAG_TR = {
+  fr: { Piccante: 'Épicé', Consigliata: 'Conseillée', 'Il più scelto': 'Le plus choisi', 'La più chiesta': 'La plus demandée',
+    Vegetariano: 'Végétarien', Vegano: 'Végan', 'Novità': 'Nouveau', Panino: 'Sandwich' },
+  en: { Piccante: 'Spicy', Consigliata: 'Recommended', 'Il più scelto': 'Most popular', 'La più chiesta': 'Most requested',
+    Vegetariano: 'Vegetarian', Vegano: 'Vegan', 'Novità': 'New', Panino: 'Sandwich' },
+};
+const reLit = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** tema: scritte fisse in francese o inglese (prima di inserire i piatti) */
+function localizeTheme(h, lang) {
+  const col = lang === 'fr' ? 1 : lang === 'en' ? 2 : 0;
+  if (!col) return h;
+  for (const row of UI_TR) h = h.split(row[0]).join(row[col]);
+  for (const [it, tr] of Object.entries(AL_NAMES[lang])) {
+    h = h.replace(new RegExp(`(['">])${reLit(it)}(['"<])`, 'g'), `$1${tr}$2`);
+  }
+  return h;
+}
+
+/** etichette e legenda allergeni scritte dal codice (dopo l'inserimento dei piatti, solo forme esatte) */
+function localizeCode(h, lang) {
+  if (lang !== 'fr' && lang !== 'en') return h;
+  let al = AL_JS;
+  for (const [it, tr] of Object.entries(AL_NAMES[lang])) al = al.split(`'${it}'`).join(`'${tr}'`);
+  h = h.split(AL_JS).join(al);
+  for (const [it, tr] of Object.entries(TAG_TR[lang])) {
+    h = h.replace(new RegExp(`([:,\\[{]\\s*)'(🌶 |✨ )?${reLit(it)}'`, 'g'), `$1'$2${tr}'`)
+         .replace(new RegExp(`"${reLit(it)}"(?=[,\\]}])`, 'g'), `"${tr}"`);
+  }
+  return h;
+}
+
+function render(r, { preview = false, lia = null } = {}) {
   const name = THEMES.has(r.theme) ? r.theme : DEFAULT_THEME;
-  let h = theme(name);
+  let h = localizeTheme(theme(name), menuLang(r));
   const placeholders = PLACEHOLDER_THEMES.has(name);
   const { MENU, TASTING, NOTE } = placeholders ? {} : toTheme(name, r.data);
   if (hasPhotos(r.data)) h = h.replace('</head>', () => `${PHOTO_CSS}\n</head>`);
@@ -492,10 +611,10 @@ function render(r, { preview = false } = {}) {
 
   // niente componenti di vendita dei modelli dimostrativi
   h = h.replace(/<script[^>]*src="\/?assets\/trial\.js"[^>]*><\/script>\n?/g, '');
-  if (placeholders && preview) {
+  if (placeholders && preview && !lia) {
     h = h.replace(/<body([^>]*)>/, (m) => `${m}\n<div style="position:sticky;top:0;z-index:2147483000;background:#c2410c;color:#fff;text-align:center;font:600 13px/1.3 system-ui,sans-serif;padding:8px 12px">ANTEPRIMA · versione ${esc(r.version)} non ancora pubblicata</div>`);
   }
-  h = h.replace(/<div class="demo">[\s\S]*?<\/div>/, preview
+  h = h.replace(/<div class="demo">[\s\S]*?<\/div>/, preview && !lia
     ? `<div class="demo">ANTEPRIMA · versione ${esc(r.version)} non ancora pubblicata</div>` : '');
 
   if (!placeholders) h = h.replace(/<header[\s\S]*?<\/header>/, () => header(name, r));
@@ -505,7 +624,82 @@ function render(r, { preview = false } = {}) {
   h = brandHeader(name, r.info || {}, h);
   if (!preview) h = h.replace('</head>', () => `${structuredData(r, url)}</head>`);
   if (!preview) h = h.replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
+  h = localizeCode(h, menuLang(r));
+  if (lia) h = h.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);
   return h;
+}
+
+// ---------- /prova/<codice>: anteprima di Lia con "Attiva la prova" ----------
+const LIA_T = {
+  fr: { region: 'Activer votre menu', ready: 'Votre carte est prête, {name} !', sub: 'Voici votre menu digital : activez-le gratuitement pendant 30 jours, sans engagement.',
+    cta: 'Activer gratuitement 30 jours', test: 'APERÇU DE TEST', title: 'Activer mon menu digital', close: 'Fermer',
+    intro: 'Nous avons déjà tout préparé. Il ne manque que votre nom : votre menu sera en ligne tout de suite, avec ses QR codes.',
+    edit: 'modifier', address: 'Adresse', postal: 'Code postal', city: 'Ville', name: 'Votre nom', mobile: 'Portable',
+    mobileOpt: 'Portable (facultatif, pour l’assistance WhatsApp et l’avis avant la fin de l’essai)',
+    accept: 'J’accepte les {terms} et la {privacy}.', terms: 'conditions du service', privacy: 'politique de confidentialité',
+    send: 'Activer mes 30 jours gratuits', sending: 'Activation…', open: 'Voir mon menu en ligne',
+    doneTitle: 'C’est fait ! 🎉', doneText: 'Votre menu est en ligne. Vous allez recevoir par email votre fiche client puis vos QR codes à imprimer.',
+    errors: { need_name: 'Indiquez votre nom.', need_mobile: 'Indiquez un numéro de téléphone.', need_accept: 'Acceptez les conditions pour continuer.',
+      need_address: 'Complétez l’adresse du restaurant.', exists: 'Un compte existe déjà avec cette adresse email : répondez simplement à notre message.',
+      expired: 'Cet aperçu n’est plus disponible.', busy: 'Trop d’essais : réessayez dans une heure.', test_email: 'Aperçu de test : adresse de test non configurée.',
+      network: 'Connexion impossible. Réessayez.', invalid: 'Activation impossible pour le moment. Réessayez ou répondez à notre message.' },
+    expiredTitle: 'Aperçu expiré', expiredText: 'Cet aperçu n’est plus disponible. Répondez à notre message pour en recevoir un nouveau.' },
+  en: { region: 'Activate your menu', ready: 'Your menu is ready, {name}!', sub: 'This is your digital menu: activate it free for 30 days, no commitment.',
+    cta: 'Activate free for 30 days', test: 'TEST PREVIEW', title: 'Activate my digital menu', close: 'Close',
+    intro: 'Everything is ready. We only need your name: your menu goes live right away, with its QR codes.',
+    edit: 'edit', address: 'Address', postal: 'Postcode / Eircode', city: 'Town', name: 'Your name', mobile: 'Mobile',
+    mobileOpt: 'Mobile (optional, for WhatsApp support and a reminder before the trial ends)',
+    accept: 'I accept the {terms} and the {privacy}.', terms: 'terms of service', privacy: 'privacy policy',
+    send: 'Activate my 30 free days', sending: 'Activating…', open: 'See my live menu',
+    doneTitle: 'All done! 🎉', doneText: 'Your menu is live. You will receive your customer sheet by email, then your QR codes to print.',
+    errors: { need_name: 'Please enter your name.', need_mobile: 'Please enter a phone number.', need_accept: 'Please accept the terms to continue.',
+      need_address: 'Please complete the restaurant address.', exists: 'An account already exists with this email: just reply to our message.',
+      expired: 'This preview is no longer available.', busy: 'Too many attempts: try again in an hour.', test_email: 'Test preview: test address not set.',
+      network: 'Connection failed. Please try again.', invalid: 'Activation not possible right now. Try again or reply to our message.' },
+    expiredTitle: 'Preview expired', expiredText: 'This preview is no longer available. Reply to our message to get a new one.' },
+  it: { region: 'Attiva il tuo menu', ready: 'Il tuo menu è pronto, {name}!', sub: 'Ecco il tuo menu digitale: attivalo gratis per 30 giorni, senza impegno.',
+    cta: 'Attiva gratis 30 giorni', test: 'ANTEPRIMA DI PROVA', title: 'Attiva il mio menu digitale', close: 'Chiudi',
+    intro: 'Abbiamo già preparato tutto. Manca solo il tuo nome: il menu va online subito, con i suoi QR code.',
+    edit: 'modifica', address: 'Indirizzo', postal: 'CAP', city: 'Città', name: 'Il tuo nome', mobile: 'Cellulare',
+    mobileOpt: 'Cellulare (facoltativo, per l’assistenza WhatsApp e l’avviso prima della fine della prova)',
+    accept: 'Accetto le {terms} e la {privacy}.', terms: 'condizioni del servizio', privacy: 'privacy',
+    send: 'Attiva i miei 30 giorni gratis', sending: 'Attivo…', open: 'Vedi il mio menu online',
+    doneTitle: 'Fatto! 🎉', doneText: 'Il tuo menu è online. Riceverai via email la scheda cliente e poi i QR code da stampare.',
+    errors: { need_name: 'Scrivi il tuo nome.', need_mobile: 'Scrivi un numero di telefono.', need_accept: 'Accetta le condizioni per continuare.',
+      need_address: 'Completa l’indirizzo del locale.', exists: 'Esiste già un account con questa email: rispondi al nostro messaggio.',
+      expired: 'Questa anteprima non è più disponibile.', busy: 'Troppi tentativi: riprova tra un’ora.', test_email: 'Anteprima di prova: indirizzo di prova non impostato.',
+      network: 'Connessione non riuscita. Riprova.', invalid: 'Attivazione non riuscita. Riprova o rispondi al nostro messaggio.' },
+    expiredTitle: 'Anteprima scaduta', expiredText: 'Questa anteprima non è più disponibile. Rispondi al nostro messaggio per riceverne una nuova.' },
+};
+const liaLang = (l) => (LIA_T[l] ? l : 'en');
+
+const LIA_CSS = `<style>
+#lia-bar{position:sticky;top:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:10px 14px;
+  background:#111827;color:#fff;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);text-align:left}
+#lia-bar .lia-bar-txt{max-width:640px}#lia-bar .lia-bar-txt span{opacity:.85}
+#lia-bar button,#lia-modal .lia-btn,#lia-send{background:#00d1b2;color:#03201c;border:0;border-radius:999px;padding:10px 18px;font:700 15px/1.2 inherit;cursor:pointer;text-decoration:none;display:inline-block}
+#lia-bar .lia-test{width:100%;text-align:center;font:700 11px/1 inherit;letter-spacing:.08em;color:#fbbf24}
+@media (max-width:600px){#lia-bar{padding:8px 10px;gap:6px 10px;font-size:14px}#lia-bar .lia-bar-txt span{display:none}#lia-bar button{padding:8px 14px;font-size:14px}}
+#lia-modal{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#lia-modal[hidden]{display:none}
+#lia-modal .lia-box{position:relative;background:#fff;color:#1f2937;border-radius:18px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left}
+#lia-modal h2{margin:0 0 6px;font-size:1.3rem}#lia-modal .lia-p{margin:0 0 12px;color:#4b5563}
+#lia-modal .lia-x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#6b7280}
+#lia-modal .lia-sum{background:#f3f4f6;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+#lia-modal .lia-link{background:none;border:0;color:#0f766e;text-decoration:underline;padding:0;margin-top:4px;cursor:pointer;font:inherit}
+#lia-modal label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+#lia-modal input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font:inherit}
+#lia-modal .lia-row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+#lia-modal .lia-ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:14px 0}#lia-modal .lia-ck a{color:#0f766e}
+#lia-modal .lia-err{color:#b91c1c;margin:0 0 10px}#lia-send{width:100%;margin-top:4px}#lia-send[disabled]{opacity:.6}
+</style>`;
+
+function liaScript(r, lia) {
+  const lang = liaLang(r.lang);
+  const site = lang === 'it' ? 'https://dsfabio.com/' : `https://dsfabio.com/${lang}/`;
+  const data = { t: LIA_T[lang], name: r.name, lead: r.lead || {}, test: !!r.test, token: lia.token, sb: SUPABASE_URL, key: SUPABASE_KEY,
+    terms: `${site}privacy#terms`, privacy: `${site}privacy` };
+  return `<script>window.__LIA = ${json(data)};</script>\n<script src="/assets/lia-prova.js" defer></script>\n`;
 }
 
 // ---------- menu in pausa (abbonamento sospeso) ----------
@@ -694,9 +888,25 @@ export default async function handler(req, res) {
   const q = new URL(req.url, 'http://x').searchParams;
   const slug = String(q.get('slug') || '').toLowerCase();
   const token = String(q.get('preview') || '');
+  const liaToken = String(q.get('lia') || '');
   let out;
   try {
-    if (token) {
+    if (q.has('lia')) {
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      if (!/^[0-9a-f]{32}$/.test(liaToken)) out = simplePage('Menu', 'Le lien n’est pas valide. · The link is not valid.', 404);
+      else {
+        const r = await rpc('lia_preview_public', { p_token: liaToken });
+        if (r.state === 'activated' && r.slug) {
+          res.statusCode = 302;
+          res.setHeader('Location', `/${r.slug}`);
+          return res.end();
+        }
+        const t = LIA_T[liaLang(r.lang)];
+        out = r.state === 'preview' ? { status: 200, html: render(r, { preview: true, lia: { token: liaToken } }) }
+          : simplePage(t.expiredTitle, esc(t.expiredText), r.state === 'expired' ? 410 : 404, 'noindex', liaLang(r.lang));
+      }
+    } else if (token) {
       if (!/^[0-9a-f-]{36}$/i.test(token)) out = simplePage('Anteprima non trovata', 'Il link non è valido.', 404);
       else {
         const r = await rpc('menu_preview', { p_token: token });

@@ -9,6 +9,13 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo i temi
   (`menu_public`) e la mostra con il tema scelto. Le pagine restano in cache circa 1 minuto:
   una modifica pubblicata è online entro un minuto.
 - `/anteprima/<token>` – anteprima di una bozza (link segreto, mai in cache, non indicizzata).
+- `/prova/<codice>` – anteprima preparata da **Lia** per un ristorante che non è ancora cliente (link segreto di 32 caratteri,
+  mai in cache, non indicizzata, scade dopo 30 giorni). In alto la fascia "Attiva gratis 30 giorni" (`assets/lia-prova.js`):
+  il ristoratore scrive il suo nome (e il cellulare se vuole) e il gestionale crea il cliente con QUEL menu già online
+  (funzioni `lia_preview_public` e `lia_activate`, migrazione 094 del gestionale). Dopo l'attivazione il link porta al menu vero.
+- Lingua dei temi: per i menu in **francese e inglese** le scritte fisse dei temi (legenda allergeni, filtri, etichette,
+  pulsanti) sono tradotte in `api/menu.js` (`UI_TR`, `AL_NAMES`, `TAG_TR`) prima di inserire i piatti: i nomi dei piatti non si toccano.
+- Test: `node --test tests/lia-prova.test.mjs`.
 - `themes/mdc-XXX.html` – i temi (gli stessi modelli di dsfabio.com). Dei modelli si usano
   la grafica e il codice: piatti, intestazione e piè di pagina vengono sostituiti con i dati del locale.
   I temi mdc-005 … mdc-021 si rigenerano dai modelli con `python3 tools/prepara_temi.py ../dsfabio`

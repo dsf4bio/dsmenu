@@ -1,0 +1,171 @@
+{
+ "sections": [
+  {
+   "id": "entrees",
+   "title": "Entrées",
+   "items": [
+    {
+     "id": "i1",
+     "name": "Salade lyonnaise",
+     "description": "Frisée, lardons, œuf poché, croûtons",
+     "price": 11.5,
+     "allergens": [
+      "uova",
+      "glutine"
+     ],
+     "emoji": "🥗"
+    },
+    {
+     "id": "i2",
+     "name": "Œufs en meurette",
+     "description": "Sauce au vin rouge, lardons",
+     "price": 10,
+     "allergens": [
+      "uova",
+      "solfiti"
+     ],
+     "emoji": "🥗"
+    },
+    {
+     "id": "i3",
+     "name": "Soupe à l'oignon",
+     "description": "Gratinée au comté",
+     "price": 9,
+     "allergens": [
+      "glutine",
+      "latte"
+     ],
+     "emoji": "🥗"
+    }
+   ],
+   "emoji": "🥗"
+  },
+  {
+   "id": "plats",
+   "title": "Plats",
+   "items": [
+    {
+     "id": "i4",
+     "name": "Quenelle de brochet",
+     "description": "Sauce Nantua, riz pilaf",
+     "price": 21,
+     "allergens": [
+      "pesce",
+      "crostacei",
+      "uova",
+      "latte",
+      "glutine"
+     ],
+     "emoji": "🍽️"
+    },
+    {
+     "id": "i5",
+     "name": "Andouillette",
+     "description": "Moutarde à l'ancienne, frites maison",
+     "price": 19,
+     "allergens": [
+      "senape"
+     ],
+     "emoji": "🍽️"
+    },
+    {
+     "id": "i6",
+     "name": "Bœuf bourguignon",
+     "description": "Carottes, pommes vapeur",
+     "price": 22,
+     "allergens": [
+      "solfiti",
+      "sedano"
+     ],
+     "emoji": "🍽️"
+    },
+    {
+     "id": "i7",
+     "name": "Risotto aux cèpes",
+     "description": "Parmesan, huile de truffe",
+     "price": 18,
+     "allergens": [
+      "latte"
+     ],
+     "emoji": "🍽️"
+    }
+   ],
+   "emoji": "🍽️"
+  },
+  {
+   "id": "desserts",
+   "title": "Desserts",
+   "items": [
+    {
+     "id": "i8",
+     "name": "Tarte aux pralines",
+     "description": "Recette lyonnaise",
+     "price": 8,
+     "allergens": [
+      "glutine",
+      "latte",
+      "uova",
+      "frutta"
+     ],
+     "emoji": "🍮"
+    },
+    {
+     "id": "i9",
+     "name": "Crème brûlée",
+     "description": "Vanille de Madagascar",
+     "price": 7.5,
+     "allergens": [
+      "latte",
+      "uova"
+     ],
+     "emoji": "🍮"
+    },
+    {
+     "id": "i10",
+     "name": "Café gourmand",
+     "description": "Café et trois mignardises",
+     "price": 9,
+     "allergens": [
+      "glutine",
+      "latte"
+     ],
+     "emoji": "🍮"
+    }
+   ],
+   "emoji": "🍮"
+  },
+  {
+   "id": "boissons",
+   "title": "Boissons",
+   "items": [
+    {
+     "id": "i11",
+     "name": "Verre de Côtes-du-Rhône",
+     "description": "12 cl",
+     "price": 6,
+     "allergens": [
+      "solfiti"
+     ],
+     "emoji": "🍷"
+    },
+    {
+     "id": "i12",
+     "name": "Eau minérale",
+     "description": "50 cl",
+     "price": 4,
+     "allergens": [],
+     "emoji": "🍷"
+    },
+    {
+     "id": "i13",
+     "name": "Café",
+     "description": "Expresso",
+     "price": 2.5,
+     "allergens": [],
+     "emoji": "🍷"
+    }
+   ],
+   "emoji": "🍷"
+  }
+ ]
+}
