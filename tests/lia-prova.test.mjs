@@ -85,3 +85,36 @@ test('menu normale in italiano: invariato (nessuna traduzione)', async () => {
   assert.ok(!h.includes('window.__LIA'));
   assert.ok(h.includes('Allergeni') || h.includes('allergeni'));
 });
+
+// ------------------------------ /stop/<codice> ------------------------------
+async function call(path, method = 'GET') {
+  const res = { headers: {}, statusCode: 0, body: '', setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(b) { this.body = b || ''; } };
+  await handler({ url: path, method }, res);
+  return res;
+}
+
+test('disiscrizione: GET mostra solo il pulsante (niente disiscrizioni per sbaglio)', async () => {
+  calls.length = 0;
+  const r = await call(`/api/menu?stop=${'b'.repeat(32)}`);
+  assert.equal(r.statusCode, 200);
+  assert.equal(calls.length, 0);
+  assert.match(r.body, /<form method="post" action="\/stop\/b{32}"/);
+  assert.match(r.body, /Me désinscrire · Unsubscribe/);
+  assert.equal(r.headers['cache-control'], 'no-store');
+});
+
+test('disiscrizione: POST (pulsante o un clic di Gmail) disiscrive', async () => {
+  calls.length = 0;
+  reply = () => ({ ok: true, lang: 'en' });
+  const r = await call(`/api/menu?stop=${'b'.repeat(32)}`, 'POST');
+  assert.equal(calls[0].url.endsWith('/rpc/lia_unsubscribe'), true);
+  assert.equal(calls[0].body.p_token, 'b'.repeat(32));
+  assert.match(r.body, /You will not receive any more emails from us/);
+});
+
+test('disiscrizione: codice non valido', async () => {
+  calls.length = 0;
+  const r = await call('/api/menu?stop=xyz', 'POST');
+  assert.equal(r.statusCode, 404);
+  assert.equal(calls.length, 0);
+});

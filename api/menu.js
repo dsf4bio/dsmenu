@@ -6,6 +6,7 @@
 //   /<slug>               menu pubblicato (in cache ~1 minuto)
 //   /anteprima/<token>    anteprima di una bozza (link segreto, mai in cache)
 //   /prova/<codice>       anteprima preparata da Lia per un locale, con "Attiva la prova"
+//   /stop/<codice>        disiscrizione dalle email di Lia (pulsante, o "un clic" da Gmail)
 // =====================================================================
 import fs from 'node:fs';
 import path from 'node:path';
@@ -884,6 +885,27 @@ main{max-width:440px}h1{font-size:1.5rem;margin:0 0 10px}p{margin:0;color:#6b5f5
 <body><main><h1>${esc(title)}</h1><p>${text}</p></main></body></html>` };
 }
 
+// ---------- /stop/<codice>: disiscrizione dalle email di Lia ----------
+// GET mostra un pulsante (i controlli antivirus delle email aprono i link da soli:
+// non si disiscrive nessuno per sbaglio); POST disiscrive (pulsante o "un clic" di Gmail).
+const STOP_T = {
+  fr: { title: 'Ne plus recevoir nos messages', text: 'Confirmez et nous ne vous écrirons plus.', btn: 'Me désinscrire',
+    done: 'C’est fait', doneText: 'Vous ne recevrez plus nos messages. Désolés pour le dérangement.', bad: 'Lien non valide.' },
+  en: { title: 'Stop receiving our emails', text: 'Confirm and we will not write to you again.', btn: 'Unsubscribe',
+    done: 'Done', doneText: 'You will not receive any more emails from us. Sorry for the bother.', bad: 'This link is not valid.' },
+  it: { title: 'Non ricevere più i nostri messaggi', text: 'Conferma e non ti scriveremo più.', btn: 'Disiscrivimi',
+    done: 'Fatto', doneText: 'Non riceverai più i nostri messaggi. Scusa il disturbo.', bad: 'Link non valido.' },
+};
+function stopPage(token, state, lang) {
+  const t = STOP_T[lang] || STOP_T.fr;
+  if (state === 'done') return simplePage(t.done, esc(t.doneText), 200, 'noindex', lang);
+  if (state === 'bad') return simplePage(t.title, esc(t.bad), 404, 'noindex', lang);
+  // pagina bilingue francese/inglese: la lingua del locale qui non si conosce ancora
+  const fr = STOP_T.fr; const en = STOP_T.en;
+  const form = `<form method="post" action="/stop/${esc(token)}" style="margin-top:18px"><button type="submit" style="background:#0f766e;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 16px/1.2 inherit;cursor:pointer">${esc(fr.btn)} · ${esc(en.btn)}</button></form>`;
+  return simplePage(`${fr.title} · ${en.title}`, `${esc(fr.text)}<br>${esc(en.text)}${form}`, 200, 'noindex', 'fr');
+}
+
 export default async function handler(req, res) {
   const q = new URL(req.url, 'http://x').searchParams;
   const slug = String(q.get('slug') || '').toLowerCase();
@@ -891,7 +913,16 @@ export default async function handler(req, res) {
   const liaToken = String(q.get('lia') || '');
   let out;
   try {
-    if (q.has('lia')) {
+    if (q.has('stop')) {
+      const stopToken = String(q.get('stop') || '');
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      if (!/^[0-9a-f]{32}$/.test(stopToken)) out = stopPage('', 'bad', 'fr');
+      else if (req.method === 'POST') {
+        const r = await rpc('lia_unsubscribe', { p_token: stopToken });
+        out = stopPage(stopToken, r && r.ok ? 'done' : 'bad', (r && r.lang) || 'fr');
+      } else out = stopPage(stopToken, 'ask', 'fr');
+    } else if (q.has('lia')) {
       res.setHeader('Cache-Control', 'no-store');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
       if (!/^[0-9a-f]{32}$/.test(liaToken)) out = simplePage('Menu', 'Le lien n’est pas valide. · The link is not valid.', 404);
