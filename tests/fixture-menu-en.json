@@ -1,0 +1,163 @@
+{
+ "sections": [
+  {
+   "id": "starters",
+   "title": "Starters",
+   "items": [
+    {
+     "id": "i1",
+     "name": "Seafood chowder",
+     "description": "Smoked haddock, mussels, brown bread",
+     "price": 9.5,
+     "allergens": [
+      "pesce",
+      "molluschi",
+      "latte",
+      "glutine"
+     ],
+     "emoji": "🥗"
+    },
+    {
+     "id": "i2",
+     "name": "Chicken wings",
+     "description": "Buffalo sauce, blue cheese dip",
+     "price": 9,
+     "allergens": [
+      "latte",
+      "sedano"
+     ],
+     "emoji": "🥗"
+    },
+    {
+     "id": "i3",
+     "name": "Soup of the day",
+     "description": "Homemade brown bread",
+     "price": 7,
+     "allergens": [
+      "glutine",
+      "latte"
+     ],
+     "emoji": "🥗"
+    }
+   ],
+   "emoji": "🥗"
+  },
+  {
+   "id": "mains",
+   "title": "Mains",
+   "items": [
+    {
+     "id": "i4",
+     "name": "Beef & Guinness stew",
+     "description": "Root vegetables, champ",
+     "price": 19.5,
+     "allergens": [
+      "glutine",
+      "latte",
+      "sedano"
+     ],
+     "emoji": "🍽️"
+    },
+    {
+     "id": "i5",
+     "name": "Fish & chips",
+     "description": "Beer-battered cod, mushy peas, tartare sauce",
+     "price": 18,
+     "allergens": [
+      "pesce",
+      "glutine",
+      "uova"
+     ],
+     "emoji": "🍽️"
+    },
+    {
+     "id": "i6",
+     "name": "Irish lamb rack",
+     "description": "Rosemary jus, gratin",
+     "price": 27,
+     "allergens": [
+      "latte"
+     ],
+     "emoji": "🍽️"
+    },
+    {
+     "id": "i7",
+     "name": "Vegan curry",
+     "description": "Chickpeas, spinach, basmati rice",
+     "price": 16,
+     "allergens": [],
+     "emoji": "🍽️"
+    }
+   ],
+   "emoji": "🍽️"
+  },
+  {
+   "id": "desserts",
+   "title": "Desserts",
+   "items": [
+    {
+     "id": "i8",
+     "name": "Sticky toffee pudding",
+     "description": "Butterscotch sauce, vanilla ice cream",
+     "price": 8,
+     "allergens": [
+      "glutine",
+      "latte",
+      "uova"
+     ],
+     "emoji": "🍰"
+    },
+    {
+     "id": "i9",
+     "name": "Apple crumble",
+     "description": "Custard",
+     "price": 7.5,
+     "allergens": [
+      "glutine",
+      "latte",
+      "uova"
+     ],
+     "emoji": "🍰"
+    }
+   ],
+   "emoji": "🍰"
+  },
+  {
+   "id": "drinks",
+   "title": "Drinks",
+   "items": [
+    {
+     "id": "i10",
+     "name": "Pint of stout",
+     "description": "",
+     "price": 6.2,
+     "allergens": [
+      "glutine"
+     ],
+     "emoji": "🍺"
+    },
+    {
+     "id": "i11",
+     "name": "House wine",
+     "description": "Glass",
+     "price": 7.5,
+     "allergens": [
+      "solfiti"
+     ],
+     "emoji": "🍺"
+    },
+    {
+     "id": "i12",
+     "name": "Irish coffee",
+     "description": "",
+     "price": 8.5,
+     "allergens": [
+      "latte"
+     ],
+     "emoji": "🍺"
+    }
+   ],
+   "emoji": "🍺"
+  }
+ ]
+}
