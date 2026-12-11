@@ -1,0 +1,463 @@
+{
+ "slug": "fornace-1959",
+ "name": "Fornace 1959",
+ "city": "Napoli",
+ "lang": "it",
+ "info": {
+  "kicker": "Pizzeria napoletana",
+  "tagline": "Impasto a lunga lievitazione, forno a legna a 450 gradi.",
+  "hours": "Tutti i giorni 19–24",
+  "address": "Via dei Tribunali 59",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Neapolitan pizzeria",
+    "tagline": "Long-rise dough, wood-fired oven at 450 degrees.",
+    "hours": "Every day 7 pm–midnight"
+   },
+   "fr": {
+    "kicker": "Pizzeria napolitaine",
+    "tagline": "Pâte à longue fermentation, four à bois à 450 degrés.",
+    "hours": "Tous les jours 19h–24h"
+   },
+   "es": {
+    "kicker": "Pizzería napolitana",
+    "tagline": "Masa de larga fermentación, horno de leña a 450 grados.",
+    "hours": "Todos los días 19–24 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "classiche",
+    "title": "Le classiche",
+    "subtitle": "Come si fanno a Napoli da sempre",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Marinara",
+      "description": "Pomodoro San Marzano, aglio, origano, olio extravergine",
+      "price": 6,
+      "allergens": [
+       "glutine"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Marinara",
+        "description": "San Marzano tomato, garlic, oregano, extra virgin olive oil"
+       },
+       "fr": {
+        "name": "Marinara",
+        "description": "Tomate San Marzano, ail, origan, huile d’olive vierge extra"
+       },
+       "es": {
+        "name": "Marinara",
+        "description": "Tomate San Marzano, ajo, orégano, aceite de oliva virgen extra"
+       }
+      }
+     },
+     {
+      "id": "c2",
+      "name": "Margherita",
+      "description": "Pomodoro San Marzano, fior di latte, basilico",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Margherita",
+        "description": "San Marzano tomato, fior di latte, basil"
+       },
+       "fr": {
+        "name": "Margherita",
+        "description": "Tomate San Marzano, fior di latte, basilic"
+       },
+       "es": {
+        "name": "Margarita",
+        "description": "Tomate San Marzano, fior di latte, albahaca"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Diavola",
+      "description": "Pomodoro, fior di latte, salame piccante, olio al peperoncino",
+      "price": 9,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Diavola",
+        "description": "Tomato, fior di latte, spicy salami, chilli oil"
+       },
+       "fr": {
+        "name": "Diavola",
+        "description": "Tomate, fior di latte, salami piquant, huile pimentée"
+       },
+       "es": {
+        "name": "Diavola",
+        "description": "Tomate, fior di latte, salami picante, aceite de guindilla"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Capricciosa",
+      "description": "Pomodoro, fior di latte, prosciutto cotto, funghi, carciofi, olive",
+      "price": 10,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Capricciosa",
+        "description": "Tomato, fior di latte, ham, mushrooms, artichokes, olives"
+       },
+       "fr": {
+        "name": "Capricciosa",
+        "description": "Tomate, fior di latte, jambon, champignons, artichauts, olives"
+       },
+       "es": {
+        "name": "Capricciosa",
+        "description": "Tomate, fior di latte, jamón cocido, setas, alcachofas, aceitunas"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "The classics",
+      "subtitle": "The way Naples has always made them"
+     },
+     "fr": {
+      "title": "Les classiques",
+      "subtitle": "Comme on les fait à Naples depuis toujours"
+     },
+     "es": {
+      "title": "Las clásicas",
+      "subtitle": "Como se han hecho siempre en Nápoles"
+     }
+    }
+   },
+   {
+    "id": "speciali",
+    "title": "Le speciali",
+    "subtitle": "Cambiano con le stagioni",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Fornace",
+      "description": "Provola affumicata, salsiccia, friarielli, peperoncino",
+      "price": 12,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "spicy": true,
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fornace",
+        "description": "Smoked provola, sausage, friarielli greens, chilli"
+       },
+       "fr": {
+        "name": "Fornace",
+        "description": "Provola fumée, saucisse, friarielli, piment"
+       },
+       "es": {
+        "name": "Fornace",
+        "description": "Provola ahumada, salchicha, friarielli, guindilla"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Zucca e guanciale",
+      "description": "Crema di zucca, fior di latte, guanciale croccante, pecorino",
+      "price": 12,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pumpkin and guanciale",
+        "description": "Pumpkin cream, fior di latte, crispy guanciale, pecorino"
+       },
+       "fr": {
+        "name": "Courge et guanciale",
+        "description": "Crème de courge, fior di latte, guanciale croustillant, pecorino"
+       },
+       "es": {
+        "name": "Calabaza y guanciale",
+        "description": "Crema de calabaza, fior di latte, guanciale crujiente, pecorino"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "name": "Bufala e pomodorini",
+      "description": "Pomodorini del piennolo, mozzarella di bufala a crudo, basilico",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Buffalo and cherry tomatoes",
+        "description": "Piennolo cherry tomatoes, raw buffalo mozzarella, basil"
+       },
+       "fr": {
+        "name": "Bufflonne et tomates cerises",
+        "description": "Tomates cerises du piennolo, mozzarella de bufflonne crue, basilic"
+       },
+       "es": {
+        "name": "Búfala y tomates cherry",
+        "description": "Tomates cherry del piennolo, mozzarella de búfala en crudo, albahaca"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Specials",
+      "subtitle": "They change with the seasons"
+     },
+     "fr": {
+      "title": "Les spéciales",
+      "subtitle": "Elles changent avec les saisons"
+     },
+     "es": {
+      "title": "Las especiales",
+      "subtitle": "Cambian con las estaciones"
+     }
+    }
+   },
+   {
+    "id": "fritti",
+    "title": "Fritti",
+    "subtitle": "Per cominciare, all’uso napoletano",
+    "items": [
+     {
+      "id": "f1",
+      "name": "Frittatina di pasta",
+      "description": "Bucatini, besciamella, piselli e carne",
+      "price": 4,
+      "allergens": [
+       "glutine",
+       "latte",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pasta frittatina",
+        "description": "Bucatini, béchamel, peas and meat"
+       },
+       "fr": {
+        "name": "Frittatina de pâtes",
+        "description": "Bucatini, béchamel, petits pois et viande"
+       },
+       "es": {
+        "name": "Frittatina de pasta",
+        "description": "Bucatini, bechamel, guisantes y carne"
+       }
+      }
+     },
+     {
+      "id": "f2",
+      "name": "Montanara",
+      "description": "Pizzetta fritta con pomodoro e parmigiano",
+      "price": 4,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Montanara",
+        "description": "Small fried pizza with tomato and parmesan"
+       },
+       "fr": {
+        "name": "Montanara",
+        "description": "Petite pizza frite à la tomate et au parmesan"
+       },
+       "es": {
+        "name": "Montanara",
+        "description": "Pizzeta frita con tomate y parmesano"
+       }
+      }
+     },
+     {
+      "id": "f3",
+      "name": "Crocchè di patate",
+      "description": "Patate, fior di latte, pepe",
+      "price": 3,
+      "allergens": [
+       "glutine",
+       "latte",
+       "uova"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Potato croquettes",
+        "description": "Potatoes, fior di latte, pepper"
+       },
+       "fr": {
+        "name": "Croquettes de pommes de terre",
+        "description": "Pommes de terre, fior di latte, poivre"
+       },
+       "es": {
+        "name": "Croquetas de patata",
+        "description": "Patata, fior di latte, pimienta"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Fried",
+      "subtitle": "To start, Neapolitan style"
+     },
+     "fr": {
+      "title": "Fritures",
+      "subtitle": "Pour commencer, à la napolitaine"
+     },
+     "es": {
+      "title": "Fritos",
+      "subtitle": "Para empezar, al estilo napolitano"
+     }
+    }
+   },
+   {
+    "id": "bere",
+    "title": "Da bere e dolci",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "b1",
+      "name": "Birra artigianale",
+      "description": "Bionda, 0,4 l",
+      "price": 6,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Craft beer",
+        "description": "Lager, 0.4 l"
+       },
+       "fr": {
+        "name": "Bière artisanale",
+        "description": "Blonde, 0,4 l"
+       },
+       "es": {
+        "name": "Cerveza artesanal",
+        "description": "Rubia, 0,4 l"
+       }
+      }
+     },
+     {
+      "id": "b2",
+      "name": "Babà al rum",
+      "description": "Con crema e amarene",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Rum babà",
+        "description": "With custard and sour cherries"
+       },
+       "fr": {
+        "name": "Baba au rhum",
+        "description": "Avec crème et griottes"
+       },
+       "es": {
+        "name": "Babá al ron",
+        "description": "Con crema y guindas"
+       }
+      }
+     },
+     {
+      "id": "b3",
+      "name": "Acqua",
+      "description": "0,75 l",
+      "price": 2.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Water",
+        "description": "0.75 l"
+       },
+       "fr": {
+        "name": "Eau",
+        "description": "0,75 l"
+       },
+       "es": {
+        "name": "Agua",
+        "description": "0,75 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Drinks and desserts",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Boissons et desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Bebidas y postres",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {
+   "note": "Impasto anche **senza glutine** su richiesta, cotto in un forno separato.",
+   "i18n": {
+    "en": {
+     "note": "**Gluten-free** dough on request, baked in a separate oven."
+    },
+    "fr": {
+     "note": "Pâte **sans gluten** sur demande, cuite dans un four séparé."
+    },
+    "es": {
+     "note": "Masa **sin gluten** bajo pedido, horneada en un horno aparte."
+    }
+   }
+  }
+ }
+}

@@ -11,7 +11,10 @@ import { renderV2 } from '../engine/render.js';
 const theme = process.argv[2] || 'mdc-101';
 const port = Number(process.argv[3] || 8123);
 const root = process.cwd();
-const fixture = JSON.parse(fs.readFileSync(path.join(root, 'tests/fixture-v2-osteria.json'), 'utf8'));
+import { V2_THEMES } from '../engine/themes.js';
+const demoFile = path.join(root, 'tools/v2-demo', `${V2_THEMES[theme]?.demo}.json`);
+// menu di fantasia del tipo di locale del modello (tools/v2-demo), altrimenti quello dei test
+const fixture = JSON.parse(fs.readFileSync(fs.existsSync(demoFile) ? demoFile : path.join(root, 'tests/fixture-v2-osteria.json'), 'utf8'));
 const TYPES = { '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp' };
 
 http.createServer((req, res) => {

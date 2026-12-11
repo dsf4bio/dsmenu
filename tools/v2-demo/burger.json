@@ -1,0 +1,362 @@
+{
+ "slug": "smash-club",
+ "name": "Smash Club",
+ "city": "Bologna",
+ "lang": "it",
+ "info": {
+  "kicker": "Burger e street food",
+  "tagline": "Carne schiacciata sulla piastra rovente, pane brioche fatto da noi.",
+  "hours": "Tutti i giorni 12–15 · 18:30–24",
+  "address": "Via Zamboni 33",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Burgers and street food",
+    "tagline": "Beef smashed on a scorching griddle, brioche buns baked in-house.",
+    "hours": "Every day 12–3 pm · 6:30 pm–midnight"
+   },
+   "fr": {
+    "kicker": "Burgers et street food",
+    "tagline": "Viande écrasée sur la plaque brûlante, pain brioché maison.",
+    "hours": "Tous les jours 12h–15h · 18h30–24h"
+   },
+   "es": {
+    "kicker": "Hamburguesas y street food",
+    "tagline": "Carne aplastada en la plancha ardiente, pan brioche hecho por nosotros.",
+    "hours": "Todos los días 12–15 · 18:30–24 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "burger",
+    "title": "Burger",
+    "subtitle": "Doppia carne, pane brioche, patatine incluse",
+    "items": [
+     {
+      "id": "b1",
+      "name": "Classic Smash",
+      "description": "Doppio manzo, cheddar, cipolla, pickles, salsa della casa",
+      "price": 11,
+      "allergens": [
+       "glutine",
+       "latte",
+       "uova",
+       "senape",
+       "sesamo"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Classic Smash",
+        "description": "Double beef, cheddar, onion, pickles, house sauce"
+       },
+       "fr": {
+        "name": "Classic Smash",
+        "description": "Double bœuf, cheddar, oignon, pickles, sauce maison"
+       },
+       "es": {
+        "name": "Classic Smash",
+        "description": "Doble ternera, cheddar, cebolla, pepinillos, salsa de la casa"
+       }
+      }
+     },
+     {
+      "id": "b2",
+      "name": "Bacon Bomb",
+      "description": "Doppio manzo, bacon croccante, cheddar, salsa BBQ",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "latte",
+       "sesamo"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Bacon Bomb",
+        "description": "Double beef, crispy bacon, cheddar, BBQ sauce"
+       },
+       "fr": {
+        "name": "Bacon Bomb",
+        "description": "Double bœuf, bacon croustillant, cheddar, sauce BBQ"
+       },
+       "es": {
+        "name": "Bacon Bomb",
+        "description": "Doble ternera, bacon crujiente, cheddar, salsa BBQ"
+       }
+      }
+     },
+     {
+      "id": "b3",
+      "name": "Hot Hot Hot",
+      "description": "Doppio manzo, jalapeño, pepper jack, maionese al chipotle",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "latte",
+       "uova",
+       "sesamo"
+      ],
+      "spicy": true,
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Hot Hot Hot",
+        "description": "Double beef, jalapeño, pepper jack, chipotle mayo"
+       },
+       "fr": {
+        "name": "Hot Hot Hot",
+        "description": "Double bœuf, jalapeño, pepper jack, mayonnaise au chipotle"
+       },
+       "es": {
+        "name": "Hot Hot Hot",
+        "description": "Doble ternera, jalapeño, pepper jack, mayonesa de chipotle"
+       }
+      }
+     },
+     {
+      "id": "b4",
+      "name": "Green Smash",
+      "description": "Burger di ceci e barbabietola, avocado, insalata",
+      "price": 12,
+      "allergens": [
+       "glutine",
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Green Smash",
+        "description": "Chickpea and beetroot patty, avocado, lettuce"
+       },
+       "fr": {
+        "name": "Green Smash",
+        "description": "Galette de pois chiches et betterave, avocat, salade"
+       },
+       "es": {
+        "name": "Green Smash",
+        "description": "Hamburguesa de garbanzos y remolacha, aguacate, lechuga"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Burgers",
+      "subtitle": "Double patty, brioche bun, fries included"
+     },
+     "fr": {
+      "title": "Burgers",
+      "subtitle": "Double steak, pain brioché, frites incluses"
+     },
+     "es": {
+      "title": "Hamburguesas",
+      "subtitle": "Doble carne, pan brioche, patatas incluidas"
+     }
+    }
+   },
+   {
+    "id": "fritti",
+    "title": "Fritti",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "f1",
+      "name": "Patatine stick",
+      "description": "Con sale affumicato",
+      "price": 4,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Fries",
+        "description": "With smoked salt"
+       },
+       "fr": {
+        "name": "Frites",
+        "description": "Au sel fumé"
+       },
+       "es": {
+        "name": "Patatas fritas",
+        "description": "Con sal ahumada"
+       }
+      }
+     },
+     {
+      "id": "f2",
+      "name": "Cheese fries",
+      "description": "Patatine, cheddar fuso, bacon",
+      "price": 7,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cheese fries",
+        "description": "Fries, melted cheddar, bacon"
+       },
+       "fr": {
+        "name": "Cheese fries",
+        "description": "Frites, cheddar fondu, bacon"
+       },
+       "es": {
+        "name": "Cheese fries",
+        "description": "Patatas, cheddar fundido, bacon"
+       }
+      }
+     },
+     {
+      "id": "f3",
+      "name": "Alette piccanti",
+      "description": "Sei pezzi, salsa buffalo",
+      "price": 8,
+      "allergens": [
+       "latte",
+       "sedano"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Hot wings",
+        "description": "Six pieces, buffalo sauce"
+       },
+       "fr": {
+        "name": "Ailes épicées",
+        "description": "Six pièces, sauce buffalo"
+       },
+       "es": {
+        "name": "Alitas picantes",
+        "description": "Seis piezas, salsa buffalo"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Sides",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Fritures",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Fritos",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "bibite",
+    "title": "Da bere",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Milkshake",
+      "description": "Vaniglia, cioccolato o fragola",
+      "price": 6,
+      "allergens": [
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Milkshake",
+        "description": "Vanilla, chocolate or strawberry"
+       },
+       "fr": {
+        "name": "Milkshake",
+        "description": "Vanille, chocolat ou fraise"
+       },
+       "es": {
+        "name": "Batido",
+        "description": "Vainilla, chocolate o fresa"
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Birra alla spina",
+      "description": "Lager, 0,4 l",
+      "price": 5,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Draught beer",
+        "description": "Lager, 0.4 l"
+       },
+       "fr": {
+        "name": "Bière pression",
+        "description": "Lager, 0,4 l"
+       },
+       "es": {
+        "name": "Cerveza de barril",
+        "description": "Lager, 0,4 l"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Lemonade della casa",
+      "description": "Limone, zenzero, menta",
+      "price": 4,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "House lemonade",
+        "description": "Lemon, ginger, mint"
+       },
+       "fr": {
+        "name": "Limonade maison",
+        "description": "Citron, gingembre, menthe"
+       },
+       "es": {
+        "name": "Limonada de la casa",
+        "description": "Limón, jengibre, menta"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Drinks",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Boissons",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Bebidas",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {
+   "note": "Pane **senza glutine** disponibile per tutti i burger (+1,50 €).",
+   "i18n": {
+    "en": {
+     "note": "**Gluten-free** bun available for every burger (+€1.50)."
+    },
+    "fr": {
+     "note": "Pain **sans gluten** disponible pour tous les burgers (+1,50 €)."
+    },
+    "es": {
+     "note": "Pan **sin gluten** disponible para todas las hamburguesas (+1,50 €)."
+    }
+   }
+  }
+ }
+}
