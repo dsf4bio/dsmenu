@@ -26,6 +26,7 @@
   if (D.test) bar.appendChild(el('div', { class: 'lia-test' }, T.test));
   var go = el('button', { type: 'button', class: 'lia-cta' }, T.cta + ' →');
   add(bar, add(el('div', { class: 'lia-in' }),
+    el('span', { class: 'lia-mark', 'aria-hidden': 'true' }, 'DS'),
     add(el('div', { class: 'lia-txt' }),
       el('span', { class: 'lia-pill' }, T.pill.replace('{name}', D.name)),
       el('b', { class: 'lia-h' }, T.ready),
@@ -37,13 +38,12 @@
   var wrap = el('div', { id: 'lia-modal', hidden: '' });
   var box = el('div', { class: 'lia-box', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'lia-h' });
   var x = el('button', { type: 'button', class: 'lia-x', 'aria-label': T.close }, '×');
-  var top = add(el('div', { class: 'lia-top' }), el('h2', { id: 'lia-h' }, T.title), el('p', null, T.intro));
+  var top = add(el('div', { class: 'lia-top' }), el('span', { class: 'lia-step' }, T.step), el('h2', { id: 'lia-h' }, T.title), el('p', null, T.intro));
   var body = el('div', { class: 'lia-body' });
 
-  // cosa ricevi oggi + offerta
-  var get = el('ul', { class: 'lia-get' });
-  T.get.forEach(function (g) { get.appendChild(el('li', null, g)); });
-  var offer = add(el('div', { class: 'lia-offer' }), el('b', null, '🎁 ' + T.offerT), el('span', null, T.offer));
+  // l'offerta è già nell'email: qui solo i punti chiave, in breve
+  var get = el('ul', { class: 'lia-chips' });
+  T.chips.forEach(function (g) { get.appendChild(el('li', null, g)); });
 
   // dati del locale trovati da Lia
   var sum = el('div', { class: 'lia-sum' });
@@ -74,13 +74,13 @@
   var errBox = el('p', { class: 'lia-err', role: 'alert', hidden: '' });
   var send = el('button', { type: 'submit', id: 'lia-send' }, T.send);
   add(form, addr, el('label', { for: 'lia-n' }, T.name + ' *'), inN, lMob, inM,
-    add(el('label', { class: 'lia-ck' }), ok, okText), errBox, send, el('p', { class: 'lia-trust' }, T.trust));
+    add(el('label', { class: 'lia-ck' }), ok, okText), errBox, send, el('p', { class: 'lia-trust' }, T.trust), el('p', { class: 'lia-after' }, T.after));
 
   var done = el('div', { class: 'lia-done', hidden: '' });
   var openBtn = el('a', { class: 'lia-btn', href: '#' }, T.open);
   add(done, el('h2', null, T.doneTitle), el('p', null, T.doneText), openBtn);
 
-  add(body, el('div', { class: 'lia-k' }, T.getT), get, offer, sum, form, done);
+  add(body, get, sum, form, done);
   add(box, x, top, body);
   wrap.appendChild(box);
   document.body.appendChild(wrap);
@@ -120,8 +120,7 @@
     }).then(function (r) { return r.json(); }).then(function (d) {
       if (d && d.ok) {
         var url = '/' + encodeURIComponent(d.slug || '');
-        get.hidden = true; offer.hidden = true; sum.hidden = true; form.hidden = true; top.hidden = true;
-        body.querySelector('.lia-k').hidden = true;
+        get.hidden = true; sum.hidden = true; form.hidden = true; top.hidden = true;
         done.hidden = false;
         openBtn.href = url;
         go.textContent = T.open + ' →';

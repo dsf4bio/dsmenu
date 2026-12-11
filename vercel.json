@@ -31,6 +31,10 @@
       "destination": "/api/menu?stop=:token"
     },
     {
+      "source": "/prova/:token([0-9a-f]{32})/qr.png",
+      "destination": "/api/menu?liaqr=:token"
+    },
+    {
       "source": "/prova/:token([0-9a-f]{32})",
       "destination": "/api/menu?lia=:token"
     },

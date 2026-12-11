@@ -118,3 +118,16 @@ test('disiscrizione: codice non valido', async () => {
   assert.equal(r.statusCode, 404);
   assert.equal(calls.length, 0);
 });
+
+test('QR dell\'anteprima per le email: PNG che porta a /prova/<codice>, senza database', async () => {
+  calls.length = 0;
+  const res = { headers: {}, statusCode: 0, body: null, setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(b) { this.body = b; } };
+  await handler({ url: `/api/menu?liaqr=${TOKEN}` }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['content-type'], 'image/png');
+  assert.deepEqual([...res.body.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+  assert.equal(calls.length, 0);
+  const bad = { headers: {}, statusCode: 0, setHeader() {}, end() {} };
+  await handler({ url: '/api/menu?liaqr=xyz' }, bad);
+  assert.equal(bad.statusCode, 404);
+});
