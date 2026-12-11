@@ -7,9 +7,11 @@
 //   /anteprima/<token>    anteprima di una bozza (link segreto, mai in cache)
 //   /prova/<codice>       anteprima preparata da Lia per un locale, con "Attiva la prova"
 //   /stop/<codice>        disiscrizione dalle email di Lia (pulsante, o "un clic" da Gmail)
+//   /prova/<codice>/qr.png QR code dell'anteprima (immagine per le email di Lia)
 // =====================================================================
 import fs from 'node:fs';
 import path from 'node:path';
+import { qrPng } from './lib/qr-png.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xzhbyxvlrxemujrqatbl.supabase.co';
 // chiave pubblica (publishable): può stare qui, i dati sono protetti dal database
@@ -634,12 +636,10 @@ function render(r, { preview = false, lia = null } = {}) {
 const LIA_PRICE = 169;   // dopo la prova, in euro all'anno (come su dsfabio.com)
 const LIA_T = {
   fr: { region: 'Activer votre menu', pill: 'Aperçu préparé pour {name}', ready: 'Votre carte digitale est prête',
-    sub: 'Activez-la gratuitement : 30 jours offerts, QR codes inclus.', cta: 'Activer gratuitement', test: 'APERÇU DE TEST',
-    title: 'Activez votre menu digital', close: 'Fermer', intro: 'Il est déjà prêt. Il ne manque que votre nom.',
-    getT: 'Ce que vous recevez aujourd’hui',
-    get: ['Ce menu en ligne immédiatement, à votre adresse dsmenu.it', 'Vos QR codes prêts à imprimer (tables, comptoir, affiche), par email',
-      'Prix et plats modifiables quand vous voulez, mises à jour incluses'],
-    offerT: '30 jours gratuits', offer: `puis ${LIA_PRICE} € par an, tout compris · sans engagement · sans carte bancaire`,
+    sub: '30 jours offerts · sans engagement · sans carte bancaire', cta: 'Activer gratuitement', test: 'APERÇU DE TEST',
+    step: 'Dernière étape', title: 'Mettez votre carte en ligne', close: 'Fermer', intro: 'Elle est déjà prête : il ne manque que votre nom.',
+    chips: ['En ligne tout de suite', 'QR codes par email', '30 jours offerts', 'Sans carte bancaire'],
+    after: `Après l’essai : ${LIA_PRICE} € par an tout compris, seulement si vous décidez de continuer.`,
     edit: 'modifier', address: 'Adresse', postal: 'Code postal', city: 'Ville', name: 'Votre nom et prénom', mobile: 'Portable',
     mobileOpt: 'Portable (facultatif : assistance WhatsApp et rappel avant la fin de l’essai)',
     accept: 'J’accepte les {terms} et la {privacy}.', terms: 'conditions du service', privacy: 'politique de confidentialité',
@@ -647,17 +647,15 @@ const LIA_T = {
     open: 'Voir mon menu en ligne', doneTitle: 'Votre menu est en ligne ! 🎉',
     doneText: 'Dans quelques minutes vous recevez par email votre fiche client, puis vos QR codes à imprimer. Bienvenue !',
     errors: { need_name: 'Indiquez votre nom.', need_mobile: 'Indiquez un numéro de téléphone.', need_accept: 'Cochez la case pour accepter les conditions.',
-      need_address: 'Complétez l’adresse du restaurant.', exists: 'Un compte existe déjà avec cette adresse email : répondez simplement à notre message.',
+      need_address: 'Complétez l’adresse de votre établissement.', exists: 'Un compte existe déjà avec cette adresse email : répondez simplement à notre message.',
       expired: 'Cet aperçu n’est plus disponible.', busy: 'Trop d’essais : réessayez dans une heure.', test_email: 'Aperçu de test : adresse de test non configurée.',
       network: 'Connexion impossible. Réessayez.', invalid: 'Activation impossible pour le moment. Réessayez ou répondez à notre message.' },
     expiredTitle: 'Aperçu expiré', expiredText: 'Cet aperçu n’est plus disponible. Répondez à notre message pour en recevoir un nouveau.' },
   en: { region: 'Activate your menu', pill: 'Preview made for {name}', ready: 'Your digital menu is ready',
-    sub: 'Activate it free: 30 days on us, QR codes included.', cta: 'Activate for free', test: 'TEST PREVIEW',
-    title: 'Activate your digital menu', close: 'Close', intro: 'It’s already built. We just need your name.',
-    getT: 'What you get today',
-    get: ['This menu live straight away, at your own dsmenu.it address', 'Your print-ready QR codes (tables, counter, poster), by email',
-      'Change prices and dishes whenever you like, updates included'],
-    offerT: '30 days free', offer: `then €${LIA_PRICE} a year, all inclusive · no commitment · no card needed`,
+    sub: '30 days free · no commitment · no card needed', cta: 'Activate for free', test: 'TEST PREVIEW',
+    step: 'Last step', title: 'Put your menu online', close: 'Close', intro: 'It’s already built: we just need your name.',
+    chips: ['Live straight away', 'QR codes by email', '30 days free', 'No card needed'],
+    after: `After the trial: €${LIA_PRICE} a year all inclusive, only if you decide to continue.`,
     edit: 'edit', address: 'Address', postal: 'Postcode / Eircode', city: 'Town', name: 'Your full name', mobile: 'Mobile',
     mobileOpt: 'Mobile (optional: WhatsApp support and a reminder before the trial ends)',
     accept: 'I accept the {terms} and the {privacy}.', terms: 'terms of service', privacy: 'privacy policy',
@@ -665,17 +663,15 @@ const LIA_T = {
     open: 'See my live menu', doneTitle: 'Your menu is live! 🎉',
     doneText: 'In a few minutes you’ll receive your customer sheet by email, then your QR codes to print. Welcome!',
     errors: { need_name: 'Please enter your name.', need_mobile: 'Please enter a phone number.', need_accept: 'Please tick the box to accept the terms.',
-      need_address: 'Please complete the restaurant address.', exists: 'An account already exists with this email: just reply to our message.',
+      need_address: 'Please complete your venue’s address.', exists: 'An account already exists with this email: just reply to our message.',
       expired: 'This preview is no longer available.', busy: 'Too many attempts: try again in an hour.', test_email: 'Test preview: test address not set.',
       network: 'Connection failed. Please try again.', invalid: 'Activation not possible right now. Try again or reply to our message.' },
     expiredTitle: 'Preview expired', expiredText: 'This preview is no longer available. Reply to our message to get a new one.' },
   it: { region: 'Attiva il tuo menu', pill: 'Anteprima preparata per {name}', ready: 'Il tuo menu digitale è pronto',
-    sub: 'Attivalo gratis: 30 giorni in regalo, QR code inclusi.', cta: 'Attiva gratis', test: 'ANTEPRIMA DI PROVA',
-    title: 'Attiva il tuo menu digitale', close: 'Chiudi', intro: 'È già pronto. Manca solo il tuo nome.',
-    getT: 'Cosa ricevi oggi',
-    get: ['Questo menu online subito, al tuo indirizzo dsmenu.it', 'I tuoi QR code pronti da stampare (tavoli, banco, poster), via email',
-      'Prezzi e piatti modificabili quando vuoi, aggiornamenti inclusi'],
-    offerT: '30 giorni gratis', offer: `poi ${LIA_PRICE} € all’anno, tutto compreso · senza impegno · senza carta`,
+    sub: '30 giorni gratis · senza impegno · senza carta', cta: 'Attiva gratis', test: 'ANTEPRIMA DI PROVA',
+    step: 'Ultimo passo', title: 'Metti online il tuo menu', close: 'Chiudi', intro: 'È già pronto: manca solo il tuo nome.',
+    chips: ['Online subito', 'QR code via email', '30 giorni gratis', 'Senza carta'],
+    after: `Dopo la prova: ${LIA_PRICE} € all’anno tutto compreso, solo se decidi di continuare.`,
     edit: 'modifica', address: 'Indirizzo', postal: 'CAP', city: 'Città', name: 'Nome e cognome', mobile: 'Cellulare',
     mobileOpt: 'Cellulare (facoltativo: assistenza WhatsApp e avviso prima della fine della prova)',
     accept: 'Accetto le {terms} e la {privacy}.', terms: 'condizioni del servizio', privacy: 'privacy',
@@ -690,45 +686,52 @@ const LIA_T = {
 };
 const liaLang = (l) => (LIA_T[l] ? l : 'en');
 
-const LIA_CSS = `<style>
-#lia-bar,#lia-modal{--lia-f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--lia-g:#0f766e;--lia-g2:#115e59;--lia-ink:#111827;--lia-mut:#6b7280;--lia-soft:#ecfdf5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-#lia-bar{position:sticky;top:0;z-index:2147483000;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
-  border-bottom:1px solid #e5e7eb;box-shadow:0 6px 24px rgba(17,24,39,.08);color:var(--lia-ink)}
-#lia-bar .lia-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:14px 20px;padding:12px 18px;text-align:left}
+const LIA_CSS = `<link rel="stylesheet" href="/assets/fonts/syne-manrope.css">
+<style>
+#lia-bar,#lia-modal{--lia-f:Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--lia-d:Syne,Manrope,sans-serif;
+  --lia-bg:#0d0a1f;--lia-pink:#ff3cac;--lia-vio:#7b5cff;--lia-cyan:#22d3ee;--lia-grad:linear-gradient(120deg,#ff3cac,#7b5cff 55%,#22d3ee);
+  --lia-ink:#151226;--lia-mut:#6b6880;font-family:var(--lia-f);-webkit-font-smoothing:antialiased}
+#lia-bar *,#lia-modal *{box-sizing:border-box;text-shadow:none;letter-spacing:normal;text-transform:none}
+#lia-bar{position:sticky;top:0;z-index:2147483000;background:var(--lia-bg);color:#f4f1ff;box-shadow:0 8px 30px rgba(13,10,31,.35)}
+#lia-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--lia-grad)}
+#lia-bar .lia-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:12px 18px;padding:12px 18px;text-align:left}
+#lia-bar .lia-mark{flex:none;width:38px;height:38px;border-radius:12px;background:var(--lia-grad);display:grid;place-items:center;font:800 13px/1 var(--lia-d);color:#fff;box-shadow:0 6px 18px rgba(255,60,172,.35)}
 #lia-bar .lia-txt{flex:1;min-width:0}
-#lia-bar .lia-pill{display:inline-block;font:600 11px/1 var(--lia-f);letter-spacing:.05em;text-transform:uppercase;color:var(--lia-g);background:var(--lia-soft);border-radius:999px;padding:5px 9px;margin-bottom:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#lia-bar .lia-h{display:block;font:800 17px/1.25 var(--lia-f);margin:0}
-#lia-bar .lia-s{display:block;font:400 14px/1.35 var(--lia-f);color:var(--lia-mut);margin-top:2px}
-#lia-bar .lia-cta,#lia-send,#lia-modal .lia-btn{flex:none;background:var(--lia-g);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:700 15px/1.1 var(--lia-f);cursor:pointer;
-  text-decoration:none;display:inline-block;box-shadow:0 6px 16px rgba(15,118,110,.3);transition:transform .15s,background .15s}
-#lia-bar .lia-cta:hover,#lia-send:hover,#lia-modal .lia-btn:hover{background:var(--lia-g2);transform:translateY(-1px)}
-#lia-bar .lia-test{background:#fef3c7;color:#92400e;text-align:center;font:700 11px/1 var(--lia-f);letter-spacing:.08em;padding:5px}
-@media (max-width:640px){#lia-bar .lia-in{padding:10px 12px;gap:10px}#lia-bar .lia-pill,#lia-bar .lia-s{display:none}#lia-bar .lia-h{font-size:15px}#lia-bar .lia-cta{padding:11px 15px;font-size:14px}}
-#lia-modal{position:fixed;inset:0;z-index:2147483001;background:rgba(17,24,39,.55);display:grid;place-items:center;padding:14px;color:var(--lia-ink)}
+#lia-bar .lia-pill{display:block;font:700 11px/1.2 var(--lia-f);letter-spacing:.08em;text-transform:uppercase;color:var(--lia-cyan);margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lia-bar .lia-h{display:block;font:800 17px/1.25 var(--lia-d);color:#fff;margin:0}
+#lia-bar .lia-s{display:block;font:500 13px/1.35 var(--lia-f);color:#b9b2d8;margin-top:2px}
+#lia-bar .lia-cta,#lia-send,#lia-modal .lia-btn{flex:none;position:relative;background:var(--lia-grad);color:#fff;border:0;border-radius:14px;padding:13px 22px;
+  font:800 15px/1.1 var(--lia-f);cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 8px 24px rgba(123,92,255,.45);transition:transform .15s,box-shadow .15s,filter .15s}
+#lia-bar .lia-cta:hover,#lia-send:hover,#lia-modal .lia-btn:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(255,60,172,.45);filter:saturate(1.15)}
+#lia-bar .lia-cta:focus-visible,#lia-send:focus-visible,#lia-modal .lia-btn:focus-visible{outline:3px solid var(--lia-cyan);outline-offset:3px}
+#lia-bar .lia-test{background:#ffcf3f;color:#3b2c00;text-align:center;font:800 11px/1 var(--lia-f);letter-spacing:.1em;padding:5px}
+@media (max-width:640px){#lia-bar .lia-in{padding:10px 12px;gap:10px}#lia-bar .lia-mark,#lia-bar .lia-pill{display:none}#lia-bar .lia-h{font-size:15px}#lia-bar .lia-s{font-size:12px}#lia-bar .lia-cta{padding:11px 14px;font-size:14px}}
+#lia-modal{position:fixed;inset:0;z-index:2147483001;background:rgba(13,10,31,.62);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:14px;color:var(--lia-ink)}
 #lia-modal[hidden]{display:none}
-#lia-modal .lia-box{position:relative;background:#fff;border-radius:20px;max-width:460px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:left;font-size:15px;line-height:1.5}
-#lia-modal .lia-top{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;padding:22px 22px 18px;border-radius:20px 20px 0 0}
-#lia-modal .lia-top h2{margin:0 0 4px;font:800 22px/1.2 var(--lia-f);color:#fff}#lia-modal .lia-top p{margin:0;opacity:.88}
-#lia-modal .lia-x{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.18);border:0;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:#fff}
-#lia-modal .lia-body{padding:18px 22px 22px}
-#lia-modal .lia-k{font:700 12px/1 var(--lia-f);letter-spacing:.07em;text-transform:uppercase;color:var(--lia-g);margin:0 0 10px}
-#lia-modal ul.lia-get{list-style:none;margin:0 0 14px;padding:0}#lia-modal ul.lia-get li{position:relative;padding:0 0 8px 26px;color:#374151}
-#lia-modal ul.lia-get li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--lia-soft);color:var(--lia-g);font:800 12px/18px var(--lia-f);text-align:center}
-#lia-modal .lia-offer{background:var(--lia-soft);border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:0 0 16px;color:#065f46}
-#lia-modal .lia-offer b{display:block;font:800 18px/1.2 var(--lia-f);margin-bottom:2px}#lia-modal .lia-offer span{font-size:13px}
-#lia-modal .lia-sum{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px;color:#374151}
+#lia-modal .lia-box{position:relative;background:#fff;border-radius:22px;max-width:440px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(13,10,31,.45);text-align:left;font-size:15px;line-height:1.5}
+#lia-modal .lia-box::before{content:"";display:block;height:5px;background:var(--lia-grad);border-radius:22px 22px 0 0}
+#lia-modal .lia-top{padding:20px 24px 4px}
+#lia-modal .lia-step{display:inline-block;font:800 11px/1 var(--lia-f);letter-spacing:.1em;text-transform:uppercase;color:var(--lia-vio);background:#f1edff;border-radius:999px;padding:6px 10px;margin-bottom:10px}
+#lia-modal .lia-top h2{margin:0 0 4px;font:800 21px/1.2 var(--lia-d);letter-spacing:-.01em;color:var(--lia-ink)}#lia-modal .lia-top p{margin:0;color:var(--lia-mut)}
+#lia-modal .lia-x{position:absolute;top:14px;right:14px;background:#f3f2f8;border:0;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:#4b4763}
+#lia-modal .lia-body{padding:14px 24px 22px}
+#lia-modal .lia-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+#lia-modal .lia-chips li{font:700 12.5px/1 var(--lia-f);color:#3b2f7a;background:#f4f1ff;border:1px solid #e4ddff;border-radius:999px;padding:7px 10px}
+#lia-modal .lia-chips li::before{content:"✓ ";color:var(--lia-pink)}
+#lia-modal .lia-sum{background:#faf9fd;border:1px solid #ecebf3;border-radius:14px;padding:11px 13px;margin-bottom:4px;font-size:14px;color:#4b4763}
 #lia-modal .lia-sum b{color:var(--lia-ink)}
-#lia-modal .lia-link{background:none;border:0;color:var(--lia-g);text-decoration:underline;padding:0;margin-top:4px;cursor:pointer;font-family:var(--lia-f);font-size:13px}
-#lia-modal label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
-#lia-modal input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1.5px solid #d1d5db;border-radius:12px;padding:12px 13px;font-family:var(--lia-f);font-size:16px;transition:border-color .15s,box-shadow .15s}
-#lia-modal input:not([type=checkbox]):focus{outline:0;border-color:var(--lia-g);box-shadow:0 0 0 4px rgba(15,118,110,.15)}
+#lia-modal .lia-link{background:none;border:0;color:var(--lia-vio);text-decoration:underline;padding:0;margin-top:4px;cursor:pointer;font-family:var(--lia-f);font-size:13px;font-weight:600}
+#lia-modal label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px;color:var(--lia-ink)}
+#lia-modal input:not([type=checkbox]){width:100%;border:1.5px solid #dcd9e8;border-radius:12px;padding:12px 13px;font-family:var(--lia-f);font-size:16px;color:var(--lia-ink);background:#fff;transition:border-color .15s,box-shadow .15s}
+#lia-modal input:not([type=checkbox]):focus{outline:0;border-color:var(--lia-vio);box-shadow:0 0 0 4px rgba(123,92,255,.16)}
 #lia-modal .lia-row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
-#lia-modal .lia-ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:#4b5563;margin:14px 0}
-#lia-modal .lia-ck input{width:18px;height:18px;margin-top:1px;accent-color:#0f766e;flex:none}#lia-modal .lia-ck a{color:var(--lia-g)}
-#lia-modal .lia-err{background:#fef2f2;color:#b91c1c;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px}
-#lia-send{width:100%;padding:15px 20px;font-size:16px}#lia-send[disabled]{opacity:.6;transform:none}
+#lia-modal .lia-ck{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:13px;color:var(--lia-mut);margin:14px 0}
+#lia-modal .lia-ck input{width:18px;height:18px;margin-top:1px;accent-color:#7b5cff;flex:none}#lia-modal .lia-ck a{color:var(--lia-vio)}
+#lia-modal .lia-err{background:#fff1f2;color:#be123c;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px}
+#lia-send{width:100%;padding:16px 20px;font-size:16px}#lia-send[disabled]{opacity:.6;transform:none}
 #lia-modal .lia-trust{text-align:center;font-size:13px;color:var(--lia-mut);margin:10px 0 0}
-#lia-modal .lia-done{text-align:center;padding:6px 0 4px}#lia-modal .lia-done .lia-btn{margin-top:14px}
+#lia-modal .lia-after{text-align:center;font-size:12px;color:#9a97ad;margin:4px 0 0}
+#lia-modal .lia-done{text-align:center;padding:6px 0 4px}#lia-modal .lia-done h2{font:800 22px/1.25 var(--lia-d);margin:6px 0 8px}#lia-modal .lia-done .lia-btn{margin-top:14px}
 </style>`;
 
 function liaScript(r, lia) {
@@ -948,6 +951,16 @@ export default async function handler(req, res) {
   const token = String(q.get('preview') || '');
   const liaToken = String(q.get('lia') || '');
   let out;
+  // QR dell'anteprima per le email: solo il codice nell'URL, nessuna chiamata al database
+  if (q.has('liaqr')) {
+    const t = String(q.get('liaqr') || '');
+    if (!/^[0-9a-f]{32}$/.test(t)) { res.statusCode = 404; return res.end(); }
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'image/png');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    return res.end(qrPng(`https://www.dsmenu.it/prova/${t}`));
+  }
   try {
     if (q.has('stop')) {
       const stopToken = String(q.get('stop') || '');
