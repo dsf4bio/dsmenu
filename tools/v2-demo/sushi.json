@@ -1,0 +1,421 @@
+{
+ "slug": "hanami",
+ "name": "Hanami",
+ "city": "Torino",
+ "lang": "it",
+ "info": {
+  "kicker": "Sushi e cucina giapponese",
+  "tagline": "Pesce scelto ogni mattina, riso condito al momento.",
+  "hours": "Mar–Dom 12–14:30 · 19–23",
+  "address": "Via Po 21",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Sushi and Japanese cooking",
+    "tagline": "Fish chosen every morning, rice seasoned to order.",
+    "hours": "Tue–Sun 12–2:30 pm · 7–11 pm"
+   },
+   "fr": {
+    "kicker": "Sushi et cuisine japonaise",
+    "tagline": "Poisson choisi chaque matin, riz assaisonné à la minute.",
+    "hours": "Mar–Dim 12h–14h30 · 19h–23h"
+   },
+   "es": {
+    "kicker": "Sushi y cocina japonesa",
+    "tagline": "Pescado elegido cada mañana, arroz aliñado al momento.",
+    "hours": "Mar–Dom 12–14:30 · 19–23 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "nigiri",
+    "title": "Nigiri",
+    "subtitle": "Due pezzi per porzione",
+    "items": [
+     {
+      "id": "n1",
+      "name": "Sake",
+      "description": "Salmone",
+      "price": 5,
+      "allergens": [
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sake",
+        "description": "Salmon"
+       },
+       "fr": {
+        "name": "Sake",
+        "description": "Saumon"
+       },
+       "es": {
+        "name": "Sake",
+        "description": "Salmón"
+       }
+      }
+     },
+     {
+      "id": "n2",
+      "name": "Maguro",
+      "description": "Tonno",
+      "price": 6,
+      "allergens": [
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Maguro",
+        "description": "Tuna"
+       },
+       "fr": {
+        "name": "Maguro",
+        "description": "Thon"
+       },
+       "es": {
+        "name": "Maguro",
+        "description": "Atún"
+       }
+      }
+     },
+     {
+      "id": "n3",
+      "name": "Ebi",
+      "description": "Gambero cotto",
+      "price": 5,
+      "allergens": [
+       "crostacei"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Ebi",
+        "description": "Cooked prawn"
+       },
+       "fr": {
+        "name": "Ebi",
+        "description": "Crevette cuite"
+       },
+       "es": {
+        "name": "Ebi",
+        "description": "Gamba cocida"
+       }
+      }
+     },
+     {
+      "id": "n4",
+      "name": "Unagi",
+      "description": "Anguilla laccata, salsa kabayaki",
+      "price": 7,
+      "allergens": [
+       "pesce",
+       "soia",
+       "glutine"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Unagi",
+        "description": "Glazed eel, kabayaki sauce"
+       },
+       "fr": {
+        "name": "Unagi",
+        "description": "Anguille laquée, sauce kabayaki"
+       },
+       "es": {
+        "name": "Unagi",
+        "description": "Anguila lacada, salsa kabayaki"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Nigiri",
+      "subtitle": "Two pieces per serving"
+     },
+     "fr": {
+      "title": "Nigiri",
+      "subtitle": "Deux pièces par portion"
+     },
+     "es": {
+      "title": "Nigiri",
+      "subtitle": "Dos piezas por ración"
+     }
+    }
+   },
+   {
+    "id": "maki",
+    "title": "Uramaki",
+    "subtitle": "Otto pezzi",
+    "items": [
+     {
+      "id": "u1",
+      "name": "California",
+      "description": "Granchio, avocado, cetriolo, sesamo",
+      "price": 10,
+      "allergens": [
+       "crostacei",
+       "sesamo",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "California",
+        "description": "Crab, avocado, cucumber, sesame"
+       },
+       "fr": {
+        "name": "California",
+        "description": "Crabe, avocat, concombre, sésame"
+       },
+       "es": {
+        "name": "California",
+        "description": "Cangrejo, aguacate, pepino, sésamo"
+       }
+      }
+     },
+     {
+      "id": "u2",
+      "name": "Ebiten",
+      "description": "Gambero in tempura, maionese piccante",
+      "price": 12,
+      "allergens": [
+       "crostacei",
+       "glutine",
+       "uova"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Ebiten",
+        "description": "Tempura prawn, spicy mayo"
+       },
+       "fr": {
+        "name": "Ebiten",
+        "description": "Crevette tempura, mayonnaise épicée"
+       },
+       "es": {
+        "name": "Ebiten",
+        "description": "Gamba en tempura, mayonesa picante"
+       }
+      }
+     },
+     {
+      "id": "u3",
+      "name": "Yasai",
+      "description": "Avocado, cetriolo, mango, sesamo",
+      "price": 9,
+      "allergens": [
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Yasai",
+        "description": "Avocado, cucumber, mango, sesame"
+       },
+       "fr": {
+        "name": "Yasai",
+        "description": "Avocat, concombre, mangue, sésame"
+       },
+       "es": {
+        "name": "Yasai",
+        "description": "Aguacate, pepino, mango, sésamo"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Uramaki",
+      "subtitle": "Eight pieces"
+     },
+     "fr": {
+      "title": "Uramaki",
+      "subtitle": "Huit pièces"
+     },
+     "es": {
+      "title": "Uramaki",
+      "subtitle": "Ocho piezas"
+     }
+    }
+   },
+   {
+    "id": "sashimi",
+    "title": "Sashimi",
+    "subtitle": "Tagliato al momento",
+    "items": [
+     {
+      "id": "h1",
+      "name": "Sashimi misto",
+      "description": "Dodici fette: salmone, tonno, ricciola",
+      "price": 18,
+      "allergens": [
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Mixed sashimi",
+        "description": "Twelve slices: salmon, tuna, amberjack"
+       },
+       "fr": {
+        "name": "Sashimi mixte",
+        "description": "Douze tranches : saumon, thon, sériole"
+       },
+       "es": {
+        "name": "Sashimi variado",
+        "description": "Doce lonchas: salmón, atún, pez limón"
+       }
+      }
+     },
+     {
+      "id": "h2",
+      "name": "Ricciola e yuzu",
+      "description": "Sei fette, ponzu, peperoncino fresco",
+      "price": 14,
+      "allergens": [
+       "pesce",
+       "soia",
+       "glutine"
+      ],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Amberjack and yuzu",
+        "description": "Six slices, ponzu, fresh chilli"
+       },
+       "fr": {
+        "name": "Sériole et yuzu",
+        "description": "Six tranches, ponzu, piment frais"
+       },
+       "es": {
+        "name": "Pez limón y yuzu",
+        "description": "Seis lonchas, ponzu, guindilla fresca"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Sashimi",
+      "subtitle": "Sliced to order"
+     },
+     "fr": {
+      "title": "Sashimi",
+      "subtitle": "Tranché à la minute"
+     },
+     "es": {
+      "title": "Sashimi",
+      "subtitle": "Cortado al momento"
+     }
+    }
+   },
+   {
+    "id": "caldi",
+    "title": "Piatti caldi",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "w1",
+      "name": "Ramen tonkotsu",
+      "description": "Brodo di maiale, chashu, uovo marinato",
+      "price": 15,
+      "allergens": [
+       "glutine",
+       "uova",
+       "soia",
+       "sesamo"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tonkotsu ramen",
+        "description": "Pork broth, chashu, marinated egg"
+       },
+       "fr": {
+        "name": "Ramen tonkotsu",
+        "description": "Bouillon de porc, chashu, œuf mariné"
+       },
+       "es": {
+        "name": "Ramen tonkotsu",
+        "description": "Caldo de cerdo, chashu, huevo marinado"
+       }
+      }
+     },
+     {
+      "id": "w2",
+      "name": "Gyoza",
+      "description": "Sei ravioli alla piastra, maiale e verza",
+      "price": 8,
+      "allergens": [
+       "glutine",
+       "soia"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Gyoza",
+        "description": "Six pan-fried dumplings, pork and cabbage"
+       },
+       "fr": {
+        "name": "Gyoza",
+        "description": "Six raviolis grillés, porc et chou"
+       },
+       "es": {
+        "name": "Gyoza",
+        "description": "Seis empanadillas a la plancha, cerdo y col"
+       }
+      }
+     },
+     {
+      "id": "w3",
+      "name": "Edamame",
+      "description": "Sale marino",
+      "price": 5,
+      "allergens": [
+       "soia"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Edamame",
+        "description": "Sea salt"
+       },
+       "fr": {
+        "name": "Edamame",
+        "description": "Sel marin"
+       },
+       "es": {
+        "name": "Edamame",
+        "description": "Sal marina"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Hot dishes",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Plats chauds",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Platos calientes",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

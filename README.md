@@ -27,9 +27,14 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo i temi
     Se una traduzione manca si vede il testo originale, segnato con la sua lingua.
   - `engine/themes.js` – elenco dei modelli; ognuno è solo un CSS in `assets/v2/themes/` sopra `assets/v2/base.css`.
     Il database accetta già qualsiasi `mdc-NNN` (migrazione 026): nessuna migrazione per aggiungerne.
-  - `mdc-101` **Carta** – osteria/trattoria: la carta stampata composta come un giornale (Fraunces + IBM Plex Mono, caratteri in `assets/fonts/v2-*`, licenza OFL).
-  - Pagine dimostrative su dsfabio.com (pagina Modelli, anteprima nel modulo Attiva, miniatura): `node tools/v2-demo-dsfabio.mjs ../dsfabio`
-    scrive `<codice>.html` nelle 6 lingue del sito (menu in it/fr/en/es; sulle pagine de e pt in inglese) con dati di fantasia tradotti.
+  - Modelli: `mdc-101` **Carta** (osteria, carta stampata), `mdc-102` **Fornace** (pizzeria, manifesto), `mdc-103` **Notturno**
+    (cocktail bar, art déco), `mdc-104` **Washi** (sushi, essenziale giapponese), `mdc-105` **Smash** (hamburgeria, neo-brutalista),
+    `mdc-106` **Vetrina** (bar pasticceria, pastello). Caratteri in `assets/fonts/v2-*` (tutti con licenza OFL, file accanto).
+  - Un modello nuovo: CSS in `assets/v2/themes/`, voce in `engine/themes.js`, menu di fantasia in `tools/v2-demo/`
+    (`python3 tools/v2-demo/genera.py`), testi di vetrina in 6 lingue in `tools/v2-catalog.mjs`; poi
+    `node tools/v2-sync.mjs ../dsfabio ../gestionale-assistenza` aggiorna pagine dimostrative, pagina Modelli, pagina Attiva,
+    traduzioni del sito ed elenco del gestionale (rilanciarlo è sicuro); miniature 390×808 da `/<codice>?anteprima`;
+    infine in dsfabio `python3 tools/i18n.py build`.
   - Anteprima senza database: `node tools/v2-anteprima.mjs mdc-101 8123` → http://localhost:8123/ (`?lang=fr`; con
     `SUPABASE_URL=http://localhost:8123` e `/?foto=1` prova anche le foto). Test: `node --test tests/*.test.mjs`.
 - `themes/mdc-XXX.html` – i temi (gli stessi modelli di dsfabio.com). Dei modelli si usano

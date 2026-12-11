@@ -1,0 +1,259 @@
+{
+ "items": {
+  "a1": {
+   "es": {
+    "name": "Tabla del Ponte",
+    "description": "Mortadela, jamón de Parma de 24 meses, squacquerone y crescentine fritas",
+    "labels": [
+     "Para compartir"
+    ]
+   },
+   "en": {
+    "labels": [
+     "For sharing"
+    ]
+   },
+   "fr": {
+    "labels": [
+     "À partager"
+    ]
+   }
+  },
+  "a2": {
+   "fr": {
+    "name": "Petits piments et ricotta",
+    "description": "Piments doux sautés, ricotta de brebis, huile nouvelle"
+   },
+   "es": {
+    "name": "Pimientos dulces y ricotta",
+    "description": "Pimientos dulces salteados, ricotta de oveja, aceite nuevo"
+   }
+  },
+  "a3": {
+   "en": {
+    "name": "Marinated anchovies",
+    "description": "Citrus, wild fennel and toasted bread"
+   },
+   "fr": {
+    "name": "Anchois marinés",
+    "description": "Agrumes, fenouil sauvage et pain grillé"
+   },
+   "es": {
+    "name": "Boquerones marinados",
+    "description": "Cítricos, hinojo silvestre y pan tostado"
+   }
+  },
+  "p2": {
+   "fr": {
+    "name": "Tortellini en bouillon de chapon",
+    "description": "Farcis de longe de porc, mortadelle et Parmigiano"
+   },
+   "es": {
+    "name": "Tortellini en caldo de capón",
+    "description": "Rellenos de lomo, mortadela y Parmigiano"
+   }
+  },
+  "p3": {
+   "en": {
+    "name": "Gramigna with sausage and peas",
+    "description": "Short egg pasta, Mora Romagnola pork sausage"
+   },
+   "fr": {
+    "name": "Gramigna saucisse et petits pois",
+    "description": "Pâtes courtes aux œufs, saucisse de porc Mora Romagnola"
+   },
+   "es": {
+    "name": "Gramigna con salchicha y guisantes",
+    "description": "Pasta corta al huevo, salchicha de cerdo Mora Romagnola"
+   }
+  },
+  "p4": {
+   "en": {
+    "name": "Balanzoni with butter and sage",
+    "description": "Green pasta filled with ricotta and mortadella"
+   },
+   "fr": {
+    "name": "Balanzoni beurre et sauge",
+    "description": "Pâtes vertes farcies à la ricotta et à la mortadelle"
+   },
+   "es": {
+    "name": "Balanzoni con mantequilla y salvia",
+    "description": "Pasta verde rellena de ricotta y mortadela"
+   }
+  },
+  "s1": {
+   "en": {
+    "name": "Bolognese cutlet",
+    "description": "Parma ham and melted Parmigiano, mashed potatoes"
+   },
+   "fr": {
+    "name": "Escalope à la bolonaise",
+    "description": "Jambon cru et Parmigiano fondu, purée de pommes de terre"
+   },
+   "es": {
+    "name": "Escalope a la boloñesa",
+    "description": "Jamón curado y Parmigiano fundido, puré de patatas"
+   }
+  },
+  "s2": {
+   "en": {
+    "name": "Meatballs in tomato sauce",
+    "description": "The way grandma made them, with country bread",
+    "labels": [
+     "Most popular"
+    ]
+   },
+   "fr": {
+    "name": "Boulettes à la sauce tomate",
+    "description": "Comme les faisait grand-mère, avec du pain de campagne",
+    "labels": [
+     "La plus demandée"
+    ]
+   },
+   "es": {
+    "name": "Albóndigas en salsa de tomate",
+    "description": "Como las hacía la abuela, con pan de pueblo",
+    "labels": [
+     "La más pedida"
+    ]
+   }
+  },
+  "s3": {
+   "en": {
+    "name": "Aubergine parmigiana",
+    "description": "Baked, with basil and fior di latte"
+   },
+   "fr": {
+    "name": "Aubergines à la parmesane",
+    "description": "Au four, avec basilic et fior di latte"
+   },
+   "es": {
+    "name": "Berenjenas a la parmesana",
+    "description": "Al horno, con albahaca y fior di latte"
+   }
+  },
+  "s4": {
+   "en": {
+    "name": "Spicy beef stew",
+    "description": "Chilli, red wine and soft polenta"
+   },
+   "fr": {
+    "name": "Ragoût de bœuf épicé",
+    "description": "Piment, vin rouge et polenta crémeuse"
+   },
+   "es": {
+    "name": "Estofado de ternera picante",
+    "description": "Guindilla, vino tinto y polenta cremosa"
+   }
+  },
+  "d1": {
+   "en": {
+    "name": "Zuppa inglese",
+    "description": "Alchermes, custard and chocolate"
+   },
+   "fr": {
+    "name": "Zuppa inglese",
+    "description": "Alchermes, crème pâtissière et chocolat"
+   },
+   "es": {
+    "name": "Zuppa inglese",
+    "description": "Alchermes, crema pastelera y chocolate"
+   }
+  },
+  "d2": {
+   "en": {
+    "name": "Rice cake",
+    "description": "With almonds and lemon zest"
+   },
+   "fr": {
+    "name": "Gâteau de riz",
+    "description": "Aux amandes et zeste de citron"
+   },
+   "es": {
+    "name": "Pastel de arroz",
+    "description": "Con almendras y piel de limón"
+   }
+  },
+  "d3": {
+   "en": {
+    "name": "Lemon sorbet",
+    "description": "Made here"
+   },
+   "fr": {
+    "name": "Sorbet au citron",
+    "description": "Fait maison"
+   },
+   "es": {
+    "name": "Sorbete de limón",
+    "description": "Hecho en casa"
+   }
+  },
+  "v3": {
+   "en": {
+    "name": "Mineral water"
+   },
+   "fr": {
+    "name": "Eau minérale"
+   },
+   "es": {
+    "name": "Agua mineral"
+   }
+  },
+  "v4": {
+   "en": {
+    "name": "Espresso"
+   },
+   "fr": {
+    "name": "Café"
+   },
+   "es": {
+    "name": "Café"
+   }
+  }
+ },
+ "sections": {
+  "primi": {
+   "en": {
+    "subtitle": "Pasta is rolled out every morning"
+   },
+   "fr": {
+    "subtitle": "Les pâtes sont abaissées chaque matin"
+   },
+   "es": {
+    "subtitle": "La pasta se estira cada mañana"
+   }
+  }
+ },
+ "info": {
+  "es": {
+   "hours": "Mar–Dom 12–15 h · 19–23 h"
+  }
+ },
+ "tasting": {
+  "fr": {
+   "title": "Le déjeuner du dimanche",
+   "items": [
+    "Planche du Ponte",
+    "Tortellini en bouillon",
+    "Tagliatelle au ragù",
+    "Zuppa inglese"
+   ],
+   "note": "Pour toute la table, vins non compris."
+  },
+  "es": {
+   "title": "La comida del domingo",
+   "items": [
+    "Tabla del Ponte",
+    "Tortellini en caldo",
+    "Tagliatelle al ragú",
+    "Zuppa inglese"
+   ],
+   "note": "Para toda la mesa, vinos no incluidos."
+  }
+ },
+ "extras": {
+  "es": {
+   "note": "El pan y la pasta los hacemos cada día. **Pregunta por las sugerencias del día** en la pizarra."
+  }
+ }
+}

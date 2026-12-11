@@ -1,0 +1,412 @@
+{
+ "slug": "velluto",
+ "name": "Velluto",
+ "city": "Milano",
+ "lang": "it",
+ "info": {
+  "kicker": "Cocktail bar",
+  "tagline": "Drink d’autore, musica bassa, luce calda. Dal tramonto in poi.",
+  "hours": "Mar–Dom 18–2",
+  "address": "Corso Garibaldi 7",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Cocktail bar",
+    "tagline": "Signature drinks, low music, warm light. From sunset onwards.",
+    "hours": "Tue–Sun 6 pm–2 am"
+   },
+   "fr": {
+    "kicker": "Bar à cocktails",
+    "tagline": "Cocktails d’auteur, musique douce, lumière chaude. Dès le coucher du soleil.",
+    "hours": "Mar–Dim 18h–2h"
+   },
+   "es": {
+    "kicker": "Coctelería",
+    "tagline": "Cócteles de autor, música baja, luz cálida. Desde el atardecer.",
+    "hours": "Mar–Dom 18–2 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "signature",
+    "title": "Signature",
+    "subtitle": "Nati al nostro bancone",
+    "items": [
+     {
+      "id": "g1",
+      "name": "Velluto Rosso",
+      "description": "Gin, bitter, vermouth al cacao, scorza d’arancia",
+      "price": 12,
+      "allergens": [
+       "solfiti"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Red Velvet",
+        "description": "Gin, bitter, cocoa vermouth, orange peel"
+       },
+       "fr": {
+        "name": "Velours Rouge",
+        "description": "Gin, bitter, vermouth au cacao, zeste d’orange"
+       },
+       "es": {
+        "name": "Terciopelo Rojo",
+        "description": "Ginebra, bitter, vermut de cacao, piel de naranja"
+       }
+      }
+     },
+     {
+      "id": "g2",
+      "name": "Nebbia",
+      "description": "Vodka, sakè, cetriolo, fiori di sambuco",
+      "price": 12,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Fog",
+        "description": "Vodka, sake, cucumber, elderflower"
+       },
+       "fr": {
+        "name": "Brume",
+        "description": "Vodka, saké, concombre, fleur de sureau"
+       },
+       "es": {
+        "name": "Niebla",
+        "description": "Vodka, sake, pepino, flor de saúco"
+       }
+      }
+     },
+     {
+      "id": "g3",
+      "name": "Ultima Luce",
+      "description": "Rum invecchiato, miele, lime, pepe rosa",
+      "price": 13,
+      "allergens": [],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Last Light",
+        "description": "Aged rum, honey, lime, pink pepper"
+       },
+       "fr": {
+        "name": "Dernière Lueur",
+        "description": "Rhum vieux, miel, citron vert, baies roses"
+       },
+       "es": {
+        "name": "Última Luz",
+        "description": "Ron añejo, miel, lima, pimienta rosa"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Signature",
+      "subtitle": "Born at our bar"
+     },
+     "fr": {
+      "title": "Signature",
+      "subtitle": "Nés à notre comptoir"
+     },
+     "es": {
+      "title": "De autor",
+      "subtitle": "Nacidos en nuestra barra"
+     }
+    }
+   },
+   {
+    "id": "classici",
+    "title": "Classici",
+    "subtitle": "Le ricette di sempre, fatte bene",
+    "items": [
+     {
+      "id": "k1",
+      "name": "Negroni",
+      "description": "Gin, Campari, vermouth rosso",
+      "price": 10,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Negroni",
+        "description": "Gin, Campari, red vermouth"
+       },
+       "fr": {
+        "name": "Negroni",
+        "description": "Gin, Campari, vermouth rouge"
+       },
+       "es": {
+        "name": "Negroni",
+        "description": "Ginebra, Campari, vermut rojo"
+       }
+      }
+     },
+     {
+      "id": "k2",
+      "name": "Old Fashioned",
+      "description": "Bourbon, zucchero, angostura",
+      "price": 11,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Old Fashioned",
+        "description": "Bourbon, sugar, Angostura"
+       },
+       "fr": {
+        "name": "Old Fashioned",
+        "description": "Bourbon, sucre, Angostura"
+       },
+       "es": {
+        "name": "Old Fashioned",
+        "description": "Bourbon, azúcar, Angostura"
+       }
+      }
+     },
+     {
+      "id": "k3",
+      "name": "Martini",
+      "description": "Gin o vodka, vermouth secco, oliva o scorza",
+      "price": 11,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Martini",
+        "description": "Gin or vodka, dry vermouth, olive or twist"
+       },
+       "fr": {
+        "name": "Martini",
+        "description": "Gin ou vodka, vermouth sec, olive ou zeste"
+       },
+       "es": {
+        "name": "Martini",
+        "description": "Ginebra o vodka, vermut seco, aceituna o piel"
+       }
+      }
+     },
+     {
+      "id": "k4",
+      "name": "Whisky Sour",
+      "description": "Whisky, limone, zucchero, albume",
+      "price": 10,
+      "allergens": [
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Whisky Sour",
+        "description": "Whisky, lemon, sugar, egg white"
+       },
+       "fr": {
+        "name": "Whisky Sour",
+        "description": "Whisky, citron, sucre, blanc d’œuf"
+       },
+       "es": {
+        "name": "Whisky Sour",
+        "description": "Whisky, limón, azúcar, clara de huevo"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Classics",
+      "subtitle": "The timeless recipes, done right"
+     },
+     "fr": {
+      "title": "Classiques",
+      "subtitle": "Les recettes de toujours, bien faites"
+     },
+     "es": {
+      "title": "Clásicos",
+      "subtitle": "Las recetas de siempre, bien hechas"
+     }
+    }
+   },
+   {
+    "id": "zero",
+    "title": "Analcolici",
+    "subtitle": "Stessa cura, zero alcol",
+    "items": [
+     {
+      "id": "z1",
+      "name": "Giardino",
+      "description": "Basilico, mela verde, lime, acqua tonica",
+      "price": 8,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Garden",
+        "description": "Basil, green apple, lime, tonic water"
+       },
+       "fr": {
+        "name": "Jardin",
+        "description": "Basilic, pomme verte, citron vert, tonic"
+       },
+       "es": {
+        "name": "Jardín",
+        "description": "Albahaca, manzana verde, lima, tónica"
+       }
+      }
+     },
+     {
+      "id": "z2",
+      "name": "Spritz Zero",
+      "description": "Aperitivo analcolico, soda, arancia",
+      "price": 7,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Spritz Zero",
+        "description": "Alcohol-free aperitif, soda, orange"
+       },
+       "fr": {
+        "name": "Spritz Zéro",
+        "description": "Apéritif sans alcool, soda, orange"
+       },
+       "es": {
+        "name": "Spritz Cero",
+        "description": "Aperitivo sin alcohol, soda, naranja"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Alcohol-free",
+      "subtitle": "Same care, zero alcohol"
+     },
+     "fr": {
+      "title": "Sans alcool",
+      "subtitle": "Même soin, zéro alcool"
+     },
+     "es": {
+      "title": "Sin alcohol",
+      "subtitle": "El mismo cuidado, cero alcohol"
+     }
+    }
+   },
+   {
+    "id": "cucina",
+    "title": "Da mangiare",
+    "subtitle": "Piccoli piatti da condividere",
+    "items": [
+     {
+      "id": "m1",
+      "name": "Olive e mandorle tostate",
+      "description": "",
+      "price": 5,
+      "allergens": [
+       "frutta"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Olives and toasted almonds",
+        "description": ""
+       },
+       "fr": {
+        "name": "Olives et amandes grillées",
+        "description": ""
+       },
+       "es": {
+        "name": "Aceitunas y almendras tostadas",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "m2",
+      "name": "Tagliere di salumi e formaggi",
+      "description": "Per due persone",
+      "price": 16,
+      "allergens": [
+       "latte",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cured meats and cheese board",
+        "description": "For two"
+       },
+       "fr": {
+        "name": "Planche de charcuterie et fromages",
+        "description": "Pour deux personnes"
+       },
+       "es": {
+        "name": "Tabla de embutidos y quesos",
+        "description": "Para dos personas"
+       }
+      }
+     },
+     {
+      "id": "m3",
+      "name": "Tartare di tonno",
+      "description": "Avocado, sesamo, lime",
+      "price": 14,
+      "allergens": [
+       "pesce",
+       "sesamo",
+       "soia"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tuna tartare",
+        "description": "Avocado, sesame, lime"
+       },
+       "fr": {
+        "name": "Tartare de thon",
+        "description": "Avocat, sésame, citron vert"
+       },
+       "es": {
+        "name": "Tartar de atún",
+        "description": "Aguacate, sésamo, lima"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "To eat",
+      "subtitle": "Small plates to share"
+     },
+     "fr": {
+      "title": "À grignoter",
+      "subtitle": "Petites assiettes à partager"
+     },
+     "es": {
+      "title": "Para comer",
+      "subtitle": "Platos pequeños para compartir"
+     }
+    }
+   }
+  ],
+  "extras": {
+   "note": "Chiedi al barman: ogni drink si può fare **anche analcolico**.",
+   "i18n": {
+    "en": {
+     "note": "Ask the bartender: every drink can also be made **alcohol-free**."
+    },
+    "fr": {
+     "note": "Demandez au barman : chaque cocktail existe aussi **sans alcool**."
+    },
+    "es": {
+     "note": "Pregunta al barman: cualquier cóctel se puede hacer **sin alcohol**."
+    }
+   }
+  }
+ }
+}
