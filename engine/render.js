@@ -370,6 +370,7 @@ ${footer(r, ctx)}
 ${filtersDialog(ctx)}
 ${otherDialogs(ctx)}
 <script>window.__DSM=${json(client)};</script>
+<script>${asset('fit-title.js')}</script>
 <script>${asset('menu.js')}</script>
 </body>
 </html>

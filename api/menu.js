@@ -638,8 +638,12 @@ function render(r, { preview = false, lia = null, lang = null, basePath = null }
   if (!preview) h = h.replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
   h = localizeCode(h, menuLang(r));
   if (lia) h = h.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);
+  // nome del locale sempre dentro lo schermo (nomi lunghi o con parole lunghe)
+  h = h.replace(/<\/body>/i, () => `<script>${fitTitleJs()}</script>\n</body>`);
   return h;
 }
+let FIT_JS;
+const fitTitleJs = () => (FIT_JS ??= fs.readFileSync(path.join(process.cwd(), 'assets', 'v2', 'fit-title.js'), 'utf8'));
 
 // ---------- /prova/<codice>: anteprima di Lia con "Attiva la prova" ----------
 const LIA_PRICE = 169;   // dopo la prova, in euro all'anno (come su dsfabio.com)
