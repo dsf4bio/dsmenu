@@ -28,8 +28,9 @@ test('14 allergeni con nome in ogni lingua e icona', () => {
   for (const a of ALLERGEN_KEYS) assert.match(ALLERGEN_ICONS[a], /^<svg/);
 });
 
-test('i codici dei modelli v2 rispettano il vincolo del database (mdc-NNN)', () => {
-  for (const t of THEMES) assert.match(t, /^mdc-1\d\d$/);
+test('i codici dei modelli rispettano il vincolo del database (mdc-NNN); ci sono tutti i 27', () => {
+  for (const t of THEMES) assert.match(t, /^mdc-(0(0[1-9]|1\d|2[01])|1\d\d)$/);
+  assert.equal(THEMES.length, 27);
 });
 
 // ---------- pagina ----------
@@ -179,12 +180,11 @@ test('anteprima di Lia con un modello v2: niente fascia ANTEPRIMA, sì attivazio
   assert.match(r.body, /href="\/prova\/b{32}\?lang=en"/);
 });
 
-test('i modelli attuali non cambiano: mdc-005 passa ancora dal vecchio percorso', async () => {
+test('anche i 21 modelli storici passano dal motore v2 (stessi codici)', async () => {
   reply = () => ({ ...clone(), theme: 'mdc-005', state: 'ok' });
   const r = await get('/api/menu?slug=osteria-di-prova&lang=fr');
   assert.equal(r.statusCode, 200);
-  assert.doesNotMatch(r.body, /data-theme="mdc-/);
-  assert.match(r.body, /<html lang="it"/);
+  assert.match(r.body, /<html lang="fr" data-theme="mdc-005"/);
 });
 
 test('nome del locale adattato allo schermo in tutti i modelli (vecchi e v2)', async () => {
@@ -194,4 +194,47 @@ test('nome del locale adattato allo schermo in tutti i modelli (vecchi e v2)', a
     assert.equal(r.statusCode, 200, theme);
     assert.match(r.body, /window\.dsmFitTitle = fit/, theme);
   }
+});
+
+test('colore del locale: accento regolato sul contrasto dello sfondo', () => {
+  const r = clone(); r.info.color = '#ffd400';
+  const h = renderV2(r, { theme: 'mdc-101' });
+  const m = h.match(/<style>:root\{--accent:(#[0-9a-f]{6});--on-accent:(#[0-9a-f]{6})\}<\/style>/);
+  assert.ok(m, 'colore inserito');
+  assert.notEqual(m[1], '#ffd400', 'giallo scurito per leggersi sulla carta');
+  r.info.color = 'rosso" onload="x';
+  assert.doesNotMatch(renderV2(r, { theme: 'mdc-101' }), /<style>:root\{--accent:/);
+});
+
+test('anteprima nel gestionale: ?tema= cambia modello, ?colore= prova il colore del locale (no = quello del modello)', async () => {
+  reply = () => ({ ...clone(), state: 'preview', info: { ...clone().info, color: '#1d5a34' } });
+  const tok = 'c'.repeat(36);
+  let r = await get(`/api/menu?preview=${tok}&tema=mdc-014&colore=1e4fa8`);
+  assert.equal(r.statusCode, 200);
+  assert.match(r.body, /data-theme="mdc-014"/);
+  assert.match(r.body, /<style>:root\{--accent:#[0-9a-f]{6};--on-accent:#(ffffff|111111)\}<\/style>/);
+  assert.doesNotMatch(r.body, /--accent:#1d5a34/);
+  r = await get(`/api/menu?preview=${tok}&colore=no`);
+  assert.doesNotMatch(r.body, /<style>:root\{--accent/);
+  r = await get(`/api/menu?preview=${tok}&colore=%3Cscript%3E`);
+  assert.match(r.body, /<style>:root\{--accent:/);   // valore non valido: resta il colore salvato
+  assert.doesNotMatch(r.body, /%3Cscript|<script>alert/);
+});
+
+test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra il colore leggibile; Smash lo usa come fondo', async () => {
+  const { brandColors, contrast } = await import('../engine/color.js');
+  for (const bg of ['#ffffff', '#f2ece1', '#0e1118', '#1d1915', '#ffd84a']) {
+    for (const c of ['#1e4fa8', '#b07a12', '#c8102e', '#ffd84a', '#777777', '#00ff00']) {
+      const b = brandColors(c, bg);
+      assert.ok(contrast(b.accent, bg) >= 5, `${c} su ${bg}: ${contrast(b.accent, bg)}`);
+      assert.ok(contrast(b.accent, b.onAccent) >= 4.5, `${c} su ${bg}: testo sopra ${contrast(b.accent, b.onAccent)}`);
+      const f = brandColors(c, bg, { fill: true });
+      assert.ok(contrast(f.accent, f.onAccent) >= 4.5);
+    }
+  }
+  assert.equal(brandColors('rosso', '#fff'), null);
+  reply = () => ({ ...clone(), theme: 'mdc-105', state: 'ok', info: { ...clone().info, color: '#ff5a1f' } });
+  const r = await get('/api/menu?slug=osteria-di-prova');
+  assert.match(r.body, /data-accent="fill"/);
+  assert.match(r.body, /--accent:#ff5a1f;--on-accent:#111111/);   // colore vivo, testo nero sopra
 });

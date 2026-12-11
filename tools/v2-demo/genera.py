@@ -177,3 +177,163 @@ save('pasticceria', venue('caffe-vetrina', 'Caffè Vetrina', 'Firenze', 'Bar e p
     ], **{'from': 18, 'to': 20}),
   ]))
 print('ok', sorted(os.listdir(OUT)))
+
+# ------------------------------------------------------------------ ristorante elegante
+save('ristorante', venue('gusto', 'Gusto 360°', 'Milano', 'Ristorante', 'Stagionalità, territorio e un pizzico di fantasia.', 'Mar–Sab 19:30–23',
+  'Via Brera 9',
+  ['Restaurant', 'Restaurant', 'Restaurante'],
+  ['Seasonality, local produce and a touch of imagination.', 'Saisonnalité, terroir et une pincée de fantaisie.', 'Temporada, territorio y una pizca de fantasía.'],
+  ['Tue–Sat 7:30–11 pm', 'Mar–Sam 19h30–23h', 'Mar–Sáb 19:30–23 h'],
+  [
+    sec('antipasti', 'Antipasti', 'Per cominciare', [('Starters', 'To begin'), ('Entrées', 'Pour commencer'), ('Entrantes', 'Para empezar')], [
+      it('a1', 'Battuta di fassona', 'Tuorlo marinato, nocciole tostate, senape antica', 16, ['uova', 'frutta', 'senape'], ('Fassona beef tartare', 'Cured yolk, toasted hazelnuts, wholegrain mustard'), ('Tartare de bœuf fassona', 'Jaune mariné, noisettes grillées, moutarde à l’ancienne'), ('Tartar de ternera fassona', 'Yema curada, avellanas tostadas, mostaza antigua'), flags=['consigliato']),
+      it('a2', 'Capasanta scottata', 'Crema di topinambur, nocciole, tartufo nero', 18, ['molluschi', 'latte', 'frutta'], ('Seared scallop', 'Jerusalem artichoke cream, hazelnuts, black truffle'), ('Saint-Jacques snackée', 'Crème de topinambour, noisettes, truffe noire'), ('Vieira a la plancha', 'Crema de aguaturma, avellanas, trufa negra'), flags=['stagione']),
+      it('a3', 'Uovo morbido', 'Patate affumicate, spinaci, parmigiano 36 mesi', 14, ['uova', 'latte'], ('Soft egg', 'Smoked potatoes, spinach, 36-month parmesan'), ('Œuf parfait', 'Pommes de terre fumées, épinards, parmesan 36 mois'), ('Huevo a baja temperatura', 'Patatas ahumadas, espinacas, parmesano de 36 meses'), diet='veg'),
+    ]),
+    sec('primi', 'Primi', 'Pasta fresca fatta da noi', [('Pasta', 'Fresh pasta made here'), ('Pâtes', 'Pâtes fraîches maison'), ('Pastas', 'Pasta fresca hecha en casa')], [
+      it('p1', 'Risotto allo zafferano', 'Midollo arrostito, gremolada', 22, ['latte', 'sedano'], ('Saffron risotto', 'Roasted marrow, gremolata'), ('Risotto au safran', 'Moelle rôtie, gremolata'), ('Risotto al azafrán', 'Tuétano asado, gremolata'), flags=['consigliato']),
+      it('p2', 'Tortelli di zucca', 'Burro nocciola, salvia, amaretto', 19, ['glutine', 'uova', 'latte', 'frutta'], ('Pumpkin tortelli', 'Brown butter, sage, amaretto'), ('Tortelli à la courge', 'Beurre noisette, sauge, amaretto'), ('Tortelli de calabaza', 'Mantequilla avellana, salvia, amaretto'), diet='veg'),
+      it('p3', 'Tagliolini al ragù di cortile', 'Ragù bianco di faraona e coniglio', 20, ['glutine', 'uova', 'sedano'], ('Tagliolini with farmyard ragù', 'White ragù of guinea fowl and rabbit'), ('Tagliolini au ragù de basse-cour', 'Ragù blanc de pintade et lapin'), ('Tagliolini con ragú de corral', 'Ragú blanco de pintada y conejo')),
+    ]),
+    sec('secondi', 'Secondi', '', [('Mains', ''), ('Plats', ''), ('Segundos', '')], [
+      it('s1', 'Guancia di vitello', 'Brasata al Barolo, purè di sedano rapa', 28, ['solfiti', 'sedano', 'latte'], ('Veal cheek', 'Braised in Barolo, celeriac purée'), ('Joue de veau', 'Braisée au Barolo, purée de céleri-rave'), ('Carrillera de ternera', 'Estofada al Barolo, puré de apionabo')),
+      it('s2', 'Rombo in crosta di sale', 'Verdure di stagione, olio al limone', 32, ['pesce'], ('Turbot in salt crust', 'Seasonal vegetables, lemon oil'), ('Turbot en croûte de sel', 'Légumes de saison, huile au citron'), ('Rodaballo a la sal', 'Verduras de temporada, aceite de limón')),
+    ]),
+    sec('dolci', 'Dolci', '', [('Desserts', ''), ('Desserts', ''), ('Postres', '')], [
+      it('d1', 'Tiramisù al cucchiaio', 'Savoiardi fatti da noi', 9, ['glutine', 'uova', 'latte'], ('Spoon tiramisù', 'Homemade ladyfingers'), ('Tiramisù à la cuillère', 'Biscuits à la cuillère maison'), ('Tiramisú a la cuchara', 'Bizcochos hechos en casa'), diet='veg'),
+      it('d2', 'Cioccolato e lampone', 'Cremoso fondente, sorbetto al lampone', 10, ['latte', 'uova'], ('Chocolate and raspberry', 'Dark chocolate cream, raspberry sorbet'), ('Chocolat et framboise', 'Crémeux noir, sorbet framboise'), ('Chocolate y frambuesa', 'Cremoso de chocolate negro, sorbete de frambuesa'), diet='veg'),
+    ]),
+  ],
+  tasting={'after': 'secondi', 'title': 'Percorso del territorio', 'price': 65, 'items': ['Battuta di fassona', 'Risotto allo zafferano', 'Guancia di vitello', 'Tiramisù al cucchiaio'], 'note': 'Per tutto il tavolo. Abbinamento vini +30 €.',
+           'i18n': {'en': {'title': 'Local tasting menu', 'items': ['Fassona beef tartare', 'Saffron risotto', 'Veal cheek', 'Spoon tiramisù'], 'note': 'For the whole table. Wine pairing +€30.'},
+                    'fr': {'title': 'Parcours du terroir', 'items': ['Tartare de bœuf fassona', 'Risotto au safran', 'Joue de veau', 'Tiramisù à la cuillère'], 'note': 'Pour toute la table. Accord mets et vins +30 €.'},
+                    'es': {'title': 'Menú del territorio', 'items': ['Tartar de ternera fassona', 'Risotto al azafrán', 'Carrillera de ternera', 'Tiramisú a la cuchara'], 'note': 'Para toda la mesa. Maridaje +30 €.'}}}))
+
+# ------------------------------------------------------------------ bistrot
+save('bistrot', venue('bistrot', 'Bistrot Urbano', 'Torino', 'Bistrot e caffetteria', 'Dalla colazione all’aperitivo, tutto fatto in casa.', 'Tutti i giorni 7–23',
+  'Corso Vittorio 21',
+  ['Bistro and café', 'Bistrot et café', 'Bistró y cafetería'],
+  ['From breakfast to aperitivo, everything homemade.', 'Du petit-déjeuner à l’apéritif, tout fait maison.', 'Del desayuno al aperitivo, todo hecho en casa.'],
+  ['Every day 7 am–11 pm', 'Tous les jours 7h–23h', 'Todos los días 7–23 h'],
+  [
+    sec('colazione', 'Colazione', 'Uova, pancake e lievitati', [('Breakfast', 'Eggs, pancakes and pastries'), ('Petit-déjeuner', 'Œufs, pancakes et viennoiseries'), ('Desayuno', 'Huevos, tortitas y bollería')], [
+      it('c1', 'Avocado toast', 'Pane di segale, uovo in camicia, semi', 9, ['glutine', 'uova', 'sesamo'], ('Avocado toast', 'Rye bread, poached egg, seeds'), ('Avocado toast', 'Pain de seigle, œuf poché, graines'), ('Tostada de aguacate', 'Pan de centeno, huevo poché, semillas'), diet='veg', flags=['consigliato']),
+      it('c2', 'Pancake', 'Sciroppo d’acero, frutti di bosco', 8, ['glutine', 'uova', 'latte'], ('Pancakes', 'Maple syrup, berries'), ('Pancakes', 'Sirop d’érable, fruits rouges'), ('Tortitas', 'Sirope de arce, frutos del bosque'), diet='veg'),
+      it('c3', 'Yogurt bowl', 'Granola della casa, miele, frutta', 7, ['latte', 'frutta', 'glutine'], ('Yogurt bowl', 'House granola, honey, fruit'), ('Bol de yaourt', 'Granola maison, miel, fruits'), ('Bol de yogur', 'Granola de la casa, miel, fruta'), diet='veg'),
+    ], **{'from': 7, 'to': 11.5}),
+    sec('pranzo', 'Pranzo', 'Bowl e piatti del giorno', [('Lunch', 'Bowls and daily dishes'), ('Déjeuner', 'Bowls et plats du jour'), ('Almuerzo', 'Bowls y platos del día')], [
+      it('l1', 'Buddha bowl', 'Riso venere, ceci, verdure arrosto, tahina', 12, ['sesamo'], ('Buddha bowl', 'Black rice, chickpeas, roast vegetables, tahini'), ('Buddha bowl', 'Riz noir, pois chiches, légumes rôtis, tahini'), ('Buddha bowl', 'Arroz negro, garbanzos, verduras asadas, tahini'), diet='vegan'),
+      it('l2', 'Club sandwich', 'Pollo, bacon, uovo, maionese, patatine', 13, ['glutine', 'uova', 'senape'], ('Club sandwich', 'Chicken, bacon, egg, mayo, fries'), ('Club sandwich', 'Poulet, bacon, œuf, mayonnaise, frites'), ('Sándwich club', 'Pollo, bacon, huevo, mayonesa, patatas')),
+      it('l3', 'Insalata di stagione', 'Pere, noci, gorgonzola, songino', 11, ['latte', 'frutta'], ('Seasonal salad', 'Pears, walnuts, gorgonzola, lamb’s lettuce'), ('Salade de saison', 'Poires, noix, gorgonzola, mâche'), ('Ensalada de temporada', 'Peras, nueces, gorgonzola, canónigos'), diet='veg', flags=['stagione']),
+    ], **{'from': 12, 'to': 15}),
+    sec('aperitivo', 'Aperitivo', 'Con il tagliere della casa', [('Aperitivo', 'With the house board'), ('Apéritif', 'Avec la planche maison'), ('Aperitivo', 'Con la tabla de la casa')], [
+      it('p1', 'Spritz', 'Aperol, prosecco, soda', 7, ['solfiti'], ('Spritz', 'Aperol, prosecco, soda'), ('Spritz', 'Aperol, prosecco, soda'), ('Spritz', 'Aperol, prosecco, soda')),
+      it('p2', 'Negroni', 'Gin, Campari, vermouth', 8, ['solfiti'], ('Negroni', 'Gin, Campari, vermouth'), ('Negroni', 'Gin, Campari, vermouth'), ('Negroni', 'Ginebra, Campari, vermut')),
+      it('p3', 'Kombucha della casa', 'Zenzero e limone', 5, [], ('House kombucha', 'Ginger and lemon'), ('Kombucha maison', 'Gingembre et citron'), ('Kombucha de la casa', 'Jengibre y limón'), diet='vegan', flags=['novita']),
+    ], **{'from': 17.5, 'to': 21}),
+    sec('caffe', 'Caffetteria', '', [('Coffee', ''), ('Café', ''), ('Cafetería', '')], [
+      it('k1', 'Espresso', '', 1.3, [], ('Espresso', ''), ('Espresso', ''), ('Espresso', '')),
+      it('k2', 'Cappuccino', 'Anche con latte d’avena', 1.8, ['latte'], ('Cappuccino', 'Oat milk available'), ('Cappuccino', 'Aussi au lait d’avoine'), ('Capuchino', 'También con bebida de avena')),
+      it('k3', 'Flat white', '', 3, ['latte'], ('Flat white', ''), ('Flat white', ''), ('Flat white', '')),
+    ]),
+  ]))
+
+# ------------------------------------------------------------------ pesce
+save('pesce', venue('onda-blu', 'Onda Blu', 'Cesenatico', 'Cucina di mare', 'Il pescato del giorno, dalla barca alla tavola.', 'Tutti i giorni 12–15 · 19–23',
+  'Porto Canale 14',
+  ['Seafood restaurant', 'Cuisine de la mer', 'Cocina de mar'],
+  ['The catch of the day, from boat to table.', 'La pêche du jour, du bateau à la table.', 'La pesca del día, del barco a la mesa.'],
+  ['Every day 12–3 pm · 7–11 pm', 'Tous les jours 12h–15h · 19h–23h', 'Todos los días 12–15 · 19–23 h'],
+  [
+    sec('crudi', 'Crudi', 'Pescato della notte', [('Raw', 'Caught last night'), ('Crus', 'Pêche de la nuit'), ('Crudos', 'Pescado esta noche')], [
+      it('r1', 'Tartare di tonno', 'Avocado, lime, sesamo', 16, ['pesce', 'sesamo'], ('Tuna tartare', 'Avocado, lime, sesame'), ('Tartare de thon', 'Avocat, citron vert, sésame'), ('Tartar de atún', 'Aguacate, lima, sésamo'), flags=['consigliato']),
+      it('r2', 'Ostriche', 'Sei pezzi, limone e scalogno', 18, ['molluschi'], ('Oysters', 'Six pieces, lemon and shallot'), ('Huîtres', 'Six pièces, citron et échalote'), ('Ostras', 'Seis piezas, limón y chalota')),
+      it('r3', 'Carpaccio di ricciola', 'Agrumi, finocchio, pepe rosa', 15, ['pesce'], ('Amberjack carpaccio', 'Citrus, fennel, pink pepper'), ('Carpaccio de sériole', 'Agrumes, fenouil, baies roses'), ('Carpaccio de pez limón', 'Cítricos, hinojo, pimienta rosa')),
+    ]),
+    sec('primi', 'Primi', '', [('Pasta', ''), ('Pâtes', ''), ('Pastas', '')], [
+      it('p1', 'Spaghetti alle vongole', 'Vongole veraci, aglio, prezzemolo', 16, ['glutine', 'molluschi'], ('Spaghetti with clams', 'Clams, garlic, parsley'), ('Spaghetti aux palourdes', 'Palourdes, ail, persil'), ('Espaguetis con almejas', 'Almejas, ajo, perejil'), flags=['consigliato']),
+      it('p2', 'Risotto alla pescatora', 'Cozze, vongole, gamberi, calamari', 19, ['crostacei', 'molluschi', 'latte', 'sedano'], ('Seafood risotto', 'Mussels, clams, prawns, squid'), ('Risotto de la mer', 'Moules, palourdes, crevettes, calamars'), ('Risotto marinero', 'Mejillones, almejas, gambas, calamares')),
+      it('p3', 'Passatelli con seppie e piselli', 'Ricetta romagnola', 17, ['glutine', 'uova', 'latte', 'molluschi'], ('Passatelli with cuttlefish and peas', 'A Romagna recipe'), ('Passatelli seiche et petits pois', 'Recette de Romagne'), ('Passatelli con sepia y guisantes', 'Receta de la Romaña'), flags=['stagione']),
+    ]),
+    sec('secondi', 'Secondi', '', [('Mains', ''), ('Plats', ''), ('Segundos', '')], [
+      it('s1', 'Grigliata mista', 'Pesce del giorno, gamberoni, calamari', 26, ['pesce', 'crostacei', 'molluschi'], ('Mixed grill', 'Fish of the day, king prawns, squid'), ('Grillade mixte', 'Poisson du jour, gambas, calamars'), ('Parrillada mixta', 'Pescado del día, langostinos, calamares')),
+      it('s2', 'Fritto di paranza', 'Pesce piccolo dell’Adriatico, limone', 18, ['pesce', 'glutine'], ('Fried small fish', 'Small Adriatic fish, lemon'), ('Friture du golfe', 'Petits poissons de l’Adriatique, citron'), ('Fritura de pescaíto', 'Pescado pequeño del Adriático, limón')),
+      it('s3', 'Branzino al forno', 'Patate, olive, pomodorini', 24, ['pesce'], ('Baked sea bass', 'Potatoes, olives, cherry tomatoes'), ('Bar au four', 'Pommes de terre, olives, tomates cerises'), ('Lubina al horno', 'Patatas, aceitunas, tomates cherry')),
+    ]),
+  ],
+  note='Il pesce cambia ogni giorno: **chiedi il pescato** al personale.',
+  ntr=['The fish changes every day: **ask our staff about the catch**.', 'Le poisson change chaque jour : **demandez la pêche du jour** au personnel.', 'El pescado cambia cada día: **pregunta por la pesca del día** al personal.']))
+
+# ------------------------------------------------------------------ pub
+save('pub', venue('hop-house', 'Hop House', 'Bergamo', 'Pub e birre artigianali', '12 spine che ruotano ogni settimana, cucina fino a tardi.', 'Tutti i giorni 18–2',
+  'Via Borgo Palazzo 40',
+  ['Pub and craft beer', 'Pub et bières artisanales', 'Pub y cervezas artesanas'],
+  ['12 taps that change every week, kitchen open late.', '12 tireuses qui changent chaque semaine, cuisine ouverte tard.', '12 grifos que cambian cada semana, cocina hasta tarde.'],
+  ['Every day 6 pm–2 am', 'Tous les jours 18h–2h', 'Todos los días 18–2 h'],
+  [
+    sec('spina', 'Alla spina', 'Media 0,4 l', [('On tap', 'Pint 0.4 l'), ('Pression', 'Pinte 0,4 l'), ('De barril', 'Pinta 0,4 l')], [
+      it('t1', 'Golden Hop', 'Blonde ale, 4,8%', 6, ['glutine'], ('Golden Hop', 'Blonde ale, 4.8%'), ('Golden Hop', 'Blonde ale, 4,8 %'), ('Golden Hop', 'Blonde ale, 4,8 %'), flags=['consigliato']),
+      it('t2', 'Hazy Days', 'New England IPA, 6,5%', 7, ['glutine'], ('Hazy Days', 'New England IPA, 6.5%'), ('Hazy Days', 'New England IPA, 6,5 %'), ('Hazy Days', 'New England IPA, 6,5 %'), flags=['novita']),
+      it('t3', 'Red Fox', 'Irish red ale, 5,2%', 6, ['glutine'], ('Red Fox', 'Irish red ale, 5.2%'), ('Red Fox', 'Irish red ale, 5,2 %'), ('Red Fox', 'Irish red ale, 5,2 %')),
+      it('t4', 'Black Velvet', 'Stout, 6%', 6.5, ['glutine'], ('Black Velvet', 'Stout, 6%'), ('Black Velvet', 'Stout, 6 %'), ('Black Velvet', 'Stout, 6 %')),
+    ]),
+    sec('cucina', 'Cucina', 'Fino all’una', [('Kitchen', 'Until 1 am'), ('Cuisine', 'Jusqu’à 1h'), ('Cocina', 'Hasta la una')], [
+      it('c1', 'Hop Burger', 'Manzo, cheddar, cipolla alla birra, bacon', 13, ['glutine', 'latte', 'senape', 'sesamo'], ('Hop Burger', 'Beef, cheddar, beer onions, bacon'), ('Hop Burger', 'Bœuf, cheddar, oignons à la bière, bacon'), ('Hop Burger', 'Ternera, cheddar, cebolla a la cerveza, bacon'), flags=['consigliato']),
+      it('c2', 'Fish & chips', 'Merluzzo in pastella alla birra, salsa tartara', 14, ['pesce', 'glutine', 'uova'], ('Fish & chips', 'Beer-battered cod, tartare sauce'), ('Fish & chips', 'Cabillaud en pâte à la bière, sauce tartare'), ('Fish & chips', 'Bacalao rebozado en cerveza, salsa tártara')),
+      it('c3', 'Alette piccanti', 'Otto pezzi, salsa blue cheese', 9, ['latte', 'sedano'], ('Hot wings', 'Eight pieces, blue cheese dip'), ('Ailes épicées', 'Huit pièces, sauce bleu'), ('Alitas picantes', 'Ocho piezas, salsa de queso azul'), spicy=True),
+      it('c4', 'Nachos', 'Formaggio fuso, jalapeño, guacamole', 8, ['latte'], ('Nachos', 'Melted cheese, jalapeño, guacamole'), ('Nachos', 'Fromage fondu, jalapeño, guacamole'), ('Nachos', 'Queso fundido, jalapeño, guacamole'), diet='veg', spicy=True),
+    ]),
+    sec('altro', 'Altro da bere', '', [('Other drinks', ''), ('Autres boissons', ''), ('Otras bebidas', '')], [
+      it('d1', 'Whisky torbato', '4 cl', 8, [], ('Peated whisky', '4 cl'), ('Whisky tourbé', '4 cl'), ('Whisky turbado', '4 cl')),
+      it('d2', 'Sidro', 'Bottiglia 0,33 l', 5, ['solfiti'], ('Cider', 'Bottle 0.33 l'), ('Cidre', 'Bouteille 0,33 l'), ('Sidra', 'Botella 0,33 l')),
+    ]),
+  ],
+  note='Tutte le birre contengono **glutine**. Chiedi la lista delle spine della settimana.',
+  ntr=['All beers contain **gluten**. Ask for this week’s tap list.', 'Toutes les bières contiennent du **gluten**. Demandez la liste des pressions de la semaine.', 'Todas las cervezas contienen **gluten**. Pide la lista de grifos de la semana.']))
+
+# ------------------------------------------------------------------ piadineria
+save('piadina', venue('al-testo', 'Al Testo', 'Rimini', 'Piadineria romagnola', 'Piadina tirata a mano e cotta sul testo di terracotta.', 'Tutti i giorni 11–23',
+  'Via Garibaldi 3',
+  ['Romagna piadina bar', 'Piadineria de Romagne', 'Piadinería romañola'],
+  ['Piadina rolled by hand and cooked on a terracotta griddle.', 'Piadina abaissée à la main et cuite sur le testo en terre cuite.', 'Piadina estirada a mano y cocida en el testo de barro.'],
+  ['Every day 11 am–11 pm', 'Tous les jours 11h–23h', 'Todos los días 11–23 h'],
+  [
+    sec('piadine', 'Piadine', 'Farcite e piegate a metà', [('Piadinas', 'Filled and folded in half'), ('Piadine', 'Garnies et pliées en deux'), ('Piadinas', 'Rellenas y dobladas por la mitad')], [
+      it('p1', 'Crudo, squacquerone e rucola', 'Il grande classico romagnolo', 7.5, ['glutine', 'latte'], ('Parma ham, squacquerone and rocket', 'The great Romagna classic'), ('Jambon cru, squacquerone et roquette', 'Le grand classique de Romagne'), ('Jamón, squacquerone y rúcula', 'El gran clásico de la Romaña'), flags=['consigliato']),
+      it('p2', 'Salsiccia e cipolla', 'Salsiccia alla piastra, cipolla stufata', 8, ['glutine'], ('Sausage and onion', 'Grilled sausage, stewed onion'), ('Saucisse et oignon', 'Saucisse grillée, oignon fondant'), ('Salchicha y cebolla', 'Salchicha a la plancha, cebolla pochada')),
+      it('p3', 'Verdure grigliate', 'Zucchine, melanzane, peperoni, stracchino', 7, ['glutine', 'latte'], ('Grilled vegetables', 'Courgette, aubergine, peppers, stracchino'), ('Légumes grillés', 'Courgette, aubergine, poivrons, stracchino'), ('Verduras a la parrilla', 'Calabacín, berenjena, pimientos, stracchino'), diet='veg'),
+    ]),
+    sec('crescioni', 'Crescioni', 'Chiusi e cotti sul testo', [('Crescioni', 'Sealed and cooked on the griddle'), ('Crescioni', 'Fermés et cuits sur le testo'), ('Crescioni', 'Cerrados y cocidos en el testo')], [
+      it('c1', 'Erbe di campo', 'Bietole, spinaci, pecorino', 7, ['glutine', 'latte'], ('Wild greens', 'Chard, spinach, pecorino'), ('Herbes des champs', 'Blettes, épinards, pecorino'), ('Hierbas del campo', 'Acelgas, espinacas, pecorino'), diet='veg', flags=['stagione']),
+      it('c2', 'Pomodoro e mozzarella', 'Origano', 6.5, ['glutine', 'latte'], ('Tomato and mozzarella', 'Oregano'), ('Tomate et mozzarella', 'Origan'), ('Tomate y mozzarella', 'Orégano'), diet='veg'),
+      it('c3', 'Patate e salsiccia', 'Rosmarino', 7.5, ['glutine'], ('Potato and sausage', 'Rosemary'), ('Pommes de terre et saucisse', 'Romarin'), ('Patata y salchicha', 'Romero')),
+    ]),
+    sec('dolci', 'Dolci', '', [('Sweet', ''), ('Desserts', ''), ('Dulces', '')], [
+      it('d1', 'Piadina alla Nutella', '', 5, ['glutine', 'latte', 'frutta', 'soia'], ('Nutella piadina', ''), ('Piadina au Nutella', ''), ('Piadina de Nutella', ''), diet='veg'),
+      it('d2', 'Sangiovese', 'Calice', 4.5, ['solfiti'], ('Sangiovese', 'Glass'), ('Sangiovese', 'Verre'), ('Sangiovese', 'Copa')),
+    ]),
+  ]))
+
+# ------------------------------------------------------------------ kebab
+save('kebab', venue('bosforo', 'Bosforo Kebab', 'Bologna', 'Kebab e street food', 'Carne marinata 24 ore, pane cotto nel forno a pietra.', 'Tutti i giorni 11–2',
+  'Via Indipendenza 70',
+  ['Kebab and street food', 'Kebab et street food', 'Kebab y street food'],
+  ['Meat marinated for 24 hours, bread baked in a stone oven.', 'Viande marinée 24 heures, pain cuit au four à pierre.', 'Carne marinada 24 horas, pan cocido en horno de piedra.'],
+  ['Every day 11 am–2 am', 'Tous les jours 11h–2h', 'Todos los días 11–2 h'],
+  [
+    sec('kebab', 'Kebab', 'Nel pane pita o nella piadina dürüm', [('Kebab', 'In pita or dürüm wrap'), ('Kebab', 'En pain pita ou en dürüm'), ('Kebab', 'En pan de pita o en dürüm')], [
+      it('k1', 'Kebab classico', 'Vitello e tacchino, insalata, pomodoro, salsa yogurt', 6.5, ['glutine', 'latte', 'sesamo'], ('Classic kebab', 'Veal and turkey, lettuce, tomato, yogurt sauce'), ('Kebab classique', 'Veau et dinde, salade, tomate, sauce yaourt'), ('Kebab clásico', 'Ternera y pavo, lechuga, tomate, salsa de yogur'), flags=['consigliato']),
+      it('k2', 'Kebab piccante', 'Con peperoncino e salsa harissa', 7, ['glutine', 'latte', 'sesamo'], ('Spicy kebab', 'With chilli and harissa'), ('Kebab épicé', 'Avec piment et harissa'), ('Kebab picante', 'Con guindilla y harissa'), spicy=True),
+      it('k3', 'Adana kebab', 'Spiedino di agnello speziato, bulgur', 10, ['glutine'], ('Adana kebab', 'Spiced lamb skewer, bulgur'), ('Adana kebab', 'Brochette d’agneau épicée, boulgour'), ('Adana kebab', 'Brocheta de cordero especiada, bulgur'), spicy=True),
+    ]),
+    sec('veg', 'Falafel e veg', '', [('Falafel and veggie', ''), ('Falafels et végé', ''), ('Falafel y veggie', '')], [
+      it('v1', 'Falafel', 'Ceci, erbe, salsa tahina', 6, ['glutine', 'sesamo'], ('Falafel', 'Chickpeas, herbs, tahini sauce'), ('Falafels', 'Pois chiches, herbes, sauce tahini'), ('Falafel', 'Garbanzos, hierbas, salsa tahini'), diet='vegan'),
+      it('v2', 'Halloumi alla griglia', 'Verdure, menta, melograno', 7.5, ['latte', 'glutine'], ('Grilled halloumi', 'Vegetables, mint, pomegranate'), ('Halloumi grillé', 'Légumes, menthe, grenade'), ('Halloumi a la plancha', 'Verduras, menta, granada'), diet='veg', flags=['novita']),
+    ]),
+    sec('piatti', 'Al piatto', 'Con riso, insalata e patatine', [('Plates', 'With rice, salad and fries'), ('Assiettes', 'Avec riz, salade et frites'), ('Platos', 'Con arroz, ensalada y patatas')], [
+      it('p1', 'Piatto kebab', 'Doppia carne', 11, ['latte', 'sesamo'], ('Kebab plate', 'Double meat'), ('Assiette kebab', 'Double viande'), ('Plato de kebab', 'Doble carne')),
+      it('p2', 'Iskender', 'Kebab su pane, salsa di pomodoro, yogurt, burro', 12, ['glutine', 'latte'], ('Iskender', 'Kebab on bread, tomato sauce, yogurt, butter'), ('Iskender', 'Kebab sur pain, sauce tomate, yaourt, beurre'), ('Iskender', 'Kebab sobre pan, salsa de tomate, yogur, mantequilla')),
+      it('p3', 'Baklava', 'Tre pezzi, pistacchio', 4, ['glutine', 'frutta', 'latte'], ('Baklava', 'Three pieces, pistachio'), ('Baklava', 'Trois pièces, pistache'), ('Baklava', 'Tres piezas, pistacho'), diet='veg'),
+    ]),
+  ]))
+print('ok', sorted(os.listdir(OUT)))

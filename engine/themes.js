@@ -1,3 +1,5 @@
+import { REMAKE_THEMES } from './themes-remake.js';
+
 // =====================================================================
 // Modelli v2: ogni modello è solo grafica (un CSS) sopra il motore comune.
 // Codici mdc-101 e seguenti (il database accetta qualsiasi mdc-NNN): è quello salvato nel gestionale come tema del menu.
@@ -6,11 +8,14 @@
 //   color      colore della barra del browser sul telefono
 //   index      numerazione delle sezioni: 'num' (01, 02…) o 'none'
 //   allergens  'text' (nomi per esteso) o 'icons' (icone con il nome per i lettori di schermo)
+//   bg         colore dello sfondo: serve per regolare il colore del locale (info.color) sul contrasto
+//   art        true: piatti disegnati (assets/piatti.js) dove non c'è la foto
 //   demo       menu di fantasia per le pagine dimostrative (tools/v2-demo/<demo>.json; osteria = tests/fixture-v2-osteria.json)
 // =====================================================================
 
 export const V2_THEMES = {
   'mdc-101': {
+    bg: '#f2ece1',
     label: 'Carta',
     family: 'trattoria · osteria · ristorante',
     css: 'carta.css',
@@ -21,6 +26,7 @@ export const V2_THEMES = {
     demo: 'osteria',
   },
   'mdc-102': {
+    bg: '#fbf5ea',
     label: 'Fornace',
     family: 'pizzeria',
     css: 'fornace.css',
@@ -31,6 +37,7 @@ export const V2_THEMES = {
     demo: 'pizzeria',
   },
   'mdc-103': {
+    bg: '#0e1118',
     label: 'Notturno',
     family: 'cocktail bar · wine bar',
     css: 'notturno.css',
@@ -41,6 +48,7 @@ export const V2_THEMES = {
     demo: 'cocktail',
   },
   'mdc-104': {
+    bg: '#f6f3ec',
     label: 'Washi',
     family: 'sushi · cucina giapponese',
     css: 'washi.css',
@@ -51,9 +59,12 @@ export const V2_THEMES = {
     demo: 'sushi',
   },
   'mdc-105': {
+    bg: '#ffd84a',
     label: 'Smash',
     family: 'hamburgeria · street food',
     css: 'smash.css',
+    // il colore fa da fondo a prezzi, numeri e pulsanti (con il testo sopra), non da testo
+    accentFill: true,
     fonts: ['/assets/fonts/v2-archivoblack.woff2', '/assets/fonts/v2-spacemono-400.woff2'],
     color: '#ffd84a',
     index: 'num',
@@ -61,6 +72,7 @@ export const V2_THEMES = {
     demo: 'burger',
   },
   'mdc-106': {
+    bg: '#f9ece8',
     label: 'Vetrina',
     family: 'bar · pasticceria · caffetteria',
     css: 'vetrina.css',
@@ -70,6 +82,8 @@ export const V2_THEMES = {
     allergens: 'icons',
     demo: 'pasticceria',
   },
+  // i 21 modelli storici rifatti sul motore v2 (tools/v2-remake/genera.py)
+  ...REMAKE_THEMES,
 };
 
 export const isV2 = (name) => Object.prototype.hasOwnProperty.call(V2_THEMES, name);

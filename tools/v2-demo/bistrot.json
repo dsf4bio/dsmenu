@@ -1,0 +1,423 @@
+{
+ "slug": "bistrot",
+ "name": "Bistrot Urbano",
+ "city": "Torino",
+ "lang": "it",
+ "info": {
+  "kicker": "Bistrot e caffetteria",
+  "tagline": "Dalla colazione all’aperitivo, tutto fatto in casa.",
+  "hours": "Tutti i giorni 7–23",
+  "address": "Corso Vittorio 21",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Bistro and café",
+    "tagline": "From breakfast to aperitivo, everything homemade.",
+    "hours": "Every day 7 am–11 pm"
+   },
+   "fr": {
+    "kicker": "Bistrot et café",
+    "tagline": "Du petit-déjeuner à l’apéritif, tout fait maison.",
+    "hours": "Tous les jours 7h–23h"
+   },
+   "es": {
+    "kicker": "Bistró y cafetería",
+    "tagline": "Del desayuno al aperitivo, todo hecho en casa.",
+    "hours": "Todos los días 7–23 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "colazione",
+    "title": "Colazione",
+    "subtitle": "Uova, pancake e lievitati",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Avocado toast",
+      "description": "Pane di segale, uovo in camicia, semi",
+      "price": 9,
+      "allergens": [
+       "glutine",
+       "uova",
+       "sesamo"
+      ],
+      "diet": "veg",
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Avocado toast",
+        "description": "Rye bread, poached egg, seeds"
+       },
+       "fr": {
+        "name": "Avocado toast",
+        "description": "Pain de seigle, œuf poché, graines"
+       },
+       "es": {
+        "name": "Tostada de aguacate",
+        "description": "Pan de centeno, huevo poché, semillas"
+       }
+      }
+     },
+     {
+      "id": "c2",
+      "name": "Pancake",
+      "description": "Sciroppo d’acero, frutti di bosco",
+      "price": 8,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Pancakes",
+        "description": "Maple syrup, berries"
+       },
+       "fr": {
+        "name": "Pancakes",
+        "description": "Sirop d’érable, fruits rouges"
+       },
+       "es": {
+        "name": "Tortitas",
+        "description": "Sirope de arce, frutos del bosque"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Yogurt bowl",
+      "description": "Granola della casa, miele, frutta",
+      "price": 7,
+      "allergens": [
+       "latte",
+       "frutta",
+       "glutine"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Yogurt bowl",
+        "description": "House granola, honey, fruit"
+       },
+       "fr": {
+        "name": "Bol de yaourt",
+        "description": "Granola maison, miel, fruits"
+       },
+       "es": {
+        "name": "Bol de yogur",
+        "description": "Granola de la casa, miel, fruta"
+       }
+      }
+     }
+    ],
+    "from": 7,
+    "to": 11.5,
+    "i18n": {
+     "en": {
+      "title": "Breakfast",
+      "subtitle": "Eggs, pancakes and pastries"
+     },
+     "fr": {
+      "title": "Petit-déjeuner",
+      "subtitle": "Œufs, pancakes et viennoiseries"
+     },
+     "es": {
+      "title": "Desayuno",
+      "subtitle": "Huevos, tortitas y bollería"
+     }
+    }
+   },
+   {
+    "id": "pranzo",
+    "title": "Pranzo",
+    "subtitle": "Bowl e piatti del giorno",
+    "items": [
+     {
+      "id": "l1",
+      "name": "Buddha bowl",
+      "description": "Riso venere, ceci, verdure arrosto, tahina",
+      "price": 12,
+      "allergens": [
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Buddha bowl",
+        "description": "Black rice, chickpeas, roast vegetables, tahini"
+       },
+       "fr": {
+        "name": "Buddha bowl",
+        "description": "Riz noir, pois chiches, légumes rôtis, tahini"
+       },
+       "es": {
+        "name": "Buddha bowl",
+        "description": "Arroz negro, garbanzos, verduras asadas, tahini"
+       }
+      }
+     },
+     {
+      "id": "l2",
+      "name": "Club sandwich",
+      "description": "Pollo, bacon, uovo, maionese, patatine",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "uova",
+       "senape"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Club sandwich",
+        "description": "Chicken, bacon, egg, mayo, fries"
+       },
+       "fr": {
+        "name": "Club sandwich",
+        "description": "Poulet, bacon, œuf, mayonnaise, frites"
+       },
+       "es": {
+        "name": "Sándwich club",
+        "description": "Pollo, bacon, huevo, mayonesa, patatas"
+       }
+      }
+     },
+     {
+      "id": "l3",
+      "name": "Insalata di stagione",
+      "description": "Pere, noci, gorgonzola, songino",
+      "price": 11,
+      "allergens": [
+       "latte",
+       "frutta"
+      ],
+      "diet": "veg",
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Seasonal salad",
+        "description": "Pears, walnuts, gorgonzola, lamb’s lettuce"
+       },
+       "fr": {
+        "name": "Salade de saison",
+        "description": "Poires, noix, gorgonzola, mâche"
+       },
+       "es": {
+        "name": "Ensalada de temporada",
+        "description": "Peras, nueces, gorgonzola, canónigos"
+       }
+      }
+     }
+    ],
+    "from": 12,
+    "to": 15,
+    "i18n": {
+     "en": {
+      "title": "Lunch",
+      "subtitle": "Bowls and daily dishes"
+     },
+     "fr": {
+      "title": "Déjeuner",
+      "subtitle": "Bowls et plats du jour"
+     },
+     "es": {
+      "title": "Almuerzo",
+      "subtitle": "Bowls y platos del día"
+     }
+    }
+   },
+   {
+    "id": "aperitivo",
+    "title": "Aperitivo",
+    "subtitle": "Con il tagliere della casa",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Spritz",
+      "description": "Aperol, prosecco, soda",
+      "price": 7,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Spritz",
+        "description": "Aperol, prosecco, soda"
+       },
+       "fr": {
+        "name": "Spritz",
+        "description": "Aperol, prosecco, soda"
+       },
+       "es": {
+        "name": "Spritz",
+        "description": "Aperol, prosecco, soda"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Negroni",
+      "description": "Gin, Campari, vermouth",
+      "price": 8,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Negroni",
+        "description": "Gin, Campari, vermouth"
+       },
+       "fr": {
+        "name": "Negroni",
+        "description": "Gin, Campari, vermouth"
+       },
+       "es": {
+        "name": "Negroni",
+        "description": "Ginebra, Campari, vermut"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Kombucha della casa",
+      "description": "Zenzero e limone",
+      "price": 5,
+      "allergens": [],
+      "diet": "vegan",
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "House kombucha",
+        "description": "Ginger and lemon"
+       },
+       "fr": {
+        "name": "Kombucha maison",
+        "description": "Gingembre et citron"
+       },
+       "es": {
+        "name": "Kombucha de la casa",
+        "description": "Jengibre y limón"
+       }
+      }
+     }
+    ],
+    "from": 17.5,
+    "to": 21,
+    "i18n": {
+     "en": {
+      "title": "Aperitivo",
+      "subtitle": "With the house board"
+     },
+     "fr": {
+      "title": "Apéritif",
+      "subtitle": "Avec la planche maison"
+     },
+     "es": {
+      "title": "Aperitivo",
+      "subtitle": "Con la tabla de la casa"
+     }
+    }
+   },
+   {
+    "id": "caffe",
+    "title": "Caffetteria",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "k1",
+      "name": "Espresso",
+      "description": "",
+      "price": 1.3,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Espresso",
+        "description": ""
+       },
+       "fr": {
+        "name": "Espresso",
+        "description": ""
+       },
+       "es": {
+        "name": "Espresso",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "k2",
+      "name": "Cappuccino",
+      "description": "Anche con latte d’avena",
+      "price": 1.8,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cappuccino",
+        "description": "Oat milk available"
+       },
+       "fr": {
+        "name": "Cappuccino",
+        "description": "Aussi au lait d’avoine"
+       },
+       "es": {
+        "name": "Capuchino",
+        "description": "También con bebida de avena"
+       }
+      }
+     },
+     {
+      "id": "k3",
+      "name": "Flat white",
+      "description": "",
+      "price": 3,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Flat white",
+        "description": ""
+       },
+       "fr": {
+        "name": "Flat white",
+        "description": ""
+       },
+       "es": {
+        "name": "Flat white",
+        "description": ""
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Coffee",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Café",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Cafetería",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}
