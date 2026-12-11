@@ -1,0 +1,178 @@
+// Test dei modelli v2 (mdc-101 e seguenti): node --test tests/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { T, UI_LANGS, ALLERGEN_KEYS, ALLERGEN_NAMES } from '../engine/i18n.js';
+import { ALLERGEN_ICONS } from '../engine/icons.js';
+import { V2_THEMES } from '../engine/themes.js';
+import { renderV2 } from '../engine/render.js';
+
+const FIX = JSON.parse(readFileSync(new URL('./fixture-v2-osteria.json', import.meta.url)));
+const clone = () => JSON.parse(JSON.stringify(FIX));
+const THEMES = Object.keys(V2_THEMES);
+// solo il contenuto: senza CSS e script in linea (che contengono parole come isNaN o .preview-band)
+const page = (h) => h.replace(/<style>[\s\S]*?<\/style>|<script>(?!window\.__DSM)[\s\S]*?<\/script>/g, '');
+
+// ---------- dizionario ----------
+test('ogni lingua ha tutte le scritte dell\'italiano, nessuna vuota', () => {
+  const keys = Object.keys(T.it).sort();
+  for (const l of UI_LANGS) {
+    assert.deepEqual(Object.keys(T[l]).sort(), keys, `chiavi diverse in ${l}`);
+    for (const k of keys) assert.ok(String(T[l][k]).trim(), `${l}.${k} vuota`);
+  }
+});
+
+test('14 allergeni con nome in ogni lingua e icona', () => {
+  assert.equal(ALLERGEN_KEYS.length, 14);
+  for (const l of UI_LANGS) for (const a of ALLERGEN_KEYS) assert.ok(ALLERGEN_NAMES[l][a], `${l}.${a}`);
+  for (const a of ALLERGEN_KEYS) assert.match(ALLERGEN_ICONS[a], /^<svg/);
+});
+
+test('i codici dei modelli v2 rispettano il vincolo del database (mdc-NNN)', () => {
+  for (const t of THEMES) assert.match(t, /^mdc-1\d\d$/);
+});
+
+// ---------- pagina ----------
+for (const theme of THEMES) {
+  for (const lang of UI_LANGS) {
+    test(`${theme} in ${lang}: pagina completa e coerente`, () => {
+      const h = renderV2(clone(), { theme, lang });
+      assert.match(h, new RegExp(`<html lang="${lang}" data-theme="${theme}"`));
+      assert.doesNotMatch(page(h), /undefined|\[object Object\]|NaN/);
+      assert.match(h, /<meta name="robots" content="index, follow">/);
+      // una versione per lingua, collegate tra loro per Google
+      for (const l of UI_LANGS) assert.match(h, new RegExp(`hreflang="${l}" href="https://dsmenu.it/osteria-di-prova${l === 'it' ? '' : `\\?lang=${l}`}"`));
+      assert.match(h, /hreflang="x-default"/);
+      assert.match(h, new RegExp(`<link rel="canonical" href="https://dsmenu.it/osteria-di-prova${lang === 'it' ? '' : `\\?lang=${lang}`}">`));
+      // scritte fisse nella lingua giusta
+      assert.ok(h.includes(T[lang].filtersTitle));
+      assert.ok(h.includes(T[lang].al.replace(/’/g, '&#39;').slice(0, 30)) || h.includes(T[lang].al.slice(0, 30)));
+      // un solo h1, tutte le sezioni e tutti i piatti
+      assert.equal(h.match(/<h1/g).length, 1);
+      assert.equal(h.match(/<section class="sec"/g).length, 5);
+      assert.equal(h.match(/<li class="dish/g).length, 18);
+    });
+  }
+}
+
+test('traduzione del piatto se c\'è, altrimenti originale segnato come italiano', () => {
+  const h = renderV2(clone(), { theme: THEMES[0], lang: 'en' });
+  assert.match(h, /aria-haspopup="dialog">Tagliatelle with ragù</);
+  assert.match(h, /aria-haspopup="dialog" lang="it">Alici marinate</);
+  assert.match(h, /<p class="dish-d" lang="it">Agrumi/);
+  assert.match(h, /<h2 id="s-antipasti-t">Starters<\/h2>/);
+});
+
+test('lingua del menu = lingua del cliente; ?lang sconosciuta ignorata', () => {
+  const r = clone(); r.lang = 'fr';
+  assert.match(renderV2(r, { theme: THEMES[0] }), /<html lang="fr"/);
+  assert.match(renderV2(r, { theme: THEMES[0], lang: 'xx' }), /<html lang="fr"/);
+  r.lang = 'de';
+  assert.match(renderV2(r, { theme: THEMES[0] }), /<html lang="en"/);
+});
+
+test('prezzi nel formato di ogni lingua', () => {
+  assert.match(renderV2(clone(), { theme: THEMES[0], lang: 'it' }), /<data value="18">18,00 €<\/data>/);
+  assert.match(renderV2(clone(), { theme: THEMES[0], lang: 'en' }), /<data value="18">€18\.00<\/data>/);
+});
+
+test('testi del locale sempre resi innocui', () => {
+  const r = clone();
+  r.name = '<script>alert(1)</script>';
+  r.data.sections[0].items[0].name = '"><img src=x onerror=alert(1)>';
+  r.data.sections[0].items[0].description = '</p><script>x</script>';
+  r.info.tagline = '<b>ciao</b>';
+  const h = renderV2(r, { theme: THEMES[0] });
+  assert.doesNotMatch(h, /<script>alert|<img src=x|<script>x<\/script>|<b>ciao<\/b>/);
+  // l'unico script in linea con dati è __DSM, senza "<" non codificati
+  const data = h.match(/window\.__DSM=(.*?);<\/script>/)[1];
+  assert.doesNotMatch(data, /</);
+});
+
+test('piatto esaurito: niente "+" per sceglierlo, prezzo barrato dal tema', () => {
+  const h = renderV2(clone(), { theme: THEMES[0] });
+  const so = h.match(/<li class="dish is-so"[\s\S]*?<\/li>\n/)[0];
+  assert.doesNotMatch(so, /dish-add/);
+  assert.match(so, /Esaurito/);
+});
+
+test('dati per i filtri: allergeni, dieta e testo di ricerca senza accenti', () => {
+  const h = renderV2(clone(), { theme: THEMES[0] });
+  assert.match(h, /id="d-s-dolci-d3" data-al="" data-diet="vegan"/);
+  assert.match(h, /id="d-s-secondi-s4" data-al="solfiti sedano" data-hot/);
+  assert.match(h, /data-q="tagliatelle al ragu ragu bianco/);
+});
+
+test('sezione con orario: fascia oraria visibile e dati per "ora in servizio"', () => {
+  const h = renderV2(clone(), { theme: THEMES[0] });
+  assert.match(h, /id="s-secondi" aria-labelledby="s-secondi-t" data-from="19" data-to="23"/);
+  assert.match(h, /<time>19:00<\/time>–<time>23:00<\/time>/);
+});
+
+test('percorso dopo la sezione indicata, con titolo tradotto o originale', () => {
+  const en = renderV2(clone(), { theme: THEMES[0], lang: 'en' });
+  assert.ok(en.indexOf('id="tasting-t">Sunday lunch') > en.indexOf('id="s-primi"'));
+  assert.ok(en.indexOf('id="tasting-t"') < en.indexOf('id="s-secondi"'));
+  assert.match(renderV2(clone(), { theme: THEMES[0], lang: 'es' }), /id="tasting-t" lang="it">Il pranzo della domenica/);
+});
+
+test('anteprima: non indicizzata, senza canonical, con fascia; senza fascia se richiesto', () => {
+  const h = renderV2(clone(), { theme: THEMES[0], preview: true, basePath: '/anteprima/abc' });
+  assert.match(h, /content="noindex, nofollow"/);
+  assert.doesNotMatch(h, /rel="canonical"|hreflang="x-default"/);
+  assert.match(h, /ANTEPRIMA · versione 3/);
+  assert.match(h, /href="\/anteprima\/abc\?lang=fr"/);
+  assert.doesNotMatch(page(renderV2(clone(), { theme: THEMES[0], preview: true, band: false })), /preview-band/);
+});
+
+test('menu minimo (solo nome e un piatto senza dati facoltativi)', () => {
+  const h = renderV2({ slug: 'x', name: 'Bar', lang: 'it', data: { sections: [{ title: 'Caffè', items: [{ name: 'Espresso' }] }] } }, { theme: THEMES[0] });
+  assert.match(h, /Espresso/);
+  assert.doesNotMatch(page(h), /undefined|NaN|class="note"|class="tasting"|dish-p/);
+});
+
+// ---------- dalla richiesta alla pagina (api/menu.js) ----------
+let reply;
+globalThis.fetch = async () => new Response(JSON.stringify(reply()), { status: 200 });
+const { default: handler } = await import('../api/menu.js');
+async function get(p) {
+  const res = { headers: {}, statusCode: 0, body: '', setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(b) { this.body = b || ''; } };
+  await handler({ url: p }, res);
+  return res;
+}
+
+test('/<slug>?lang=en con un modello v2: pagina in inglese, dati strutturati e conteggio visite', async () => {
+  reply = () => ({ ...clone(), state: 'ok' });
+  const r = await get('/api/menu?slug=osteria-di-prova&lang=en');
+  assert.equal(r.statusCode, 200);
+  assert.match(r.body, /<html lang="en" data-theme="mdc-101"/);
+  assert.match(r.body, /application\/ld\+json/);
+  assert.match(r.body, /menu_view_hit/);
+  assert.match(r.headers['cache-control'], /s-maxage=60/);
+});
+
+test('menu in pausa con un modello v2: avviso sopra il menu, non indicizzato', async () => {
+  reply = () => ({ ...clone(), state: 'paused' });
+  const r = await get('/api/menu?slug=osteria-di-prova');
+  assert.match(r.body, /id="dsm-pause"/);
+  assert.match(r.body, /noindex, nofollow/);
+  assert.doesNotMatch(r.body, /rel="canonical"/);
+});
+
+test('anteprima di Lia con un modello v2: niente fascia ANTEPRIMA, sì attivazione', async () => {
+  reply = () => ({ ...clone(), state: 'preview', lead: {}, test: false });
+  const r = await get(`/api/menu?lia=${'b'.repeat(32)}&lang=fr`);
+  assert.equal(r.statusCode, 200);
+  assert.match(r.body, /<html lang="fr"/);
+  assert.doesNotMatch(page(r.body), /preview-band/);
+  assert.match(r.body, /lia-prova\.js/);
+  assert.match(r.body, /href="\/prova\/b{32}\?lang=en"/);
+});
+
+test('i modelli attuali non cambiano: mdc-005 passa ancora dal vecchio percorso', async () => {
+  reply = () => ({ ...clone(), theme: 'mdc-005', state: 'ok' });
+  const r = await get('/api/menu?slug=osteria-di-prova&lang=fr');
+  assert.equal(r.statusCode, 200);
+  assert.doesNotMatch(r.body, /data-theme="mdc-/);
+  assert.match(r.body, /<html lang="it"/);
+});
