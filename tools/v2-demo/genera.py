@@ -363,6 +363,29 @@ save('birrificio', venue('copper-fox', 'The Copper Fox', 'Milano', 'Birrificio a
   note='Visita al birrificio ogni sabato alle 17, con **degustazione** di quattro birre.',
   ntr=['Brewery tour every Saturday at 5 pm, with a **tasting** of four beers.', 'Visite de la brasserie chaque samedi à 17h, avec **dégustation** de quatre bières.', 'Visita a la cervecería cada sábado a las 17, con **cata** de cuatro cervezas.']))
 
+# ------------------------------------------------------------------ izakaya (mdc-015 «Sakura»)
+save('izakaya', venue('sakura', 'Sakura', 'Milano', 'Sushi e izakaya', 'Sushi, ramen e gyoza come in una sera a Shibuya.', 'Mar–Dom 18:30–24',
+  'Via Paolo Sarpi 22',
+  ['Sushi and izakaya', 'Sushi et izakaya', 'Sushi e izakaya'],
+  ['Sushi, ramen and gyoza like a night out in Shibuya.', 'Sushi, ramen et gyoza comme un soir à Shibuya.', 'Sushi, ramen y gyozas como una noche en Shibuya.'],
+  ['Tue–Sun 6:30 pm–midnight', 'Mar–dim 18h30–24h', 'Mar–dom 18:30–24 h'],
+  [
+    sec('sushi', 'Sushi', 'Tagliato al banco', [('Sushi', 'Cut at the counter'), ('Sushi', 'Découpé au comptoir'), ('Sushi', 'Cortado en la barra')], [
+      it('s1', 'Nigiri di salmone', 'Due pezzi, salmone scottato', 5, ['pesce'], ('Salmon nigiri', 'Two pieces, seared salmon'), ('Nigiri au saumon', 'Deux pièces, saumon snacké'), ('Nigiri de salmón', 'Dos piezas, salmón marcado'), flags=['consigliato']),
+      it('s2', 'Dragon roll', 'Tempura di gambero, avocado, salsa teriyaki', 14, ['crostacei', 'glutine', 'soia', 'sesamo', 'uova'], ('Dragon roll', 'Prawn tempura, avocado, teriyaki sauce'), ('Dragon roll', 'Tempura de crevette, avocat, sauce teriyaki'), ('Dragon roll', 'Tempura de gamba, aguacate, salsa teriyaki')),
+      it('s3', 'Hosomaki di cetriolo', 'Sei pezzi', 4, ['sesamo'], ('Cucumber hosomaki', 'Six pieces'), ('Hosomaki au concombre', 'Six pièces'), ('Hosomaki de pepino', 'Seis piezas'), diet='vegan'),
+    ]),
+    sec('ramen', 'Ramen', 'Brodo cotto 12 ore', [('Ramen', 'Broth simmered for 12 hours'), ('Ramen', 'Bouillon mijoté 12 heures'), ('Ramen', 'Caldo cocinado 12 horas')], [
+      it('r1', 'Tonkotsu', 'Maiale, uovo marinato, cipollotto', 15, ['glutine', 'uova', 'soia', 'sesamo'], ('Tonkotsu', 'Pork, marinated egg, spring onion'), ('Tonkotsu', 'Porc, œuf mariné, cébette'), ('Tonkotsu', 'Cerdo, huevo marinado, cebolleta'), flags=['consigliato']),
+      it('r2', 'Miso piccante', 'Tofu, mais, olio al peperoncino', 14, ['glutine', 'soia', 'sesamo'], ('Spicy miso', 'Tofu, corn, chilli oil'), ('Miso épicé', 'Tofu, maïs, huile pimentée'), ('Miso picante', 'Tofu, maíz, aceite de guindilla'), diet='vegan', spicy=True),
+    ]),
+    sec('izakaya', 'Izakaya', 'Da dividere', [('Izakaya', 'To share'), ('Izakaya', 'À partager'), ('Izakaya', 'Para compartir')], [
+      it('i1', 'Gyoza', 'Cinque ravioli di maiale alla piastra', 7, ['glutine', 'soia', 'sesamo'], ('Gyoza', 'Five pan-fried pork dumplings'), ('Gyoza', 'Cinq raviolis de porc grillés'), ('Gyozas', 'Cinco empanadillas de cerdo a la plancha')),
+      it('i2', 'Edamame', 'Sale grosso', 4.5, ['soia'], ('Edamame', 'Coarse salt'), ('Edamame', 'Gros sel'), ('Edamame', 'Sal gruesa'), diet='vegan'),
+      it('i3', 'Karaage', 'Pollo fritto, maionese al lime', 8, ['glutine', 'uova', 'soia'], ('Karaage', 'Fried chicken, lime mayo'), ('Karaage', 'Poulet frit, mayonnaise au citron vert'), ('Karaage', 'Pollo frito, mayonesa de lima'), flags=['novita']),
+    ]),
+  ]))
+
 print('ok', sorted(os.listdir(OUT)))
 
 # ------------------------------------------------------------------ ristorante elegante
@@ -709,5 +732,28 @@ save('birrificio', venue('copper-fox', 'The Copper Fox', 'Milano', 'Birrificio a
   ],
   note='Visita al birrificio ogni sabato alle 17, con **degustazione** di quattro birre.',
   ntr=['Brewery tour every Saturday at 5 pm, with a **tasting** of four beers.', 'Visite de la brasserie chaque samedi à 17h, avec **dégustation** de quatre bières.', 'Visita a la cervecería cada sábado a las 17, con **cata** de cuatro cervezas.']))
+
+# ------------------------------------------------------------------ izakaya (mdc-015 «Sakura»)
+save('izakaya', venue('sakura', 'Sakura', 'Milano', 'Sushi e izakaya', 'Sushi, ramen e gyoza come in una sera a Shibuya.', 'Mar–Dom 18:30–24',
+  'Via Paolo Sarpi 22',
+  ['Sushi and izakaya', 'Sushi et izakaya', 'Sushi e izakaya'],
+  ['Sushi, ramen and gyoza like a night out in Shibuya.', 'Sushi, ramen et gyoza comme un soir à Shibuya.', 'Sushi, ramen y gyozas como una noche en Shibuya.'],
+  ['Tue–Sun 6:30 pm–midnight', 'Mar–dim 18h30–24h', 'Mar–dom 18:30–24 h'],
+  [
+    sec('sushi', 'Sushi', 'Tagliato al banco', [('Sushi', 'Cut at the counter'), ('Sushi', 'Découpé au comptoir'), ('Sushi', 'Cortado en la barra')], [
+      it('s1', 'Nigiri di salmone', 'Due pezzi, salmone scottato', 5, ['pesce'], ('Salmon nigiri', 'Two pieces, seared salmon'), ('Nigiri au saumon', 'Deux pièces, saumon snacké'), ('Nigiri de salmón', 'Dos piezas, salmón marcado'), flags=['consigliato']),
+      it('s2', 'Dragon roll', 'Tempura di gambero, avocado, salsa teriyaki', 14, ['crostacei', 'glutine', 'soia', 'sesamo', 'uova'], ('Dragon roll', 'Prawn tempura, avocado, teriyaki sauce'), ('Dragon roll', 'Tempura de crevette, avocat, sauce teriyaki'), ('Dragon roll', 'Tempura de gamba, aguacate, salsa teriyaki')),
+      it('s3', 'Hosomaki di cetriolo', 'Sei pezzi', 4, ['sesamo'], ('Cucumber hosomaki', 'Six pieces'), ('Hosomaki au concombre', 'Six pièces'), ('Hosomaki de pepino', 'Seis piezas'), diet='vegan'),
+    ]),
+    sec('ramen', 'Ramen', 'Brodo cotto 12 ore', [('Ramen', 'Broth simmered for 12 hours'), ('Ramen', 'Bouillon mijoté 12 heures'), ('Ramen', 'Caldo cocinado 12 horas')], [
+      it('r1', 'Tonkotsu', 'Maiale, uovo marinato, cipollotto', 15, ['glutine', 'uova', 'soia', 'sesamo'], ('Tonkotsu', 'Pork, marinated egg, spring onion'), ('Tonkotsu', 'Porc, œuf mariné, cébette'), ('Tonkotsu', 'Cerdo, huevo marinado, cebolleta'), flags=['consigliato']),
+      it('r2', 'Miso piccante', 'Tofu, mais, olio al peperoncino', 14, ['glutine', 'soia', 'sesamo'], ('Spicy miso', 'Tofu, corn, chilli oil'), ('Miso épicé', 'Tofu, maïs, huile pimentée'), ('Miso picante', 'Tofu, maíz, aceite de guindilla'), diet='vegan', spicy=True),
+    ]),
+    sec('izakaya', 'Izakaya', 'Da dividere', [('Izakaya', 'To share'), ('Izakaya', 'À partager'), ('Izakaya', 'Para compartir')], [
+      it('i1', 'Gyoza', 'Cinque ravioli di maiale alla piastra', 7, ['glutine', 'soia', 'sesamo'], ('Gyoza', 'Five pan-fried pork dumplings'), ('Gyoza', 'Cinq raviolis de porc grillés'), ('Gyozas', 'Cinco empanadillas de cerdo a la plancha')),
+      it('i2', 'Edamame', 'Sale grosso', 4.5, ['soia'], ('Edamame', 'Coarse salt'), ('Edamame', 'Gros sel'), ('Edamame', 'Sal gruesa'), diet='vegan'),
+      it('i3', 'Karaage', 'Pollo fritto, maionese al lime', 8, ['glutine', 'uova', 'soia'], ('Karaage', 'Fried chicken, lime mayo'), ('Karaage', 'Poulet frit, mayonnaise au citron vert'), ('Karaage', 'Pollo frito, mayonesa de lima'), flags=['novita']),
+    ]),
+  ]))
 
 print('ok', sorted(os.listdir(OUT)))

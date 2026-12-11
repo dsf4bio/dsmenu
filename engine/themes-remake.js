@@ -1,5 +1,5 @@
-// Generato da tools/v2-remake/genera.py: 13 dei 21 modelli storici rifatti sul motore v2
-// (gli altri 8 sono in engine/themes.js, da tools/v2-nuovi/genera.py).
+// Generato da tools/v2-remake/genera.py: 10 dei 21 modelli storici rifatti sul motore v2
+// (gli altri 11 sono in engine/themes.js, da tools/v2-nuovi/genera.py).
 // Stessi codici di sempre (mdc-001 … mdc-021): i menu esistenti cambiano solo d'aspetto.
 export const REMAKE_THEMES = {
   "mdc-001": {
@@ -68,23 +68,6 @@ export const REMAKE_THEMES = {
     "venue": {
       "name": "Osteria del Borgo",
       "city": "Brisighella"
-    }
-  },
-  "mdc-006": {
-    "label": "Onda Blu",
-    "family": "cucina di mare",
-    "css": "r-onda-blu.css",
-    "fonts": [
-      "/assets/fonts/librebaskerville-10595e97.woff2"
-    ],
-    "color": "#f6efe2",
-    "bg": "#f6efe2",
-    "index": "none",
-    "allergens": "icons",
-    "demo": "pesce",
-    "venue": {
-      "name": "Onda Blu",
-      "city": "Cesenatico"
     }
   },
   "mdc-007": {
@@ -187,40 +170,6 @@ export const REMAKE_THEMES = {
     "venue": {
       "name": "Al Testo",
       "city": "Rimini"
-    }
-  },
-  "mdc-013": {
-    "label": "Bosforo Kebab",
-    "family": "kebab e street food",
-    "css": "r-bosforo.css",
-    "fonts": [
-      "/assets/fonts/monoton-6e84fd8a.woff2"
-    ],
-    "color": "#0b1730",
-    "bg": "#0b1730",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "kebab",
-    "venue": {
-      "name": "Bosforo Kebab",
-      "city": "Bologna"
-    }
-  },
-  "mdc-015": {
-    "label": "Sakura Neon",
-    "family": "sushi con le luci al neon",
-    "css": "r-sakura-neon.css",
-    "fonts": [
-      "/assets/fonts/syne-c37e2fa5.woff2"
-    ],
-    "color": "#0d0a1f",
-    "bg": "#0d0a1f",
-    "index": "none",
-    "allergens": "icons",
-    "demo": "sushi",
-    "venue": {
-      "name": "Sakura Neon",
-      "city": "Milano"
     }
   }
 };

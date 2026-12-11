@@ -32,7 +32,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('aggiornato', path.relative(path.dirname(root), f)); } };
 const CODES = Object.keys(V2_THEMES).filter((c) => CATALOG[c]);
 const SITE_LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
-const THUMB_V = '20261211c';   // da cambiare quando si rifanno le miniature
+const THUMB_V = '20261211d';   // da cambiare quando si rifanno le miniature
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escJ = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 

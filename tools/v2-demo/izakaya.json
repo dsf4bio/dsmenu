@@ -1,0 +1,310 @@
+{
+ "slug": "sakura",
+ "name": "Sakura",
+ "city": "Milano",
+ "lang": "it",
+ "info": {
+  "kicker": "Sushi e izakaya",
+  "tagline": "Sushi, ramen e gyoza come in una sera a Shibuya.",
+  "hours": "Mar–Dom 18:30–24",
+  "address": "Via Paolo Sarpi 22",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Sushi and izakaya",
+    "tagline": "Sushi, ramen and gyoza like a night out in Shibuya.",
+    "hours": "Tue–Sun 6:30 pm–midnight"
+   },
+   "fr": {
+    "kicker": "Sushi et izakaya",
+    "tagline": "Sushi, ramen et gyoza comme un soir à Shibuya.",
+    "hours": "Mar–dim 18h30–24h"
+   },
+   "es": {
+    "kicker": "Sushi e izakaya",
+    "tagline": "Sushi, ramen y gyozas como una noche en Shibuya.",
+    "hours": "Mar–dom 18:30–24 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "sushi",
+    "title": "Sushi",
+    "subtitle": "Tagliato al banco",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Nigiri di salmone",
+      "description": "Due pezzi, salmone scottato",
+      "price": 5,
+      "allergens": [
+       "pesce"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Salmon nigiri",
+        "description": "Two pieces, seared salmon"
+       },
+       "fr": {
+        "name": "Nigiri au saumon",
+        "description": "Deux pièces, saumon snacké"
+       },
+       "es": {
+        "name": "Nigiri de salmón",
+        "description": "Dos piezas, salmón marcado"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Dragon roll",
+      "description": "Tempura di gambero, avocado, salsa teriyaki",
+      "price": 14,
+      "allergens": [
+       "crostacei",
+       "glutine",
+       "soia",
+       "sesamo",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Dragon roll",
+        "description": "Prawn tempura, avocado, teriyaki sauce"
+       },
+       "fr": {
+        "name": "Dragon roll",
+        "description": "Tempura de crevette, avocat, sauce teriyaki"
+       },
+       "es": {
+        "name": "Dragon roll",
+        "description": "Tempura de gamba, aguacate, salsa teriyaki"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "name": "Hosomaki di cetriolo",
+      "description": "Sei pezzi",
+      "price": 4,
+      "allergens": [
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Cucumber hosomaki",
+        "description": "Six pieces"
+       },
+       "fr": {
+        "name": "Hosomaki au concombre",
+        "description": "Six pièces"
+       },
+       "es": {
+        "name": "Hosomaki de pepino",
+        "description": "Seis piezas"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Sushi",
+      "subtitle": "Cut at the counter"
+     },
+     "fr": {
+      "title": "Sushi",
+      "subtitle": "Découpé au comptoir"
+     },
+     "es": {
+      "title": "Sushi",
+      "subtitle": "Cortado en la barra"
+     }
+    }
+   },
+   {
+    "id": "ramen",
+    "title": "Ramen",
+    "subtitle": "Brodo cotto 12 ore",
+    "items": [
+     {
+      "id": "r1",
+      "name": "Tonkotsu",
+      "description": "Maiale, uovo marinato, cipollotto",
+      "price": 15,
+      "allergens": [
+       "glutine",
+       "uova",
+       "soia",
+       "sesamo"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tonkotsu",
+        "description": "Pork, marinated egg, spring onion"
+       },
+       "fr": {
+        "name": "Tonkotsu",
+        "description": "Porc, œuf mariné, cébette"
+       },
+       "es": {
+        "name": "Tonkotsu",
+        "description": "Cerdo, huevo marinado, cebolleta"
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "name": "Miso piccante",
+      "description": "Tofu, mais, olio al peperoncino",
+      "price": 14,
+      "allergens": [
+       "glutine",
+       "soia",
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Spicy miso",
+        "description": "Tofu, corn, chilli oil"
+       },
+       "fr": {
+        "name": "Miso épicé",
+        "description": "Tofu, maïs, huile pimentée"
+       },
+       "es": {
+        "name": "Miso picante",
+        "description": "Tofu, maíz, aceite de guindilla"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Ramen",
+      "subtitle": "Broth simmered for 12 hours"
+     },
+     "fr": {
+      "title": "Ramen",
+      "subtitle": "Bouillon mijoté 12 heures"
+     },
+     "es": {
+      "title": "Ramen",
+      "subtitle": "Caldo cocinado 12 horas"
+     }
+    }
+   },
+   {
+    "id": "izakaya",
+    "title": "Izakaya",
+    "subtitle": "Da dividere",
+    "items": [
+     {
+      "id": "i1",
+      "name": "Gyoza",
+      "description": "Cinque ravioli di maiale alla piastra",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "soia",
+       "sesamo"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Gyoza",
+        "description": "Five pan-fried pork dumplings"
+       },
+       "fr": {
+        "name": "Gyoza",
+        "description": "Cinq raviolis de porc grillés"
+       },
+       "es": {
+        "name": "Gyozas",
+        "description": "Cinco empanadillas de cerdo a la plancha"
+       }
+      }
+     },
+     {
+      "id": "i2",
+      "name": "Edamame",
+      "description": "Sale grosso",
+      "price": 4.5,
+      "allergens": [
+       "soia"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Edamame",
+        "description": "Coarse salt"
+       },
+       "fr": {
+        "name": "Edamame",
+        "description": "Gros sel"
+       },
+       "es": {
+        "name": "Edamame",
+        "description": "Sal gruesa"
+       }
+      }
+     },
+     {
+      "id": "i3",
+      "name": "Karaage",
+      "description": "Pollo fritto, maionese al lime",
+      "price": 8,
+      "allergens": [
+       "glutine",
+       "uova",
+       "soia"
+      ],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Karaage",
+        "description": "Fried chicken, lime mayo"
+       },
+       "fr": {
+        "name": "Karaage",
+        "description": "Poulet frit, mayonnaise au citron vert"
+       },
+       "es": {
+        "name": "Karaage",
+        "description": "Pollo frito, mayonesa de lima"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Izakaya",
+      "subtitle": "To share"
+     },
+     "fr": {
+      "title": "Izakaya",
+      "subtitle": "À partager"
+     },
+     "es": {
+      "title": "Izakaya",
+      "subtitle": "Para compartir"
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

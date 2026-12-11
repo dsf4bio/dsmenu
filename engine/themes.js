@@ -83,7 +83,40 @@ export const V2_THEMES = {
   },
   // i 21 modelli storici rifatti sul motore v2 (tools/v2-remake/genera.py)
   ...REMAKE_THEMES,
-  // 8 modelli storici ridisegnati da capo (tools/v2-nuovi/genera.py): stessi codici, stile tutto nuovo
+  // 11 modelli storici ridisegnati da capo (tools/v2-nuovi/genera.py): stessi codici, stile tutto nuovo
+  'mdc-006': {
+    bg: '#e9f1f2',
+    label: 'Onda Blu',
+    family: 'cucina di mare',
+    css: 'n-nautica.css',
+    fonts: [],
+    color: '#e9f1f2',
+    index: 'num',
+    allergens: 'text',
+    demo: 'pesce',
+  },
+  'mdc-013': {
+    bg: '#fbf8f1',
+    label: 'Bosforo Kebab',
+    family: 'kebab · street food',
+    css: 'n-iznik.css',
+    fonts: [],
+    color: '#fbf8f1',
+    index: 'none',
+    allergens: 'icons',
+    demo: 'kebab',
+  },
+  'mdc-015': {
+    bg: '#fff7f9',
+    label: 'Sakura',
+    family: 'sushi · izakaya',
+    css: 'n-manga.css',
+    fonts: [],
+    color: '#fff7f9',
+    index: 'num',
+    allergens: 'icons',
+    demo: 'izakaya',
+  },
   'mdc-004': {
     bg: '#f6f5f0',
     label: 'Linea',
