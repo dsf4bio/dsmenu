@@ -1,0 +1,91 @@
+{
+  "_nota": "Dati di prova per i test e per l'anteprima dei modelli v2: locale e piatti di fantasia.",
+  "slug": "osteria-di-prova",
+  "name": "Osteria del Ponte Vecchio",
+  "city": "Bologna",
+  "lang": "it",
+  "theme": "mdc-101",
+  "version": 3,
+  "info": {
+    "kicker": "Cucina bolognese dal mercato",
+    "tagline": "Sfoglia tirata al mattarello, vino sfuso e la lavagna che cambia ogni giorno.",
+    "hours": "Mar–Dom 12–15 · 19–23",
+    "address": "Via del Ponte 12",
+    "phone": "+39 051 000 0000",
+    "website": "https://example.com",
+    "instagram": "https://instagram.com/example",
+    "reviews": "https://example.com/recensioni",
+    "vat": "IT00000000000",
+    "i18n": {
+      "en": { "kicker": "Bolognese cooking from the market", "tagline": "Pasta rolled by hand, house wine and a blackboard that changes every day.", "hours": "Tue–Sun 12–3 pm · 7–11 pm" },
+      "fr": { "kicker": "Cuisine bolonaise du marché", "tagline": "Pâtes abaissées au rouleau, vin en carafe et une ardoise qui change chaque jour.", "hours": "Mar–Dim 12h–15h · 19h–23h" },
+      "es": { "kicker": "Cocina boloñesa de mercado", "tagline": "Pasta estirada a mano, vino de la casa y una pizarra que cambia cada día." }
+    }
+  },
+  "data": {
+    "sections": [
+      {
+        "id": "antipasti", "title": "Antipasti", "subtitle": "Per cominciare, da dividere al centro del tavolo",
+        "i18n": { "en": { "title": "Starters", "subtitle": "To begin, for sharing" }, "fr": { "title": "Entrées", "subtitle": "Pour commencer, à partager" }, "es": { "title": "Entrantes", "subtitle": "Para empezar, para compartir" } },
+        "items": [
+          { "id": "a1", "name": "Tagliere del Ponte", "description": "Mortadella, prosciutto di Parma 24 mesi, squacquerone e crescentine fritte", "price": 18, "allergens": ["glutine", "latte"], "labels": ["Da dividere"], "flags": ["consigliato"],
+            "i18n": { "en": { "name": "Ponte board", "description": "Mortadella, 24-month Parma ham, squacquerone cheese and fried crescentine" }, "fr": { "name": "Planche du Ponte", "description": "Mortadelle, jambon de Parme 24 mois, squacquerone et crescentine frites" } } },
+          { "id": "a2", "name": "Friggitelli e ricotta", "description": "Peperoncini dolci saltati, ricotta di pecora, olio nuovo", "price": 9, "allergens": ["latte"], "diet": "veg",
+            "i18n": { "en": { "name": "Sweet peppers and ricotta", "description": "Sautéed sweet peppers, sheep's ricotta, new-season oil" } } },
+          { "id": "a3", "name": "Alici marinate", "description": "Agrumi, finocchietto e pane bruscato", "price": 11, "allergens": ["pesce", "glutine"], "flags": ["stagione"] }
+        ]
+      },
+      {
+        "id": "primi", "title": "Primi", "subtitle": "La sfoglia è tirata ogni mattina",
+        "i18n": { "en": { "title": "Pasta" }, "fr": { "title": "Pâtes" }, "es": { "title": "Pastas" } },
+        "items": [
+          { "id": "p1", "name": "Tagliatelle al ragù", "description": "Ragù bianco e rosso cotto sei ore, Parmigiano Reggiano 30 mesi", "price": 14, "allergens": ["glutine", "uova", "latte", "sedano"], "flags": ["consigliato"],
+            "i18n": { "en": { "name": "Tagliatelle with ragù", "description": "Six-hour meat sauce, 30-month Parmigiano Reggiano" }, "fr": { "name": "Tagliatelle au ragù", "description": "Ragù mijoté six heures, Parmigiano Reggiano 30 mois" }, "es": { "name": "Tagliatelle al ragú", "description": "Ragú cocinado seis horas, Parmigiano Reggiano de 30 meses" } } },
+          { "id": "p2", "name": "Tortellini in brodo di cappone", "description": "Ripieno di lombo, mortadella e Parmigiano", "price": 16, "allergens": ["glutine", "uova", "latte", "sedano"],
+            "i18n": { "en": { "name": "Tortellini in capon broth", "description": "Filled with pork loin, mortadella and Parmigiano" } } },
+          { "id": "p3", "name": "Gramigna salsiccia e piselli", "description": "Pasta corta all'uovo, salsiccia di mora romagnola", "price": 13, "allergens": ["glutine", "uova"], "flags": ["novita"] },
+          { "id": "p4", "name": "Balanzoni burro e salvia", "description": "Pasta verde ripiena di ricotta e mortadella", "price": 14, "allergens": ["glutine", "uova", "latte"], "flags": ["esaurito"] }
+        ]
+      },
+      {
+        "id": "secondi", "title": "Secondi", "from": 19, "to": 23,
+        "i18n": { "en": { "title": "Mains" }, "fr": { "title": "Plats" }, "es": { "title": "Segundos" } },
+        "items": [
+          { "id": "s1", "name": "Cotoletta alla bolognese", "description": "Prosciutto crudo e Parmigiano fuso, purè di patate", "price": 22, "allergens": ["glutine", "uova", "latte"] },
+          { "id": "s2", "name": "Polpette al sugo di pomodoro", "description": "Come le faceva la nonna, con pane casereccio", "price": 15, "allergens": ["glutine", "uova", "latte", "sedano"], "labels": ["La più chiesta"] },
+          { "id": "s3", "name": "Melanzane alla parmigiana", "description": "Al forno, con basilico e fior di latte", "price": 13, "allergens": ["latte"], "diet": "veg", "spicy": false },
+          { "id": "s4", "name": "Spezzatino di manzo piccante", "description": "Peperoncino, vino rosso e polenta morbida", "price": 18, "allergens": ["solfiti", "sedano"], "spicy": true, "flags": ["offerta"] }
+        ]
+      },
+      {
+        "id": "dolci", "title": "Dolci",
+        "i18n": { "en": { "title": "Desserts" }, "fr": { "title": "Desserts" }, "es": { "title": "Postres" } },
+        "items": [
+          { "id": "d1", "name": "Zuppa inglese", "description": "Alchermes, crema pasticcera e cioccolato", "price": 7, "allergens": ["glutine", "uova", "latte"] },
+          { "id": "d2", "name": "Torta di riso", "description": "Con mandorle e scorza di limone", "price": 6, "allergens": ["uova", "latte", "frutta"] },
+          { "id": "d3", "name": "Sorbetto al limone", "description": "Fatto da noi", "price": 5, "allergens": [], "diet": "vegan" }
+        ]
+      },
+      {
+        "id": "vini", "title": "Vini e bevande",
+        "i18n": { "en": { "title": "Wine & drinks" }, "fr": { "title": "Vins et boissons" }, "es": { "title": "Vinos y bebidas" } },
+        "items": [
+          { "id": "v1", "name": "Lambrusco di Sorbara", "description": "Calice", "price": 5, "allergens": ["solfiti"], "i18n": { "en": { "description": "Glass" }, "fr": { "description": "Verre" }, "es": { "description": "Copa" } } },
+          { "id": "v2", "name": "Pignoletto frizzante", "description": "Calice", "price": 5, "allergens": ["solfiti"], "i18n": { "en": { "description": "Glass" }, "fr": { "description": "Verre" }, "es": { "description": "Copa" } } },
+          { "id": "v3", "name": "Acqua minerale", "description": "75 cl", "price": 3, "allergens": [] },
+          { "id": "v4", "name": "Caffè", "price": 1.5, "allergens": [] }
+        ]
+      }
+    ],
+    "extras": {
+      "tasting": {
+        "after": "primi", "title": "Il pranzo della domenica", "price": 42,
+        "items": ["Tagliere del Ponte", "Tortellini in brodo", "Tagliatelle al ragù", "Zuppa inglese"],
+        "note": "Per tutto il tavolo, vini esclusi.",
+        "i18n": { "en": { "title": "Sunday lunch", "items": ["Ponte board", "Tortellini in broth", "Tagliatelle with ragù", "Zuppa inglese"], "note": "For the whole table, wine not included." } }
+      },
+      "note": "Il pane e la pasta sono fatti da noi ogni giorno. **Chiedi le proposte del giorno** scritte sulla lavagna.",
+      "i18n": { "en": { "note": "Bread and pasta are made here every day. **Ask about today's specials** on the blackboard." }, "fr": { "note": "Le pain et les pâtes sont faits maison chaque jour. **Demandez les suggestions du jour** à l'ardoise." } }
+    }
+  }
+}

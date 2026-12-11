@@ -12,6 +12,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { qrPng } from './lib/qr-png.js';
+import { renderV2 } from '../engine/render.js';
+import { isV2 } from '../engine/themes.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xzhbyxvlrxemujrqatbl.supabase.co';
 // chiave pubblica (publishable): può stare qui, i dati sono protetti dal database
@@ -579,7 +581,14 @@ function localizeCode(h, lang) {
   return h;
 }
 
-function render(r, { preview = false, lia = null } = {}) {
+function render(r, { preview = false, lia = null, lang = null, basePath = null } = {}) {
+  // modelli v2 (mdc-101 e seguenti): motore comune in engine/, scritte in 4 lingue
+  if (isV2(r.theme)) {
+    let v = renderV2(r, { theme: r.theme, lang, preview: preview || !!lia, band: preview && !lia, basePath: basePath || `/${r.slug}` });
+    if (!preview && !lia) v = v.replace('</head>', () => `${structuredData(r, `${SITE}/${r.slug}`)}</head>`).replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
+    if (lia) v = v.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);
+    return v;
+  }
   const name = THEMES.has(r.theme) ? r.theme : DEFAULT_THEME;
   let h = localizeTheme(theme(name), menuLang(r));
   const placeholders = PLACEHOLDER_THEMES.has(name);
@@ -950,6 +959,8 @@ export default async function handler(req, res) {
   const slug = String(q.get('slug') || '').toLowerCase();
   const token = String(q.get('preview') || '');
   const liaToken = String(q.get('lia') || '');
+  // lingua scelta dal selettore dei menu v2 (?lang=fr); gli altri modelli la ignorano
+  const lang = ['it', 'fr', 'en', 'es'].includes(q.get('lang')) ? q.get('lang') : null;
   let out;
   // QR dell'anteprima per le email: solo il codice nell'URL, nessuna chiamata al database
   if (q.has('liaqr')) {
@@ -983,14 +994,14 @@ export default async function handler(req, res) {
           return res.end();
         }
         const t = LIA_T[liaLang(r.lang)];
-        out = r.state === 'preview' ? { status: 200, html: render(r, { preview: true, lia: { token: liaToken } }) }
+        out = r.state === 'preview' ? { status: 200, html: render(r, { preview: true, lia: { token: liaToken }, lang, basePath: `/prova/${liaToken}` }) }
           : simplePage(t.expiredTitle, esc(t.expiredText), r.state === 'expired' ? 410 : 404, 'noindex', liaLang(r.lang));
       }
     } else if (token) {
       if (!/^[0-9a-f-]{36}$/i.test(token)) out = simplePage('Anteprima non trovata', 'Il link non è valido.', 404);
       else {
         const r = await rpc('menu_preview', { p_token: token });
-        out = r.state === 'preview' ? { status: 200, html: render(r, { preview: true }) }
+        out = r.state === 'preview' ? { status: 200, html: render(r, { preview: true, lang, basePath: `/anteprima/${token}` }) }
           : simplePage('Anteprima non disponibile', 'Questa anteprima non esiste più: probabilmente è già stata pubblicata o sostituita.', 404);
       }
       res.setHeader('Cache-Control', 'no-store');
@@ -1005,7 +1016,7 @@ export default async function handler(req, res) {
         res.setHeader('Location', `/${r.slug}`);
         return res.end();
       }
-      if (r.state === 'ok') out = { status: 200, html: render(r) };
+      if (r.state === 'ok') out = { status: 200, html: render(r, { lang }) };
       else if (r.state === 'paused') out = { status: 200, html: pausedPage(r) };
       else if (r.state === 'empty') {
         const lang = PREPARING[r.lang] ? r.lang : 'it';
