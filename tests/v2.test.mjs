@@ -220,3 +220,21 @@ test('anteprima nel gestionale: ?tema= cambia modello, ?colore= prova il colore 
   assert.match(r.body, /<style>:root\{--accent:/);   // valore non valido: resta il colore salvato
   assert.doesNotMatch(r.body, /%3Cscript|<script>alert/);
 });
+
+test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra il colore leggibile; Smash lo usa come fondo', async () => {
+  const { brandColors, contrast } = await import('../engine/color.js');
+  for (const bg of ['#ffffff', '#f2ece1', '#0e1118', '#1d1915', '#ffd84a']) {
+    for (const c of ['#1e4fa8', '#b07a12', '#c8102e', '#ffd84a', '#777777', '#00ff00']) {
+      const b = brandColors(c, bg);
+      assert.ok(contrast(b.accent, bg) >= 5, `${c} su ${bg}: ${contrast(b.accent, bg)}`);
+      assert.ok(contrast(b.accent, b.onAccent) >= 4.5, `${c} su ${bg}: testo sopra ${contrast(b.accent, b.onAccent)}`);
+      const f = brandColors(c, bg, { fill: true });
+      assert.ok(contrast(f.accent, f.onAccent) >= 4.5);
+    }
+  }
+  assert.equal(brandColors('rosso', '#fff'), null);
+  reply = () => ({ ...clone(), theme: 'mdc-105', state: 'ok', info: { ...clone().info, color: '#ff5a1f' } });
+  const r = await get('/api/menu?slug=osteria-di-prova');
+  assert.match(r.body, /data-accent="fill"/);
+  assert.match(r.body, /--accent:#ff5a1f;--on-accent:#111111/);   // colore vivo, testo nero sopra
+});

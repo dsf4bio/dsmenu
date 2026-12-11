@@ -15,18 +15,29 @@ const lum = (c) => {
 };
 export const contrast = (a, b) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-/** { accent, onAccent } per lo sfondo del modello; null se il colore non è valido. */
-export function brandColors(color, bg) {
+/**
+ * { accent, onAccent } per lo sfondo del modello; null se il colore non è valido.
+ * - modelli normali: il colore si usa anche come TESTO (prezzi, link) sullo sfondo e sulle schede,
+ *   che sono un po' più chiare o più scure dello sfondo: contrasto 5:1 con lo sfondo (margine sul 4,5:1);
+ * - fill (es. Smash): il colore fa solo da FONDO a scritte e bollini, resta vivo;
+ * - in tutti e due i casi il testo sopra il colore (bianco o nero) deve arrivare a 4,5:1.
+ */
+export function brandColors(color, bg, { fill = false } = {}) {
   if (!colorOk(color)) return null;
   const base = rgb(color.trim().toLowerCase());
   const dark = lum(rgb(bg)) < 0.25;
-  const target = dark ? [255, 255, 255] : [0, 0, 0];
-  let c = base, out = hex(base);
-  for (let i = 1; i <= 20 && contrast(out, bg) < 4.5; i++) {
-    const t = i * 0.05;
-    c = base.map((v, k) => v + (target[k] - v) * t);
-    out = hex(c);
+  const onOf = (c) => (contrast(c, '#ffffff') >= contrast(c, '#111111') ? '#ffffff' : '#111111');
+  const step = (target, i) => hex(base.map((v, k) => v + (target[k] - v) * i * 0.05));
+  let out = hex(base), i = 0;
+  if (!fill) {
+    const target = dark ? [255, 255, 255] : [0, 0, 0];
+    while (i < 20 && contrast(out, bg) < 5) out = step(target, ++i);
+    // il testo sopra il colore: si continua nella stessa direzione
+    while (i < 20 && contrast(out, onOf(out)) < 4.5) out = step(target, ++i);
+  } else {
+    // fondo: verso il nero se il testo sopra è bianco, verso il bianco se è nero
+    const target = onOf(out) === '#ffffff' ? [0, 0, 0] : [255, 255, 255];
+    while (i < 20 && contrast(out, onOf(out)) < 4.5) out = step(target, ++i);
   }
-  const onAccent = contrast(out, '#ffffff') >= contrast(out, '#111111') ? '#ffffff' : '#111111';
-  return { accent: out, onAccent };
+  return { accent: out, onAccent: onOf(out) };
 }

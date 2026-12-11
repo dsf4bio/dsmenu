@@ -316,7 +316,7 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
   const ctx = { lang, base, t, theme, basePath: path0, price: priceFmt(lang) };
   const { index, body } = sections(r, ctx);
   const info = r.info || {};
-  const brand = brandColors(info.color, theme.bg || '#ffffff');
+  const brand = brandColors(info.color, theme.bg || '#ffffff', { fill: !!theme.accentFill });
   const noteObj = { note: r.data?.extras?.note, i18n: Object.fromEntries(Object.entries(r.data?.extras?.i18n || {}).map(([k, v]) => [k, { note: v?.note }])) };
   const note = pick(noteObj, 'note', lang, base, bold);
 
@@ -338,7 +338,7 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
   };
 
   return `<!doctype html>
-<html lang="${lang}" data-theme="${esc(themeName)}">
+<html lang="${lang}" data-theme="${esc(themeName)}"${theme.accentFill ? ' data-accent="fill"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

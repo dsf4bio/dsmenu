@@ -63,6 +63,8 @@ export const V2_THEMES = {
     label: 'Smash',
     family: 'hamburgeria · street food',
     css: 'smash.css',
+    // il colore fa da fondo a prezzi, numeri e pulsanti (con il testo sopra), non da testo
+    accentFill: true,
     fonts: ['/assets/fonts/v2-archivoblack.woff2', '/assets/fonts/v2-spacemono-400.woff2'],
     color: '#ffd84a',
     index: 'num',
