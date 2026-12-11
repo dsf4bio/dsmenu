@@ -186,3 +186,12 @@ test('i modelli attuali non cambiano: mdc-005 passa ancora dal vecchio percorso'
   assert.doesNotMatch(r.body, /data-theme="mdc-/);
   assert.match(r.body, /<html lang="it"/);
 });
+
+test('nome del locale adattato allo schermo in tutti i modelli (vecchi e v2)', async () => {
+  for (const theme of ['mdc-001', 'mdc-013', 'mdc-021', ...THEMES]) {
+    reply = () => ({ ...clone(), theme, state: 'ok' });
+    const r = await get('/api/menu?slug=osteria-di-prova');
+    assert.equal(r.statusCode, 200, theme);
+    assert.match(r.body, /window\.dsmFitTitle = fit/, theme);
+  }
+});
