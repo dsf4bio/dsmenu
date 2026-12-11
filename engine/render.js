@@ -6,7 +6,7 @@
 //
 // Traduzioni dei piatti (facoltative, dal gestionale):
 //   sezione.i18n.<lingua>.{title, subtitle}
-//   piatto.i18n.<lingua>.{name, description}
+//   piatto.i18n.<lingua>.{name, description, labels}
 //   info.i18n.<lingua>.{tagline, kicker, hours}
 //   extras.i18n.<lingua>.note · extras.tasting.i18n.<lingua>.{title, note, items}
 // Se manca la traduzione si vede il testo originale, segnato con la sua lingua.
@@ -111,8 +111,12 @@ function dish(it, i, sid, ctx) {
   if (!name.text) return { html: '', q: '' };
   const id = `d-${sid}-${slugId(it.id, i)}`;
   const al = (Array.isArray(it.allergens) ? it.allergens : []).filter((a) => ALLERGEN_KEYS.includes(a));
-  const flags = (Array.isArray(it.flags) ? it.flags : []).filter((f) => FLAGS.includes(f)).slice(0, 3);
-  const labels = (Array.isArray(it.labels) ? it.labels : []).map(clean).filter(Boolean).slice(0, 2);
+  // "Novità" arriva dalle etichette (flags) o dal vecchio segno new dell'editor
+  const flags = [...new Set([...(Array.isArray(it.flags) ? it.flags : []), ...(it.new ? ['novita'] : [])])].filter((f) => FLAGS.includes(f)).slice(0, 3);
+  const trLabels = lang !== base ? it.i18n?.[lang]?.labels : null;
+  const labelsTr = Array.isArray(trLabels) && trLabels.some((x) => clean(x));
+  const labels = (labelsTr ? trLabels : Array.isArray(it.labels) ? it.labels : []).map(clean).filter(Boolean).slice(0, 2);
+  const labelLang = labelsTr || lang === base ? '' : ` lang="${base}"`;
   const p = num(it.price, 0);
   const veg = it.diet === 'veg' || it.diet === 'vegan';
   const so = flags.includes('esaurito');
@@ -120,7 +124,7 @@ function dish(it, i, sid, ctx) {
     ...flags.map((f) => `<span class="flag f-${f}">${t[f]}</span>`),
     it.diet === 'vegan' ? `<span class="tag tag-veg">${UI_ICONS.leaf}${t.vegan}</span>` : veg ? `<span class="tag tag-veg">${UI_ICONS.leaf}${t.vegetarian}</span>` : '',
     it.spicy ? `<span class="tag tag-hot">${UI_ICONS.chili}${t.spicy}</span>` : '',
-    ...labels.map((l) => `<span class="tag tag-lb" lang="${base}">${esc(l)}</span>`),
+    ...labels.map((l) => `<span class="tag tag-lb"${labelLang}>${esc(l)}</span>`),
   ].filter(Boolean).join('');
   const alNames = al.map((a) => ALLERGEN_NAMES[lang][a]);
   const alList = al.length
