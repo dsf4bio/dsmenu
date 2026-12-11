@@ -631,42 +631,58 @@ function render(r, { preview = false, lia = null } = {}) {
 }
 
 // ---------- /prova/<codice>: anteprima di Lia con "Attiva la prova" ----------
+const LIA_PRICE = 169;   // dopo la prova, in euro all'anno (come su dsfabio.com)
 const LIA_T = {
-  fr: { region: 'Activer votre menu', ready: 'Votre carte est prête, {name} !', sub: 'Voici votre menu digital : activez-le gratuitement pendant 30 jours, sans engagement.',
-    cta: 'Activer gratuitement 30 jours', test: 'APERÇU DE TEST', title: 'Activer mon menu digital', close: 'Fermer',
-    intro: 'Nous avons déjà tout préparé. Il ne manque que votre nom : votre menu sera en ligne tout de suite, avec ses QR codes.',
-    edit: 'modifier', address: 'Adresse', postal: 'Code postal', city: 'Ville', name: 'Votre nom', mobile: 'Portable',
-    mobileOpt: 'Portable (facultatif, pour l’assistance WhatsApp et l’avis avant la fin de l’essai)',
+  fr: { region: 'Activer votre menu', pill: 'Aperçu préparé pour {name}', ready: 'Votre carte digitale est prête',
+    sub: 'Activez-la gratuitement : 30 jours offerts, QR codes inclus.', cta: 'Activer gratuitement', test: 'APERÇU DE TEST',
+    title: 'Activez votre menu digital', close: 'Fermer', intro: 'Il est déjà prêt. Il ne manque que votre nom.',
+    getT: 'Ce que vous recevez aujourd’hui',
+    get: ['Ce menu en ligne immédiatement, à votre adresse dsmenu.it', 'Vos QR codes prêts à imprimer (tables, comptoir, affiche), par email',
+      'Prix et plats modifiables quand vous voulez, mises à jour incluses'],
+    offerT: '30 jours gratuits', offer: `puis ${LIA_PRICE} € par an, tout compris · sans engagement · sans carte bancaire`,
+    edit: 'modifier', address: 'Adresse', postal: 'Code postal', city: 'Ville', name: 'Votre nom et prénom', mobile: 'Portable',
+    mobileOpt: 'Portable (facultatif : assistance WhatsApp et rappel avant la fin de l’essai)',
     accept: 'J’accepte les {terms} et la {privacy}.', terms: 'conditions du service', privacy: 'politique de confidentialité',
-    send: 'Activer mes 30 jours gratuits', sending: 'Activation…', open: 'Voir mon menu en ligne',
-    doneTitle: 'C’est fait ! 🎉', doneText: 'Votre menu est en ligne. Vous allez recevoir par email votre fiche client puis vos QR codes à imprimer.',
-    errors: { need_name: 'Indiquez votre nom.', need_mobile: 'Indiquez un numéro de téléphone.', need_accept: 'Acceptez les conditions pour continuer.',
+    send: 'Activer gratuitement maintenant', sending: 'Activation…', trust: '🔒 Aucun paiement aujourd’hui. Vous décidez à la fin de l’essai.',
+    open: 'Voir mon menu en ligne', doneTitle: 'Votre menu est en ligne ! 🎉',
+    doneText: 'Dans quelques minutes vous recevez par email votre fiche client, puis vos QR codes à imprimer. Bienvenue !',
+    errors: { need_name: 'Indiquez votre nom.', need_mobile: 'Indiquez un numéro de téléphone.', need_accept: 'Cochez la case pour accepter les conditions.',
       need_address: 'Complétez l’adresse du restaurant.', exists: 'Un compte existe déjà avec cette adresse email : répondez simplement à notre message.',
       expired: 'Cet aperçu n’est plus disponible.', busy: 'Trop d’essais : réessayez dans une heure.', test_email: 'Aperçu de test : adresse de test non configurée.',
       network: 'Connexion impossible. Réessayez.', invalid: 'Activation impossible pour le moment. Réessayez ou répondez à notre message.' },
     expiredTitle: 'Aperçu expiré', expiredText: 'Cet aperçu n’est plus disponible. Répondez à notre message pour en recevoir un nouveau.' },
-  en: { region: 'Activate your menu', ready: 'Your menu is ready, {name}!', sub: 'This is your digital menu: activate it free for 30 days, no commitment.',
-    cta: 'Activate free for 30 days', test: 'TEST PREVIEW', title: 'Activate my digital menu', close: 'Close',
-    intro: 'Everything is ready. We only need your name: your menu goes live right away, with its QR codes.',
-    edit: 'edit', address: 'Address', postal: 'Postcode / Eircode', city: 'Town', name: 'Your name', mobile: 'Mobile',
-    mobileOpt: 'Mobile (optional, for WhatsApp support and a reminder before the trial ends)',
+  en: { region: 'Activate your menu', pill: 'Preview made for {name}', ready: 'Your digital menu is ready',
+    sub: 'Activate it free: 30 days on us, QR codes included.', cta: 'Activate for free', test: 'TEST PREVIEW',
+    title: 'Activate your digital menu', close: 'Close', intro: 'It’s already built. We just need your name.',
+    getT: 'What you get today',
+    get: ['This menu live straight away, at your own dsmenu.it address', 'Your print-ready QR codes (tables, counter, poster), by email',
+      'Change prices and dishes whenever you like, updates included'],
+    offerT: '30 days free', offer: `then €${LIA_PRICE} a year, all inclusive · no commitment · no card needed`,
+    edit: 'edit', address: 'Address', postal: 'Postcode / Eircode', city: 'Town', name: 'Your full name', mobile: 'Mobile',
+    mobileOpt: 'Mobile (optional: WhatsApp support and a reminder before the trial ends)',
     accept: 'I accept the {terms} and the {privacy}.', terms: 'terms of service', privacy: 'privacy policy',
-    send: 'Activate my 30 free days', sending: 'Activating…', open: 'See my live menu',
-    doneTitle: 'All done! 🎉', doneText: 'Your menu is live. You will receive your customer sheet by email, then your QR codes to print.',
-    errors: { need_name: 'Please enter your name.', need_mobile: 'Please enter a phone number.', need_accept: 'Please accept the terms to continue.',
+    send: 'Activate for free now', sending: 'Activating…', trust: '🔒 No payment today. You decide at the end of the trial.',
+    open: 'See my live menu', doneTitle: 'Your menu is live! 🎉',
+    doneText: 'In a few minutes you’ll receive your customer sheet by email, then your QR codes to print. Welcome!',
+    errors: { need_name: 'Please enter your name.', need_mobile: 'Please enter a phone number.', need_accept: 'Please tick the box to accept the terms.',
       need_address: 'Please complete the restaurant address.', exists: 'An account already exists with this email: just reply to our message.',
       expired: 'This preview is no longer available.', busy: 'Too many attempts: try again in an hour.', test_email: 'Test preview: test address not set.',
       network: 'Connection failed. Please try again.', invalid: 'Activation not possible right now. Try again or reply to our message.' },
     expiredTitle: 'Preview expired', expiredText: 'This preview is no longer available. Reply to our message to get a new one.' },
-  it: { region: 'Attiva il tuo menu', ready: 'Il tuo menu è pronto, {name}!', sub: 'Ecco il tuo menu digitale: attivalo gratis per 30 giorni, senza impegno.',
-    cta: 'Attiva gratis 30 giorni', test: 'ANTEPRIMA DI PROVA', title: 'Attiva il mio menu digitale', close: 'Chiudi',
-    intro: 'Abbiamo già preparato tutto. Manca solo il tuo nome: il menu va online subito, con i suoi QR code.',
-    edit: 'modifica', address: 'Indirizzo', postal: 'CAP', city: 'Città', name: 'Il tuo nome', mobile: 'Cellulare',
-    mobileOpt: 'Cellulare (facoltativo, per l’assistenza WhatsApp e l’avviso prima della fine della prova)',
+  it: { region: 'Attiva il tuo menu', pill: 'Anteprima preparata per {name}', ready: 'Il tuo menu digitale è pronto',
+    sub: 'Attivalo gratis: 30 giorni in regalo, QR code inclusi.', cta: 'Attiva gratis', test: 'ANTEPRIMA DI PROVA',
+    title: 'Attiva il tuo menu digitale', close: 'Chiudi', intro: 'È già pronto. Manca solo il tuo nome.',
+    getT: 'Cosa ricevi oggi',
+    get: ['Questo menu online subito, al tuo indirizzo dsmenu.it', 'I tuoi QR code pronti da stampare (tavoli, banco, poster), via email',
+      'Prezzi e piatti modificabili quando vuoi, aggiornamenti inclusi'],
+    offerT: '30 giorni gratis', offer: `poi ${LIA_PRICE} € all’anno, tutto compreso · senza impegno · senza carta`,
+    edit: 'modifica', address: 'Indirizzo', postal: 'CAP', city: 'Città', name: 'Nome e cognome', mobile: 'Cellulare',
+    mobileOpt: 'Cellulare (facoltativo: assistenza WhatsApp e avviso prima della fine della prova)',
     accept: 'Accetto le {terms} e la {privacy}.', terms: 'condizioni del servizio', privacy: 'privacy',
-    send: 'Attiva i miei 30 giorni gratis', sending: 'Attivo…', open: 'Vedi il mio menu online',
-    doneTitle: 'Fatto! 🎉', doneText: 'Il tuo menu è online. Riceverai via email la scheda cliente e poi i QR code da stampare.',
-    errors: { need_name: 'Scrivi il tuo nome.', need_mobile: 'Scrivi un numero di telefono.', need_accept: 'Accetta le condizioni per continuare.',
+    send: 'Attiva gratis adesso', sending: 'Attivo…', trust: '🔒 Nessun pagamento oggi. Decidi tu alla fine della prova.',
+    open: 'Vedi il mio menu online', doneTitle: 'Il tuo menu è online! 🎉',
+    doneText: 'Tra pochi minuti ricevi via email la scheda cliente e poi i QR code da stampare. Benvenuto!',
+    errors: { need_name: 'Scrivi il tuo nome.', need_mobile: 'Scrivi un numero di telefono.', need_accept: 'Spunta la casella per accettare le condizioni.',
       need_address: 'Completa l’indirizzo del locale.', exists: 'Esiste già un account con questa email: rispondi al nostro messaggio.',
       expired: 'Questa anteprima non è più disponibile.', busy: 'Troppi tentativi: riprova tra un’ora.', test_email: 'Anteprima di prova: indirizzo di prova non impostato.',
       network: 'Connessione non riuscita. Riprova.', invalid: 'Attivazione non riuscita. Riprova o rispondi al nostro messaggio.' },
@@ -675,24 +691,44 @@ const LIA_T = {
 const liaLang = (l) => (LIA_T[l] ? l : 'en');
 
 const LIA_CSS = `<style>
-#lia-bar{position:sticky;top:0;z-index:2147483000;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:10px 14px;
-  background:#111827;color:#fff;font:15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.25);text-align:left}
-#lia-bar .lia-bar-txt{max-width:640px}#lia-bar .lia-bar-txt span{opacity:.85}
-#lia-bar button,#lia-modal .lia-btn,#lia-send{background:#00d1b2;color:#03201c;border:0;border-radius:999px;padding:10px 18px;font:700 15px/1.2 inherit;cursor:pointer;text-decoration:none;display:inline-block}
-#lia-bar .lia-test{width:100%;text-align:center;font:700 11px/1 inherit;letter-spacing:.08em;color:#fbbf24}
-@media (max-width:600px){#lia-bar{padding:8px 10px;gap:6px 10px;font-size:14px}#lia-bar .lia-bar-txt span{display:none}#lia-bar button{padding:8px 14px;font-size:14px}}
-#lia-modal{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+#lia-bar,#lia-modal{--lia-f:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--lia-g:#0f766e;--lia-g2:#115e59;--lia-ink:#111827;--lia-mut:#6b7280;--lia-soft:#ecfdf5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#lia-bar{position:sticky;top:0;z-index:2147483000;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid #e5e7eb;box-shadow:0 6px 24px rgba(17,24,39,.08);color:var(--lia-ink)}
+#lia-bar .lia-in{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:14px 20px;padding:12px 18px;text-align:left}
+#lia-bar .lia-txt{flex:1;min-width:0}
+#lia-bar .lia-pill{display:inline-block;font:600 11px/1 var(--lia-f);letter-spacing:.05em;text-transform:uppercase;color:var(--lia-g);background:var(--lia-soft);border-radius:999px;padding:5px 9px;margin-bottom:5px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lia-bar .lia-h{display:block;font:800 17px/1.25 var(--lia-f);margin:0}
+#lia-bar .lia-s{display:block;font:400 14px/1.35 var(--lia-f);color:var(--lia-mut);margin-top:2px}
+#lia-bar .lia-cta,#lia-send,#lia-modal .lia-btn{flex:none;background:var(--lia-g);color:#fff;border:0;border-radius:999px;padding:13px 22px;font:700 15px/1.1 var(--lia-f);cursor:pointer;
+  text-decoration:none;display:inline-block;box-shadow:0 6px 16px rgba(15,118,110,.3);transition:transform .15s,background .15s}
+#lia-bar .lia-cta:hover,#lia-send:hover,#lia-modal .lia-btn:hover{background:var(--lia-g2);transform:translateY(-1px)}
+#lia-bar .lia-test{background:#fef3c7;color:#92400e;text-align:center;font:700 11px/1 var(--lia-f);letter-spacing:.08em;padding:5px}
+@media (max-width:640px){#lia-bar .lia-in{padding:10px 12px;gap:10px}#lia-bar .lia-pill,#lia-bar .lia-s{display:none}#lia-bar .lia-h{font-size:15px}#lia-bar .lia-cta{padding:11px 15px;font-size:14px}}
+#lia-modal{position:fixed;inset:0;z-index:2147483001;background:rgba(17,24,39,.55);display:grid;place-items:center;padding:14px;color:var(--lia-ink)}
 #lia-modal[hidden]{display:none}
-#lia-modal .lia-box{position:relative;background:#fff;color:#1f2937;border-radius:18px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:24px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35);text-align:left}
-#lia-modal h2{margin:0 0 6px;font-size:1.3rem}#lia-modal .lia-p{margin:0 0 12px;color:#4b5563}
-#lia-modal .lia-x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#6b7280}
-#lia-modal .lia-sum{background:#f3f4f6;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
-#lia-modal .lia-link{background:none;border:0;color:#0f766e;text-decoration:underline;padding:0;margin-top:4px;cursor:pointer;font:inherit}
-#lia-modal label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
-#lia-modal input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1px solid #d1d5db;border-radius:10px;padding:10px 12px;font:inherit}
+#lia-modal .lia-box{position:relative;background:#fff;border-radius:20px;max-width:460px;width:100%;max-height:94vh;overflow:auto;box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:left;font-size:15px;line-height:1.5}
+#lia-modal .lia-top{background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;padding:22px 22px 18px;border-radius:20px 20px 0 0}
+#lia-modal .lia-top h2{margin:0 0 4px;font:800 22px/1.2 var(--lia-f);color:#fff}#lia-modal .lia-top p{margin:0;opacity:.88}
+#lia-modal .lia-x{position:absolute;top:10px;right:12px;background:rgba(255,255,255,.18);border:0;width:34px;height:34px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;color:#fff}
+#lia-modal .lia-body{padding:18px 22px 22px}
+#lia-modal .lia-k{font:700 12px/1 var(--lia-f);letter-spacing:.07em;text-transform:uppercase;color:var(--lia-g);margin:0 0 10px}
+#lia-modal ul.lia-get{list-style:none;margin:0 0 14px;padding:0}#lia-modal ul.lia-get li{position:relative;padding:0 0 8px 26px;color:#374151}
+#lia-modal ul.lia-get li::before{content:"✓";position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--lia-soft);color:var(--lia-g);font:800 12px/18px var(--lia-f);text-align:center}
+#lia-modal .lia-offer{background:var(--lia-soft);border:1px solid #a7f3d0;border-radius:14px;padding:12px 14px;margin:0 0 16px;color:#065f46}
+#lia-modal .lia-offer b{display:block;font:800 18px/1.2 var(--lia-f);margin-bottom:2px}#lia-modal .lia-offer span{font-size:13px}
+#lia-modal .lia-sum{border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:14px;color:#374151}
+#lia-modal .lia-sum b{color:var(--lia-ink)}
+#lia-modal .lia-link{background:none;border:0;color:var(--lia-g);text-decoration:underline;padding:0;margin-top:4px;cursor:pointer;font-family:var(--lia-f);font-size:13px}
+#lia-modal label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+#lia-modal input:not([type=checkbox]){width:100%;box-sizing:border-box;border:1.5px solid #d1d5db;border-radius:12px;padding:12px 13px;font-family:var(--lia-f);font-size:16px;transition:border-color .15s,box-shadow .15s}
+#lia-modal input:not([type=checkbox]):focus{outline:0;border-color:var(--lia-g);box-shadow:0 0 0 4px rgba(15,118,110,.15)}
 #lia-modal .lia-row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
-#lia-modal .lia-ck{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:14px 0}#lia-modal .lia-ck a{color:#0f766e}
-#lia-modal .lia-err{color:#b91c1c;margin:0 0 10px}#lia-send{width:100%;margin-top:4px}#lia-send[disabled]{opacity:.6}
+#lia-modal .lia-ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:#4b5563;margin:14px 0}
+#lia-modal .lia-ck input{width:18px;height:18px;margin-top:1px;accent-color:#0f766e;flex:none}#lia-modal .lia-ck a{color:var(--lia-g)}
+#lia-modal .lia-err{background:#fef2f2;color:#b91c1c;border-radius:10px;padding:9px 12px;margin:0 0 10px;font-size:14px}
+#lia-send{width:100%;padding:15px 20px;font-size:16px}#lia-send[disabled]{opacity:.6;transform:none}
+#lia-modal .lia-trust{text-align:center;font-size:13px;color:var(--lia-mut);margin:10px 0 0}
+#lia-modal .lia-done{text-align:center;padding:6px 0 4px}#lia-modal .lia-done .lia-btn{margin-top:14px}
 </style>`;
 
 function liaScript(r, lia) {
