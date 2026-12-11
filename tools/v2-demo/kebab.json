@@ -1,0 +1,305 @@
+{
+ "slug": "bosforo",
+ "name": "Bosforo Kebab",
+ "city": "Bologna",
+ "lang": "it",
+ "info": {
+  "kicker": "Kebab e street food",
+  "tagline": "Carne marinata 24 ore, pane cotto nel forno a pietra.",
+  "hours": "Tutti i giorni 11–2",
+  "address": "Via Indipendenza 70",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Kebab and street food",
+    "tagline": "Meat marinated for 24 hours, bread baked in a stone oven.",
+    "hours": "Every day 11 am–2 am"
+   },
+   "fr": {
+    "kicker": "Kebab et street food",
+    "tagline": "Viande marinée 24 heures, pain cuit au four à pierre.",
+    "hours": "Tous les jours 11h–2h"
+   },
+   "es": {
+    "kicker": "Kebab y street food",
+    "tagline": "Carne marinada 24 horas, pan cocido en horno de piedra.",
+    "hours": "Todos los días 11–2 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "kebab",
+    "title": "Kebab",
+    "subtitle": "Nel pane pita o nella piadina dürüm",
+    "items": [
+     {
+      "id": "k1",
+      "name": "Kebab classico",
+      "description": "Vitello e tacchino, insalata, pomodoro, salsa yogurt",
+      "price": 6.5,
+      "allergens": [
+       "glutine",
+       "latte",
+       "sesamo"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Classic kebab",
+        "description": "Veal and turkey, lettuce, tomato, yogurt sauce"
+       },
+       "fr": {
+        "name": "Kebab classique",
+        "description": "Veau et dinde, salade, tomate, sauce yaourt"
+       },
+       "es": {
+        "name": "Kebab clásico",
+        "description": "Ternera y pavo, lechuga, tomate, salsa de yogur"
+       }
+      }
+     },
+     {
+      "id": "k2",
+      "name": "Kebab piccante",
+      "description": "Con peperoncino e salsa harissa",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "latte",
+       "sesamo"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Spicy kebab",
+        "description": "With chilli and harissa"
+       },
+       "fr": {
+        "name": "Kebab épicé",
+        "description": "Avec piment et harissa"
+       },
+       "es": {
+        "name": "Kebab picante",
+        "description": "Con guindilla y harissa"
+       }
+      }
+     },
+     {
+      "id": "k3",
+      "name": "Adana kebab",
+      "description": "Spiedino di agnello speziato, bulgur",
+      "price": 10,
+      "allergens": [
+       "glutine"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Adana kebab",
+        "description": "Spiced lamb skewer, bulgur"
+       },
+       "fr": {
+        "name": "Adana kebab",
+        "description": "Brochette d’agneau épicée, boulgour"
+       },
+       "es": {
+        "name": "Adana kebab",
+        "description": "Brocheta de cordero especiada, bulgur"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Kebab",
+      "subtitle": "In pita or dürüm wrap"
+     },
+     "fr": {
+      "title": "Kebab",
+      "subtitle": "En pain pita ou en dürüm"
+     },
+     "es": {
+      "title": "Kebab",
+      "subtitle": "En pan de pita o en dürüm"
+     }
+    }
+   },
+   {
+    "id": "veg",
+    "title": "Falafel e veg",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "v1",
+      "name": "Falafel",
+      "description": "Ceci, erbe, salsa tahina",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Falafel",
+        "description": "Chickpeas, herbs, tahini sauce"
+       },
+       "fr": {
+        "name": "Falafels",
+        "description": "Pois chiches, herbes, sauce tahini"
+       },
+       "es": {
+        "name": "Falafel",
+        "description": "Garbanzos, hierbas, salsa tahini"
+       }
+      }
+     },
+     {
+      "id": "v2",
+      "name": "Halloumi alla griglia",
+      "description": "Verdure, menta, melograno",
+      "price": 7.5,
+      "allergens": [
+       "latte",
+       "glutine"
+      ],
+      "diet": "veg",
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Grilled halloumi",
+        "description": "Vegetables, mint, pomegranate"
+       },
+       "fr": {
+        "name": "Halloumi grillé",
+        "description": "Légumes, menthe, grenade"
+       },
+       "es": {
+        "name": "Halloumi a la plancha",
+        "description": "Verduras, menta, granada"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Falafel and veggie",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Falafels et végé",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Falafel y veggie",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "piatti",
+    "title": "Al piatto",
+    "subtitle": "Con riso, insalata e patatine",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Piatto kebab",
+      "description": "Doppia carne",
+      "price": 11,
+      "allergens": [
+       "latte",
+       "sesamo"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Kebab plate",
+        "description": "Double meat"
+       },
+       "fr": {
+        "name": "Assiette kebab",
+        "description": "Double viande"
+       },
+       "es": {
+        "name": "Plato de kebab",
+        "description": "Doble carne"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Iskender",
+      "description": "Kebab su pane, salsa di pomodoro, yogurt, burro",
+      "price": 12,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Iskender",
+        "description": "Kebab on bread, tomato sauce, yogurt, butter"
+       },
+       "fr": {
+        "name": "Iskender",
+        "description": "Kebab sur pain, sauce tomate, yaourt, beurre"
+       },
+       "es": {
+        "name": "Iskender",
+        "description": "Kebab sobre pan, salsa de tomate, yogur, mantequilla"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Baklava",
+      "description": "Tre pezzi, pistacchio",
+      "price": 4,
+      "allergens": [
+       "glutine",
+       "frutta",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Baklava",
+        "description": "Three pieces, pistachio"
+       },
+       "fr": {
+        "name": "Baklava",
+        "description": "Trois pièces, pistache"
+       },
+       "es": {
+        "name": "Baklava",
+        "description": "Tres piezas, pistacho"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Plates",
+      "subtitle": "With rice, salad and fries"
+     },
+     "fr": {
+      "title": "Assiettes",
+      "subtitle": "Avec riz, salade et frites"
+     },
+     "es": {
+      "title": "Platos",
+      "subtitle": "Con arroz, ensalada y patatas"
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

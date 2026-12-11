@@ -1,0 +1,425 @@
+{
+ "slug": "gusto",
+ "name": "Gusto 360°",
+ "city": "Milano",
+ "lang": "it",
+ "info": {
+  "kicker": "Ristorante",
+  "tagline": "Stagionalità, territorio e un pizzico di fantasia.",
+  "hours": "Mar–Sab 19:30–23",
+  "address": "Via Brera 9",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Restaurant",
+    "tagline": "Seasonality, local produce and a touch of imagination.",
+    "hours": "Tue–Sat 7:30–11 pm"
+   },
+   "fr": {
+    "kicker": "Restaurant",
+    "tagline": "Saisonnalité, terroir et une pincée de fantaisie.",
+    "hours": "Mar–Sam 19h30–23h"
+   },
+   "es": {
+    "kicker": "Restaurante",
+    "tagline": "Temporada, territorio y una pizca de fantasía.",
+    "hours": "Mar–Sáb 19:30–23 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "antipasti",
+    "title": "Antipasti",
+    "subtitle": "Per cominciare",
+    "items": [
+     {
+      "id": "a1",
+      "name": "Battuta di fassona",
+      "description": "Tuorlo marinato, nocciole tostate, senape antica",
+      "price": 16,
+      "allergens": [
+       "uova",
+       "frutta",
+       "senape"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fassona beef tartare",
+        "description": "Cured yolk, toasted hazelnuts, wholegrain mustard"
+       },
+       "fr": {
+        "name": "Tartare de bœuf fassona",
+        "description": "Jaune mariné, noisettes grillées, moutarde à l’ancienne"
+       },
+       "es": {
+        "name": "Tartar de ternera fassona",
+        "description": "Yema curada, avellanas tostadas, mostaza antigua"
+       }
+      }
+     },
+     {
+      "id": "a2",
+      "name": "Capasanta scottata",
+      "description": "Crema di topinambur, nocciole, tartufo nero",
+      "price": 18,
+      "allergens": [
+       "molluschi",
+       "latte",
+       "frutta"
+      ],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Seared scallop",
+        "description": "Jerusalem artichoke cream, hazelnuts, black truffle"
+       },
+       "fr": {
+        "name": "Saint-Jacques snackée",
+        "description": "Crème de topinambour, noisettes, truffe noire"
+       },
+       "es": {
+        "name": "Vieira a la plancha",
+        "description": "Crema de aguaturma, avellanas, trufa negra"
+       }
+      }
+     },
+     {
+      "id": "a3",
+      "name": "Uovo morbido",
+      "description": "Patate affumicate, spinaci, parmigiano 36 mesi",
+      "price": 14,
+      "allergens": [
+       "uova",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Soft egg",
+        "description": "Smoked potatoes, spinach, 36-month parmesan"
+       },
+       "fr": {
+        "name": "Œuf parfait",
+        "description": "Pommes de terre fumées, épinards, parmesan 36 mois"
+       },
+       "es": {
+        "name": "Huevo a baja temperatura",
+        "description": "Patatas ahumadas, espinacas, parmesano de 36 meses"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Starters",
+      "subtitle": "To begin"
+     },
+     "fr": {
+      "title": "Entrées",
+      "subtitle": "Pour commencer"
+     },
+     "es": {
+      "title": "Entrantes",
+      "subtitle": "Para empezar"
+     }
+    }
+   },
+   {
+    "id": "primi",
+    "title": "Primi",
+    "subtitle": "Pasta fresca fatta da noi",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Risotto allo zafferano",
+      "description": "Midollo arrostito, gremolada",
+      "price": 22,
+      "allergens": [
+       "latte",
+       "sedano"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Saffron risotto",
+        "description": "Roasted marrow, gremolata"
+       },
+       "fr": {
+        "name": "Risotto au safran",
+        "description": "Moelle rôtie, gremolata"
+       },
+       "es": {
+        "name": "Risotto al azafrán",
+        "description": "Tuétano asado, gremolata"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Tortelli di zucca",
+      "description": "Burro nocciola, salvia, amaretto",
+      "price": 19,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Pumpkin tortelli",
+        "description": "Brown butter, sage, amaretto"
+       },
+       "fr": {
+        "name": "Tortelli à la courge",
+        "description": "Beurre noisette, sauge, amaretto"
+       },
+       "es": {
+        "name": "Tortelli de calabaza",
+        "description": "Mantequilla avellana, salvia, amaretto"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Tagliolini al ragù di cortile",
+      "description": "Ragù bianco di faraona e coniglio",
+      "price": 20,
+      "allergens": [
+       "glutine",
+       "uova",
+       "sedano"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tagliolini with farmyard ragù",
+        "description": "White ragù of guinea fowl and rabbit"
+       },
+       "fr": {
+        "name": "Tagliolini au ragù de basse-cour",
+        "description": "Ragù blanc de pintade et lapin"
+       },
+       "es": {
+        "name": "Tagliolini con ragú de corral",
+        "description": "Ragú blanco de pintada y conejo"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Pasta",
+      "subtitle": "Fresh pasta made here"
+     },
+     "fr": {
+      "title": "Pâtes",
+      "subtitle": "Pâtes fraîches maison"
+     },
+     "es": {
+      "title": "Pastas",
+      "subtitle": "Pasta fresca hecha en casa"
+     }
+    }
+   },
+   {
+    "id": "secondi",
+    "title": "Secondi",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Guancia di vitello",
+      "description": "Brasata al Barolo, purè di sedano rapa",
+      "price": 28,
+      "allergens": [
+       "solfiti",
+       "sedano",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Veal cheek",
+        "description": "Braised in Barolo, celeriac purée"
+       },
+       "fr": {
+        "name": "Joue de veau",
+        "description": "Braisée au Barolo, purée de céleri-rave"
+       },
+       "es": {
+        "name": "Carrillera de ternera",
+        "description": "Estofada al Barolo, puré de apionabo"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Rombo in crosta di sale",
+      "description": "Verdure di stagione, olio al limone",
+      "price": 32,
+      "allergens": [
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Turbot in salt crust",
+        "description": "Seasonal vegetables, lemon oil"
+       },
+       "fr": {
+        "name": "Turbot en croûte de sel",
+        "description": "Légumes de saison, huile au citron"
+       },
+       "es": {
+        "name": "Rodaballo a la sal",
+        "description": "Verduras de temporada, aceite de limón"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Mains",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Plats",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Segundos",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "dolci",
+    "title": "Dolci",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Tiramisù al cucchiaio",
+      "description": "Savoiardi fatti da noi",
+      "price": 9,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Spoon tiramisù",
+        "description": "Homemade ladyfingers"
+       },
+       "fr": {
+        "name": "Tiramisù à la cuillère",
+        "description": "Biscuits à la cuillère maison"
+       },
+       "es": {
+        "name": "Tiramisú a la cuchara",
+        "description": "Bizcochos hechos en casa"
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Cioccolato e lampone",
+      "description": "Cremoso fondente, sorbetto al lampone",
+      "price": 10,
+      "allergens": [
+       "latte",
+       "uova"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Chocolate and raspberry",
+        "description": "Dark chocolate cream, raspberry sorbet"
+       },
+       "fr": {
+        "name": "Chocolat et framboise",
+        "description": "Crémeux noir, sorbet framboise"
+       },
+       "es": {
+        "name": "Chocolate y frambuesa",
+        "description": "Cremoso de chocolate negro, sorbete de frambuesa"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Postres",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {
+   "tasting": {
+    "after": "secondi",
+    "title": "Percorso del territorio",
+    "price": 65,
+    "items": [
+     "Battuta di fassona",
+     "Risotto allo zafferano",
+     "Guancia di vitello",
+     "Tiramisù al cucchiaio"
+    ],
+    "note": "Per tutto il tavolo. Abbinamento vini +30 €.",
+    "i18n": {
+     "en": {
+      "title": "Local tasting menu",
+      "items": [
+       "Fassona beef tartare",
+       "Saffron risotto",
+       "Veal cheek",
+       "Spoon tiramisù"
+      ],
+      "note": "For the whole table. Wine pairing +€30."
+     },
+     "fr": {
+      "title": "Parcours du terroir",
+      "items": [
+       "Tartare de bœuf fassona",
+       "Risotto au safran",
+       "Joue de veau",
+       "Tiramisù à la cuillère"
+      ],
+      "note": "Pour toute la table. Accord mets et vins +30 €."
+     },
+     "es": {
+      "title": "Menú del territorio",
+      "items": [
+       "Tartar de ternera fassona",
+       "Risotto al azafrán",
+       "Carrillera de ternera",
+       "Tiramisú a la cuchara"
+      ],
+      "note": "Para toda la mesa. Maridaje +30 €."
+     }
+    }
+   }
+  }
+ }
+}

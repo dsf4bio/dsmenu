@@ -4,6 +4,10 @@
 // pagina Modelli, i colori dei QR e i campi dell'editor del gestionale.
 // Usato da tools/v2-sync.mjs. La grafica dei modelli è in engine/themes.js.
 // =====================================================================
+import fs from 'node:fs';
+
+// i 21 modelli storici rifatti (testi in tools/v2-catalog-storici.json)
+const STORICI = JSON.parse(fs.readFileSync(new URL('./v2-catalog-storici.json', import.meta.url), 'utf8'));
 
 export const CATALOG = {
   'mdc-101': {
@@ -90,6 +94,7 @@ export const CATALOG = {
     },
     tags: { it: ['Bar', 'Pasticceria', '4 lingue'], en: ['Café', 'Pastry shop', '4 languages'], es: ['Cafetería', 'Pastelería', '4 idiomas'], pt: ['Café', 'Pastelaria', '4 línguas'], de: ['Café', 'Konditorei', '4 Sprachen'], fr: ['Café', 'Pâtisserie', '4 langues'] },
   },
+  ...STORICI,
 };
 
 // gruppi della pagina Modelli di dsfabio.com (le etichette sono già tradotte nel sito)

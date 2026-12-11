@@ -1,0 +1,359 @@
+{
+ "slug": "hop-house",
+ "name": "Hop House",
+ "city": "Bergamo",
+ "lang": "it",
+ "info": {
+  "kicker": "Pub e birre artigianali",
+  "tagline": "12 spine che ruotano ogni settimana, cucina fino a tardi.",
+  "hours": "Tutti i giorni 18–2",
+  "address": "Via Borgo Palazzo 40",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Pub and craft beer",
+    "tagline": "12 taps that change every week, kitchen open late.",
+    "hours": "Every day 6 pm–2 am"
+   },
+   "fr": {
+    "kicker": "Pub et bières artisanales",
+    "tagline": "12 tireuses qui changent chaque semaine, cuisine ouverte tard.",
+    "hours": "Tous les jours 18h–2h"
+   },
+   "es": {
+    "kicker": "Pub y cervezas artesanas",
+    "tagline": "12 grifos que cambian cada semana, cocina hasta tarde.",
+    "hours": "Todos los días 18–2 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "spina",
+    "title": "Alla spina",
+    "subtitle": "Media 0,4 l",
+    "items": [
+     {
+      "id": "t1",
+      "name": "Golden Hop",
+      "description": "Blonde ale, 4,8%",
+      "price": 6,
+      "allergens": [
+       "glutine"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Golden Hop",
+        "description": "Blonde ale, 4.8%"
+       },
+       "fr": {
+        "name": "Golden Hop",
+        "description": "Blonde ale, 4,8 %"
+       },
+       "es": {
+        "name": "Golden Hop",
+        "description": "Blonde ale, 4,8 %"
+       }
+      }
+     },
+     {
+      "id": "t2",
+      "name": "Hazy Days",
+      "description": "New England IPA, 6,5%",
+      "price": 7,
+      "allergens": [
+       "glutine"
+      ],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Hazy Days",
+        "description": "New England IPA, 6.5%"
+       },
+       "fr": {
+        "name": "Hazy Days",
+        "description": "New England IPA, 6,5 %"
+       },
+       "es": {
+        "name": "Hazy Days",
+        "description": "New England IPA, 6,5 %"
+       }
+      }
+     },
+     {
+      "id": "t3",
+      "name": "Red Fox",
+      "description": "Irish red ale, 5,2%",
+      "price": 6,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Red Fox",
+        "description": "Irish red ale, 5.2%"
+       },
+       "fr": {
+        "name": "Red Fox",
+        "description": "Irish red ale, 5,2 %"
+       },
+       "es": {
+        "name": "Red Fox",
+        "description": "Irish red ale, 5,2 %"
+       }
+      }
+     },
+     {
+      "id": "t4",
+      "name": "Black Velvet",
+      "description": "Stout, 6%",
+      "price": 6.5,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Black Velvet",
+        "description": "Stout, 6%"
+       },
+       "fr": {
+        "name": "Black Velvet",
+        "description": "Stout, 6 %"
+       },
+       "es": {
+        "name": "Black Velvet",
+        "description": "Stout, 6 %"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "On tap",
+      "subtitle": "Pint 0.4 l"
+     },
+     "fr": {
+      "title": "Pression",
+      "subtitle": "Pinte 0,4 l"
+     },
+     "es": {
+      "title": "De barril",
+      "subtitle": "Pinta 0,4 l"
+     }
+    }
+   },
+   {
+    "id": "cucina",
+    "title": "Cucina",
+    "subtitle": "Fino all’una",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Hop Burger",
+      "description": "Manzo, cheddar, cipolla alla birra, bacon",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "latte",
+       "senape",
+       "sesamo"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Hop Burger",
+        "description": "Beef, cheddar, beer onions, bacon"
+       },
+       "fr": {
+        "name": "Hop Burger",
+        "description": "Bœuf, cheddar, oignons à la bière, bacon"
+       },
+       "es": {
+        "name": "Hop Burger",
+        "description": "Ternera, cheddar, cebolla a la cerveza, bacon"
+       }
+      }
+     },
+     {
+      "id": "c2",
+      "name": "Fish & chips",
+      "description": "Merluzzo in pastella alla birra, salsa tartara",
+      "price": 14,
+      "allergens": [
+       "pesce",
+       "glutine",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fish & chips",
+        "description": "Beer-battered cod, tartare sauce"
+       },
+       "fr": {
+        "name": "Fish & chips",
+        "description": "Cabillaud en pâte à la bière, sauce tartare"
+       },
+       "es": {
+        "name": "Fish & chips",
+        "description": "Bacalao rebozado en cerveza, salsa tártara"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Alette piccanti",
+      "description": "Otto pezzi, salsa blue cheese",
+      "price": 9,
+      "allergens": [
+       "latte",
+       "sedano"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Hot wings",
+        "description": "Eight pieces, blue cheese dip"
+       },
+       "fr": {
+        "name": "Ailes épicées",
+        "description": "Huit pièces, sauce bleu"
+       },
+       "es": {
+        "name": "Alitas picantes",
+        "description": "Ocho piezas, salsa de queso azul"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Nachos",
+      "description": "Formaggio fuso, jalapeño, guacamole",
+      "price": 8,
+      "allergens": [
+       "latte"
+      ],
+      "diet": "veg",
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Nachos",
+        "description": "Melted cheese, jalapeño, guacamole"
+       },
+       "fr": {
+        "name": "Nachos",
+        "description": "Fromage fondu, jalapeño, guacamole"
+       },
+       "es": {
+        "name": "Nachos",
+        "description": "Queso fundido, jalapeño, guacamole"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Kitchen",
+      "subtitle": "Until 1 am"
+     },
+     "fr": {
+      "title": "Cuisine",
+      "subtitle": "Jusqu’à 1h"
+     },
+     "es": {
+      "title": "Cocina",
+      "subtitle": "Hasta la una"
+     }
+    }
+   },
+   {
+    "id": "altro",
+    "title": "Altro da bere",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Whisky torbato",
+      "description": "4 cl",
+      "price": 8,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Peated whisky",
+        "description": "4 cl"
+       },
+       "fr": {
+        "name": "Whisky tourbé",
+        "description": "4 cl"
+       },
+       "es": {
+        "name": "Whisky turbado",
+        "description": "4 cl"
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Sidro",
+      "description": "Bottiglia 0,33 l",
+      "price": 5,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cider",
+        "description": "Bottle 0.33 l"
+       },
+       "fr": {
+        "name": "Cidre",
+        "description": "Bouteille 0,33 l"
+       },
+       "es": {
+        "name": "Sidra",
+        "description": "Botella 0,33 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Other drinks",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Autres boissons",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Otras bebidas",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {
+   "note": "Tutte le birre contengono **glutine**. Chiedi la lista delle spine della settimana.",
+   "i18n": {
+    "en": {
+     "note": "All beers contain **gluten**. Ask for this week’s tap list."
+    },
+    "fr": {
+     "note": "Toutes les bières contiennent du **gluten**. Demandez la liste des pressions de la semaine."
+    },
+    "es": {
+     "note": "Todas las cervezas contienen **gluten**. Pide la lista de grifos de la semana."
+    }
+   }
+  }
+ }
+}

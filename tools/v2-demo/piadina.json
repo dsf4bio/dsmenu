@@ -1,0 +1,301 @@
+{
+ "slug": "al-testo",
+ "name": "Al Testo",
+ "city": "Rimini",
+ "lang": "it",
+ "info": {
+  "kicker": "Piadineria romagnola",
+  "tagline": "Piadina tirata a mano e cotta sul testo di terracotta.",
+  "hours": "Tutti i giorni 11–23",
+  "address": "Via Garibaldi 3",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Romagna piadina bar",
+    "tagline": "Piadina rolled by hand and cooked on a terracotta griddle.",
+    "hours": "Every day 11 am–11 pm"
+   },
+   "fr": {
+    "kicker": "Piadineria de Romagne",
+    "tagline": "Piadina abaissée à la main et cuite sur le testo en terre cuite.",
+    "hours": "Tous les jours 11h–23h"
+   },
+   "es": {
+    "kicker": "Piadinería romañola",
+    "tagline": "Piadina estirada a mano y cocida en el testo de barro.",
+    "hours": "Todos los días 11–23 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "piadine",
+    "title": "Piadine",
+    "subtitle": "Farcite e piegate a metà",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Crudo, squacquerone e rucola",
+      "description": "Il grande classico romagnolo",
+      "price": 7.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Parma ham, squacquerone and rocket",
+        "description": "The great Romagna classic"
+       },
+       "fr": {
+        "name": "Jambon cru, squacquerone et roquette",
+        "description": "Le grand classique de Romagne"
+       },
+       "es": {
+        "name": "Jamón, squacquerone y rúcula",
+        "description": "El gran clásico de la Romaña"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Salsiccia e cipolla",
+      "description": "Salsiccia alla piastra, cipolla stufata",
+      "price": 8,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sausage and onion",
+        "description": "Grilled sausage, stewed onion"
+       },
+       "fr": {
+        "name": "Saucisse et oignon",
+        "description": "Saucisse grillée, oignon fondant"
+       },
+       "es": {
+        "name": "Salchicha y cebolla",
+        "description": "Salchicha a la plancha, cebolla pochada"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Verdure grigliate",
+      "description": "Zucchine, melanzane, peperoni, stracchino",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Grilled vegetables",
+        "description": "Courgette, aubergine, peppers, stracchino"
+       },
+       "fr": {
+        "name": "Légumes grillés",
+        "description": "Courgette, aubergine, poivrons, stracchino"
+       },
+       "es": {
+        "name": "Verduras a la parrilla",
+        "description": "Calabacín, berenjena, pimientos, stracchino"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Piadinas",
+      "subtitle": "Filled and folded in half"
+     },
+     "fr": {
+      "title": "Piadine",
+      "subtitle": "Garnies et pliées en deux"
+     },
+     "es": {
+      "title": "Piadinas",
+      "subtitle": "Rellenas y dobladas por la mitad"
+     }
+    }
+   },
+   {
+    "id": "crescioni",
+    "title": "Crescioni",
+    "subtitle": "Chiusi e cotti sul testo",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Erbe di campo",
+      "description": "Bietole, spinaci, pecorino",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Wild greens",
+        "description": "Chard, spinach, pecorino"
+       },
+       "fr": {
+        "name": "Herbes des champs",
+        "description": "Blettes, épinards, pecorino"
+       },
+       "es": {
+        "name": "Hierbas del campo",
+        "description": "Acelgas, espinacas, pecorino"
+       }
+      }
+     },
+     {
+      "id": "c2",
+      "name": "Pomodoro e mozzarella",
+      "description": "Origano",
+      "price": 6.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Tomato and mozzarella",
+        "description": "Oregano"
+       },
+       "fr": {
+        "name": "Tomate et mozzarella",
+        "description": "Origan"
+       },
+       "es": {
+        "name": "Tomate y mozzarella",
+        "description": "Orégano"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Patate e salsiccia",
+      "description": "Rosmarino",
+      "price": 7.5,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Potato and sausage",
+        "description": "Rosemary"
+       },
+       "fr": {
+        "name": "Pommes de terre et saucisse",
+        "description": "Romarin"
+       },
+       "es": {
+        "name": "Patata y salchicha",
+        "description": "Romero"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Crescioni",
+      "subtitle": "Sealed and cooked on the griddle"
+     },
+     "fr": {
+      "title": "Crescioni",
+      "subtitle": "Fermés et cuits sur le testo"
+     },
+     "es": {
+      "title": "Crescioni",
+      "subtitle": "Cerrados y cocidos en el testo"
+     }
+    }
+   },
+   {
+    "id": "dolci",
+    "title": "Dolci",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Piadina alla Nutella",
+      "description": "",
+      "price": 5,
+      "allergens": [
+       "glutine",
+       "latte",
+       "frutta",
+       "soia"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Nutella piadina",
+        "description": ""
+       },
+       "fr": {
+        "name": "Piadina au Nutella",
+        "description": ""
+       },
+       "es": {
+        "name": "Piadina de Nutella",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Sangiovese",
+      "description": "Calice",
+      "price": 4.5,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sangiovese",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Sangiovese",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Sangiovese",
+        "description": "Copa"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Sweet",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Dulces",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

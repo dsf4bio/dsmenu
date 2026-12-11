@@ -1,0 +1,1199 @@
+{
+ "mdc-001": {
+  "group": "ristorante",
+  "emoji": "🍷",
+  "bg": "linear-gradient(160deg,#f6f1e7,#e4d6bb 60%,#8a6a3c)",
+  "qr": [
+   "#1d1b18",
+   "#b08d57"
+  ],
+  "short": {
+   "it": "elegante, ristorante, menu in 4 lingue",
+   "en": "elegant, restaurant, menu in 4 languages",
+   "es": "elegante, restaurante, menú en 4 idiomas",
+   "pt": "elegante, restaurante, menu em 4 línguas",
+   "de": "elegant, Restaurant, Karte in 4 Sprachen",
+   "fr": "élégant, restaurant, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Ristorante elegante: carta avorio, filetti dorati e grandi titoli in serif, con il percorso degustazione e il menu in quattro lingue.",
+   "en": "Elegant restaurant: ivory card, gold rules and large serif headings, with a tasting menu and the menu in four languages.",
+   "es": "Restaurante elegante: carta marfil, filetes dorados y grandes títulos con serifa, con menú degustación y el menú en cuatro idiomas.",
+   "pt": "Restaurante elegante: carta marfim, filetes dourados e grandes títulos com serifa, com menu de degustação e o menu em quatro línguas.",
+   "de": "Elegantes Restaurant: elfenbeinfarbene Karte, goldene Linien und große Serifentitel, mit Degustationsmenü und der Karte in vier Sprachen.",
+   "fr": "Restaurant élégant : carte ivoire, filets dorés et grands titres à empattements, avec menu dégustation et le menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Fine dining",
+    "Degustazione",
+    "4 lingue"
+   ],
+   "en": [
+    "Fine dining",
+    "Tasting menu",
+    "4 languages"
+   ],
+   "es": [
+    "Alta cocina",
+    "Degustación",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Alta cozinha",
+    "Degustação",
+    "4 línguas"
+   ],
+   "de": [
+    "Fine Dining",
+    "Degustation",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Gastronomie",
+    "Dégustation",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-002": {
+  "group": "pizzeria",
+  "emoji": "🍕",
+  "bg": "linear-gradient(160deg,#1d4e9e,#2c63bd 55%,#f6c343)",
+  "qr": [
+   "#1f3d2b",
+   "#c8102e"
+  ],
+  "short": {
+   "it": "pizzeria, maioliche, menu in 4 lingue",
+   "en": "pizzeria, majolica tiles, menu in 4 languages",
+   "es": "pizzería, azulejos, menú en 4 idiomas",
+   "pt": "pizzaria, azulejos, menu em 4 línguas",
+   "de": "Pizzeria, Majolika, Karte in 4 Sprachen",
+   "fr": "pizzeria, faïences, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Pizzeria napoletana: testata a maioliche blu e gialle, pizze disegnate dal nome e prezzi su etichette gialle.",
+   "en": "Neapolitan pizzeria: blue and yellow majolica header, pizzas drawn from their name and prices on yellow tags.",
+   "es": "Pizzería napolitana: cabecera de azulejos azules y amarillos, pizzas dibujadas a partir del nombre y precios en etiquetas amarillas.",
+   "pt": "Pizzaria napolitana: cabeçalho de azulejos azuis e amarelos, pizzas desenhadas a partir do nome e preços em etiquetas amarelas.",
+   "de": "Neapolitanische Pizzeria: Kopf mit blau-gelber Majolika, Pizzen nach ihrem Namen gezeichnet und Preise auf gelben Schildchen.",
+   "fr": "Pizzeria napolitaine : en-tête en faïences bleues et jaunes, pizzas dessinées d’après leur nom et prix sur étiquettes jaunes."
+  },
+  "tags": {
+   "it": [
+    "Pizzeria",
+    "Piatti disegnati",
+    "4 lingue"
+   ],
+   "en": [
+    "Pizzeria",
+    "Illustrated dishes",
+    "4 languages"
+   ],
+   "es": [
+    "Pizzería",
+    "Platos dibujados",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pizzaria",
+    "Pratos desenhados",
+    "4 línguas"
+   ],
+   "de": [
+    "Pizzeria",
+    "Gezeichnete Gerichte",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pizzeria",
+    "Plats dessinés",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-003": {
+  "group": "bistrot",
+  "emoji": "🥗",
+  "bg": "linear-gradient(160deg,#fbf7ef,#1f6b45 60%,#f08a24)",
+  "qr": [
+   "#2f7d4f",
+   "#f28c28"
+  ],
+  "short": {
+   "it": "bistrot fresco, menu in 4 lingue",
+   "en": "fresh bistro, menu in 4 languages",
+   "es": "bistró fresco, menú en 4 idiomas",
+   "pt": "bistrô fresco, menu em 4 línguas",
+   "de": "frisches Bistro, Karte in 4 Sprachen",
+   "fr": "bistrot frais, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Bistrot fresco: verde e arancio su crema, schede leggere e filtri per vegetariani, vegani e allergie.",
+   "en": "Fresh bistro: green and orange on cream, light cards and filters for vegetarians, vegans and allergies.",
+   "es": "Bistró fresco: verde y naranja sobre crema, fichas ligeras y filtros para vegetarianos, veganos y alergias.",
+   "pt": "Bistrô fresco: verde e laranja sobre creme, cartões leves e filtros para vegetarianos, veganos e alergias.",
+   "de": "Frisches Bistro: Grün und Orange auf Creme, leichte Karten und Filter für Vegetarier, Veganer und Allergien.",
+   "fr": "Bistrot frais : vert et orange sur crème, fiches légères et filtres pour végétariens, végans et allergies."
+  },
+  "tags": {
+   "it": [
+    "Bistrot",
+    "Brunch",
+    "4 lingue"
+   ],
+   "en": [
+    "Bistro",
+    "Brunch",
+    "4 languages"
+   ],
+   "es": [
+    "Bistró",
+    "Brunch",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Bistrô",
+    "Brunch",
+    "4 línguas"
+   ],
+   "de": [
+    "Bistro",
+    "Brunch",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Bistrot",
+    "Brunch",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-004": {
+  "group": "bistrot",
+  "emoji": "☕",
+  "bg": "linear-gradient(160deg,#16171b,#272830 60%,#f2b134)",
+  "qr": [
+   "#23262b",
+   "#e07a3f"
+  ],
+  "short": {
+   "it": "bar e caffetteria, orari, menu in 4 lingue",
+   "en": "café and bar, opening times, menu in 4 languages",
+   "es": "bar y cafetería, horarios, menú en 4 idiomas",
+   "pt": "café e bar, horários, menu em 4 línguas",
+   "de": "Café und Bar, Uhrzeiten, Karte in 4 Sprachen",
+   "fr": "bar et café, horaires, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Bar e caffetteria in stile urbano: fondo antracite, senape, e le sezioni con gli orari che si accendono quando sono in servizio.",
+   "en": "Urban café and bar: charcoal background, mustard, and sections with times that light up while they are being served.",
+   "es": "Bar y cafetería urbano: fondo antracita, mostaza y secciones con horario que se encienden cuando están en servicio.",
+   "pt": "Café e bar urbano: fundo antracite, mostarda e secções com horário que se acendem quando estão em serviço.",
+   "de": "Urbanes Café: anthrazitfarbener Grund, Senfgelb und Bereiche mit Uhrzeiten, die aufleuchten, solange sie serviert werden.",
+   "fr": "Bar et café urbain : fond anthracite, moutarde, et rubriques avec horaires qui s’allument quand elles sont servies."
+  },
+  "tags": {
+   "it": [
+    "Bar",
+    "Orari",
+    "4 lingue"
+   ],
+   "en": [
+    "Café",
+    "Opening times",
+    "4 languages"
+   ],
+   "es": [
+    "Bar",
+    "Horarios",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Café",
+    "Horários",
+    "4 línguas"
+   ],
+   "de": [
+    "Café",
+    "Uhrzeiten",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Bar",
+    "Horaires",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-005": {
+  "group": "ristorante",
+  "emoji": "🍝",
+  "bg": "linear-gradient(160deg,#5b3a24,#3e2717 55%,#f7efe0)",
+  "qr": [
+   "#3b2618",
+   "#b8743f"
+  ],
+  "short": {
+   "it": "trattoria, lavagna, menu in 4 lingue",
+   "en": "trattoria, blackboard, menu in 4 languages",
+   "es": "trattoria, pizarra, menú en 4 idiomas",
+   "pt": "trattoria, quadro, menu em 4 línguas",
+   "de": "Trattoria, Tafel, Karte in 4 Sprachen",
+   "fr": "trattoria, ardoise, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Trattoria rustica: testata in legno, titoli scritti a mano e la nota del giorno su una lavagna.",
+   "en": "Rustic trattoria: wooden header, handwritten headings and the daily note on a blackboard.",
+   "es": "Trattoria rústica: cabecera de madera, títulos escritos a mano y la nota del día en una pizarra.",
+   "pt": "Trattoria rústica: cabeçalho de madeira, títulos escritos à mão e a nota do dia num quadro.",
+   "de": "Rustikale Trattoria: Holzkopf, handgeschriebene Titel und der Hinweis des Tages auf einer Tafel.",
+   "fr": "Trattoria rustique : en-tête en bois, titres manuscrits et la note du jour sur une ardoise."
+  },
+  "tags": {
+   "it": [
+    "Trattoria",
+    "Lavagna",
+    "4 lingue"
+   ],
+   "en": [
+    "Trattoria",
+    "Blackboard",
+    "4 languages"
+   ],
+   "es": [
+    "Trattoria",
+    "Pizarra",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Trattoria",
+    "Quadro",
+    "4 línguas"
+   ],
+   "de": [
+    "Trattoria",
+    "Tafel",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Trattoria",
+    "Ardoise",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-006": {
+  "group": "sushi",
+  "emoji": "🐟",
+  "bg": "linear-gradient(160deg,#0b4f7c,#4fb3d9 60%,#f6efe2)",
+  "qr": [
+   "#0b2f4a",
+   "#1e88c7"
+  ],
+  "short": {
+   "it": "pesce, onde, menu in 4 lingue",
+   "en": "seafood, waves, menu in 4 languages",
+   "es": "pescado, olas, menú en 4 idiomas",
+   "pt": "peixe, ondas, menu em 4 línguas",
+   "de": "Fisch, Wellen, Karte in 4 Sprachen",
+   "fr": "poisson, vagues, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Cucina di mare: blu profondo con l’onda in testata, schede bianche e piatti di pesce in evidenza.",
+   "en": "Seafood restaurant: deep blue with a wave in the header, white cards and fish dishes in the spotlight.",
+   "es": "Cocina de mar: azul profundo con la ola en la cabecera, fichas blancas y platos de pescado destacados.",
+   "pt": "Cozinha do mar: azul profundo com a onda no cabeçalho, cartões brancos e pratos de peixe em destaque.",
+   "de": "Fischküche: tiefes Blau mit der Welle im Kopf, weiße Karten und Fischgerichte im Mittelpunkt.",
+   "fr": "Cuisine de la mer : bleu profond avec la vague en en-tête, fiches blanches et plats de poisson en vedette."
+  },
+  "tags": {
+   "it": [
+    "Pesce",
+    "Mare",
+    "4 lingue"
+   ],
+   "en": [
+    "Seafood",
+    "Sea",
+    "4 languages"
+   ],
+   "es": [
+    "Pescado",
+    "Mar",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Peixe",
+    "Mar",
+    "4 línguas"
+   ],
+   "de": [
+    "Fisch",
+    "Meer",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Poisson",
+    "Mer",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-007": {
+  "group": "bar",
+  "emoji": "🍺",
+  "bg": "linear-gradient(160deg,#140d08,#2f1f13 55%,#f5a623)",
+  "qr": [
+   "#1c1712",
+   "#d89a1d"
+  ],
+  "short": {
+   "it": "pub, birre alla spina, menu in 4 lingue",
+   "en": "pub, beer on tap, menu in 4 languages",
+   "es": "pub, cerveza de barril, menú en 4 idiomas",
+   "pt": "pub, cerveja à pressão, menu em 4 línguas",
+   "de": "Pub, Bier vom Fass, Karte in 4 Sprachen",
+   "fr": "pub, bière pression, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Pub e birre artigianali: legno scuro e ambra, titoli altissimi e le spine in evidenza.",
+   "en": "Pub and craft beer: dark wood and amber, towering headings and the taps in the spotlight.",
+   "es": "Pub y cervezas artesanas: madera oscura y ámbar, títulos altísimos y los grifos destacados.",
+   "pt": "Pub e cervejas artesanais: madeira escura e âmbar, títulos altíssimos e as torneiras em destaque.",
+   "de": "Pub und Craft-Bier: dunkles Holz und Bernstein, riesige Titel und die Zapfhähne im Mittelpunkt.",
+   "fr": "Pub et bières artisanales : bois sombre et ambre, titres immenses et les pressions en vedette."
+  },
+  "tags": {
+   "it": [
+    "Pub",
+    "Birre",
+    "4 lingue"
+   ],
+   "en": [
+    "Pub",
+    "Beers",
+    "4 languages"
+   ],
+   "es": [
+    "Pub",
+    "Cervezas",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pub",
+    "Cervejas",
+    "4 línguas"
+   ],
+   "de": [
+    "Pub",
+    "Biere",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pub",
+    "Bières",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-008": {
+  "group": "pizzeria",
+  "emoji": "🔥",
+  "bg": "linear-gradient(160deg,#0c0706,#3a0f08 55%,#ff8a1f)",
+  "qr": [
+   "#1c1412",
+   "#d9481f"
+  ],
+  "short": {
+   "it": "pizzeria, forno a legna, menu in 4 lingue",
+   "en": "pizzeria, wood-fired oven, menu in 4 languages",
+   "es": "pizzería, horno de leña, menú en 4 idiomas",
+   "pt": "pizzaria, forno a lenha, menu em 4 línguas",
+   "de": "Pizzeria, Holzofen, Karte in 4 Sprachen",
+   "fr": "pizzeria, four à bois, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Pizzeria con forno a legna: nero e brace, nome con le lettere arancio in contorno e il bagliore del fuoco.",
+   "en": "Wood-fired pizzeria: black and embers, a name with orange outlined letters and the glow of the fire.",
+   "es": "Pizzería con horno de leña: negro y brasa, nombre con letras naranjas en contorno y el resplandor del fuego.",
+   "pt": "Pizzaria com forno a lenha: preto e brasa, nome com letras laranja em contorno e o brilho do fogo.",
+   "de": "Pizzeria mit Holzofen: Schwarz und Glut, Name mit orangefarbenen Konturbuchstaben und dem Schein des Feuers.",
+   "fr": "Pizzeria au four à bois : noir et braise, nom aux lettres orange en contour et la lueur du feu."
+  },
+  "tags": {
+   "it": [
+    "Pizzeria",
+    "Forno a legna",
+    "4 lingue"
+   ],
+   "en": [
+    "Pizzeria",
+    "Wood-fired oven",
+    "4 languages"
+   ],
+   "es": [
+    "Pizzería",
+    "Horno de leña",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pizzaria",
+    "Forno a lenha",
+    "4 línguas"
+   ],
+   "de": [
+    "Pizzeria",
+    "Holzofen",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pizzeria",
+    "Four à bois",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-009": {
+  "group": "bar",
+  "emoji": "🍸",
+  "bg": "radial-gradient(70% 60% at 50% 20%,#1d3a5c,#0b1020 70%)",
+  "qr": [
+   "#0b2433",
+   "#2aa7c9"
+  ],
+  "short": {
+   "it": "cocktail bar elegante, menu in 4 lingue",
+   "en": "elegant cocktail bar, menu in 4 languages",
+   "es": "coctelería elegante, menú en 4 idiomas",
+   "pt": "bar de cocktails elegante, menu em 4 línguas",
+   "de": "elegante Cocktailbar, Karte in 4 Sprachen",
+   "fr": "bar à cocktails élégant, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Cocktail bar elegante: blu notte, oro e luce di ghiaccio, nomi in corsivo e cocktail disegnati.",
+   "en": "Elegant cocktail bar: midnight blue, gold and icy light, names in italics and illustrated cocktails.",
+   "es": "Coctelería elegante: azul noche, oro y luz de hielo, nombres en cursiva y cócteles dibujados.",
+   "pt": "Bar de cocktails elegante: azul-noite, ouro e luz de gelo, nomes em itálico e cocktails desenhados.",
+   "de": "Elegante Cocktailbar: Nachtblau, Gold und eisiges Licht, Namen kursiv und gezeichnete Cocktails.",
+   "fr": "Bar à cocktails élégant : bleu nuit, or et lumière glacée, noms en italique et cocktails dessinés."
+  },
+  "tags": {
+   "it": [
+    "Cocktail bar",
+    "Lounge",
+    "4 lingue"
+   ],
+   "en": [
+    "Cocktail bar",
+    "Lounge",
+    "4 languages"
+   ],
+   "es": [
+    "Coctelería",
+    "Lounge",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Bar de cocktails",
+    "Lounge",
+    "4 línguas"
+   ],
+   "de": [
+    "Cocktailbar",
+    "Lounge",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Bar à cocktails",
+    "Lounge",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-010": {
+  "group": "burger",
+  "emoji": "🍔",
+  "bg": "linear-gradient(160deg,#ffd23f,#ff3b30)",
+  "qr": [
+   "#e63946",
+   "#f5b800"
+  ],
+  "short": {
+   "it": "hamburgeria street food, menu in 4 lingue",
+   "en": "burger bar, street food, menu in 4 languages",
+   "es": "hamburguesería, street food, menú en 4 idiomas",
+   "pt": "hamburgueria, street food, menu em 4 línguas",
+   "de": "Burgerladen, Streetfood, Karte in 4 Sprachen",
+   "fr": "burger, street food, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Hamburgeria street food: giallo a pois, bordi neri arrotondati, prezzi su bollini rossi e burger disegnati.",
+   "en": "Street food burger bar: polka-dot yellow, rounded black borders, prices on red stickers and illustrated burgers.",
+   "es": "Hamburguesería street food: amarillo con lunares, bordes negros redondeados, precios en pegatinas rojas y hamburguesas dibujadas.",
+   "pt": "Hamburgueria street food: amarelo às bolinhas, contornos pretos arredondados, preços em autocolantes vermelhos e hambúrgueres desenhados.",
+   "de": "Streetfood-Burgerladen: gepunktetes Gelb, abgerundete schwarze Ränder, Preise auf roten Stickern und gezeichnete Burger.",
+   "fr": "Burger street food : jaune à pois, bordures noires arrondies, prix sur pastilles rouges et burgers dessinés."
+  },
+  "tags": {
+   "it": [
+    "Burger",
+    "Street food",
+    "4 lingue"
+   ],
+   "en": [
+    "Burgers",
+    "Street food",
+    "4 languages"
+   ],
+   "es": [
+    "Hamburguesas",
+    "Street food",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Hambúrgueres",
+    "Street food",
+    "4 línguas"
+   ],
+   "de": [
+    "Burger",
+    "Streetfood",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Burgers",
+    "Street food",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-011": {
+  "group": "burger",
+  "emoji": "🔥",
+  "bg": "linear-gradient(160deg,#0e0e10,#26272c 55%,#e07a3c)",
+  "qr": [
+   "#1e1e1e",
+   "#e2572b"
+  ],
+  "short": {
+   "it": "BBQ e smokehouse, menu in 4 lingue",
+   "en": "BBQ and smokehouse, menu in 4 languages",
+   "es": "barbacoa y ahumados, menú en 4 idiomas",
+   "pt": "churrasco e fumados, menu em 4 línguas",
+   "de": "BBQ und Smokehouse, Karte in 4 Sprachen",
+   "fr": "barbecue et fumoir, menu en 4 langues"
+  },
+  "desc": {
+   "it": "BBQ e smokehouse: acciaio spazzolato e rame, titoli condensati enormi e schede scure come la brace.",
+   "en": "BBQ and smokehouse: brushed steel and copper, huge condensed headings and cards as dark as embers.",
+   "es": "Barbacoa y ahumados: acero cepillado y cobre, títulos condensados enormes y fichas oscuras como la brasa.",
+   "pt": "Churrasco e fumados: aço escovado e cobre, títulos condensados enormes e cartões escuros como a brasa.",
+   "de": "BBQ und Smokehouse: gebürsteter Stahl und Kupfer, riesige schmale Titel und Karten dunkel wie Glut.",
+   "fr": "Barbecue et fumoir : acier brossé et cuivre, titres condensés immenses et fiches sombres comme la braise."
+  },
+  "tags": {
+   "it": [
+    "BBQ",
+    "Griglia",
+    "4 lingue"
+   ],
+   "en": [
+    "BBQ",
+    "Grill",
+    "4 languages"
+   ],
+   "es": [
+    "Barbacoa",
+    "Parrilla",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Churrasco",
+    "Grelha",
+    "4 línguas"
+   ],
+   "de": [
+    "BBQ",
+    "Grill",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Barbecue",
+    "Grill",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-012": {
+  "group": "street",
+  "emoji": "🫓",
+  "bg": "linear-gradient(160deg,#f6eedd,#efe3c9 55%,#b4472a)",
+  "qr": [
+   "#3a1f17",
+   "#b5432b"
+  ],
+  "short": {
+   "it": "piadineria, menu in 4 lingue",
+   "en": "piadina bar, menu in 4 languages",
+   "es": "piadinería, menú en 4 idiomas",
+   "pt": "piadinaria, menu em 4 línguas",
+   "de": "Piadina-Bar, Karte in 4 Sprachen",
+   "fr": "piadineria, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Piadineria romagnola: tela color lino con i motivi a ruggine della tradizione e titoli in grassetto con le grazie.",
+   "en": "Romagna piadina bar: linen-coloured canvas with traditional rust-stamped patterns and bold slab headings.",
+   "es": "Piadinería romañola: lienzo color lino con los motivos de óxido de la tradición y títulos en negrita con serifa.",
+   "pt": "Piadinaria da Romanha: tela cor de linho com os motivos de ferrugem da tradição e títulos em negrito com serifa.",
+   "de": "Piadina-Bar aus der Romagna: leinenfarbener Grund mit traditionellen Rostdruck-Mustern und kräftigen Serifentiteln.",
+   "fr": "Piadineria de Romagne : toile couleur lin avec les motifs rouille de la tradition et titres gras à empattements."
+  },
+  "tags": {
+   "it": [
+    "Piadina",
+    "Romagna",
+    "4 lingue"
+   ],
+   "en": [
+    "Piadina",
+    "Romagna",
+    "4 languages"
+   ],
+   "es": [
+    "Piadina",
+    "Romaña",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Piadina",
+    "Romanha",
+    "4 línguas"
+   ],
+   "de": [
+    "Piadina",
+    "Romagna",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Piadina",
+    "Romagne",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-013": {
+  "group": "street",
+  "emoji": "🥙",
+  "bg": "linear-gradient(160deg,#0b1730,#12224a 55%,#e63946)",
+  "qr": [
+   "#13284a",
+   "#d62839"
+  ],
+  "short": {
+   "it": "kebab e street food, menu in 4 lingue",
+   "en": "kebab and street food, menu in 4 languages",
+   "es": "kebab y street food, menú en 4 idiomas",
+   "pt": "kebab e street food, menu em 4 línguas",
+   "de": "Kebab und Streetfood, Karte in 4 Sprachen",
+   "fr": "kebab et street food, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Kebab e street food: notte blu, insegna al neon rossa e una fascia di piastrelle sotto la testata.",
+   "en": "Kebab and street food: blue night, a red neon sign and a band of tiles under the header.",
+   "es": "Kebab y street food: noche azul, rótulo de neón rojo y una franja de azulejos bajo la cabecera.",
+   "pt": "Kebab e street food: noite azul, letreiro de néon vermelho e uma faixa de azulejos sob o cabeçalho.",
+   "de": "Kebab und Streetfood: blaue Nacht, rote Neonschrift und ein Fliesenband unter dem Kopf.",
+   "fr": "Kebab et street food : nuit bleue, enseigne néon rouge et une frise de carreaux sous l’en-tête."
+  },
+  "tags": {
+   "it": [
+    "Kebab",
+    "Neon",
+    "4 lingue"
+   ],
+   "en": [
+    "Kebab",
+    "Neon",
+    "4 languages"
+   ],
+   "es": [
+    "Kebab",
+    "Neón",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Kebab",
+    "Néon",
+    "4 línguas"
+   ],
+   "de": [
+    "Kebab",
+    "Neon",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Kebab",
+    "Néon",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-014": {
+  "group": "pizzeria",
+  "emoji": "🔥",
+  "bg": "linear-gradient(160deg,#120d0a,#3a1a0c 55%,#ff6a2b)",
+  "qr": [
+   "#1a1310",
+   "#f26b1d"
+  ],
+  "short": {
+   "it": "pizzeria e griglia, menu in 4 lingue",
+   "en": "pizzeria and grill, menu in 4 languages",
+   "es": "pizzería y parrilla, menú en 4 idiomas",
+   "pt": "pizzaria e grelha, menu em 4 línguas",
+   "de": "Pizzeria und Grill, Karte in 4 Sprachen",
+   "fr": "pizzeria et grill, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Pizzeria e griglia: fondo scuro acceso dalle braci, serif caldo e la “&” del nome in corsivo infuocato.",
+   "en": "Pizzeria and grill: dark background lit by embers, warm serif and the “&” of the name in fiery italics.",
+   "es": "Pizzería y parrilla: fondo oscuro encendido por las brasas, serifa cálida y el “&” del nombre en cursiva ardiente.",
+   "pt": "Pizzaria e grelha: fundo escuro aceso pelas brasas, serifa quente e o “&” do nome em itálico ardente.",
+   "de": "Pizzeria und Grill: dunkler Grund, von Glut erhellt, warme Serifen und das „&“ im Namen in feuriger Kursive.",
+   "fr": "Pizzeria et grill : fond sombre éclairé par les braises, empattements chaleureux et le « & » du nom en italique ardent."
+  },
+  "tags": {
+   "it": [
+    "Pizzeria",
+    "Griglia",
+    "4 lingue"
+   ],
+   "en": [
+    "Pizzeria",
+    "Grill",
+    "4 languages"
+   ],
+   "es": [
+    "Pizzería",
+    "Parrilla",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pizzaria",
+    "Grelha",
+    "4 línguas"
+   ],
+   "de": [
+    "Pizzeria",
+    "Grill",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pizzeria",
+    "Grill",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-015": {
+  "group": "sushi",
+  "emoji": "🍣",
+  "bg": "linear-gradient(160deg,#0d0a1f,#7b5cff 55%,#ff3cac)",
+  "qr": [
+   "#24104a",
+   "#d63fbf"
+  ],
+  "short": {
+   "it": "sushi, neon, menu in 4 lingue",
+   "en": "sushi, neon, menu in 4 languages",
+   "es": "sushi, neón, menú en 4 idiomas",
+   "pt": "sushi, néon, menu em 4 línguas",
+   "de": "Sushi, Neon, Karte in 4 Sprachen",
+   "fr": "sushi, néon, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Sushi al neon: viola notte, insegna rosa luminosa, titoli azzurri e schede con il bordo che si accende.",
+   "en": "Neon sushi: night purple, a glowing pink sign, light-blue headings and cards with glowing edges.",
+   "es": "Sushi de neón: violeta noche, rótulo rosa luminoso, títulos celestes y fichas con el borde encendido.",
+   "pt": "Sushi de néon: violeta noite, letreiro rosa luminoso, títulos azul-claro e cartões com a borda acesa.",
+   "de": "Neon-Sushi: nachtlila, leuchtend rosa Schrift, hellblaue Titel und Karten mit leuchtendem Rand.",
+   "fr": "Sushi néon : violet nuit, enseigne rose lumineuse, titres bleu clair et fiches au bord lumineux."
+  },
+  "tags": {
+   "it": [
+    "Sushi",
+    "Neon",
+    "4 lingue"
+   ],
+   "en": [
+    "Sushi",
+    "Neon",
+    "4 languages"
+   ],
+   "es": [
+    "Sushi",
+    "Neón",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Sushi",
+    "Néon",
+    "4 línguas"
+   ],
+   "de": [
+    "Sushi",
+    "Neon",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Sushi",
+    "Néon",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-016": {
+  "group": "ristorante",
+  "emoji": "🍝",
+  "bg": "radial-gradient(60% 60% at 70% 30%,#f8eba9,#5b6a2b 55%,#ecdfc8)",
+  "qr": [
+   "#424e1d",
+   "#9c7b34"
+  ],
+  "short": {
+   "it": "ristorante moderno, piatti disegnati, menu in 4 lingue",
+   "en": "modern restaurant, illustrated dishes, menu in 4 languages",
+   "es": "restaurante moderno, platos dibujados, menú en 4 idiomas",
+   "pt": "restaurante moderno, pratos desenhados, menu em 4 línguas",
+   "de": "modernes Restaurant, gezeichnete Gerichte, Karte in 4 Sprachen",
+   "fr": "restaurant moderne, plats dessinés, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Ristorante moderno: verde oliva e crema, ogni piatto disegnato su un piatto giallo, schede morbide.",
+   "en": "Modern restaurant: olive green and cream, every dish drawn on a yellow plate, soft cards.",
+   "es": "Restaurante moderno: verde oliva y crema, cada plato dibujado sobre un plato amarillo, fichas suaves.",
+   "pt": "Restaurante moderno: verde-oliva e creme, cada prato desenhado sobre um prato amarelo, cartões suaves.",
+   "de": "Modernes Restaurant: Olivgrün und Creme, jedes Gericht auf einem gelben Teller gezeichnet, weiche Karten.",
+   "fr": "Restaurant moderne : vert olive et crème, chaque plat dessiné sur une assiette jaune, fiches douces."
+  },
+  "tags": {
+   "it": [
+    "Ristorante",
+    "Piatti disegnati",
+    "4 lingue"
+   ],
+   "en": [
+    "Restaurant",
+    "Illustrated dishes",
+    "4 languages"
+   ],
+   "es": [
+    "Restaurante",
+    "Platos dibujados",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Restaurante",
+    "Pratos desenhados",
+    "4 línguas"
+   ],
+   "de": [
+    "Restaurant",
+    "Gezeichnete Gerichte",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Restaurant",
+    "Plats dessinés",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-017": {
+  "group": "ristorante",
+  "emoji": "🔥",
+  "bg": "linear-gradient(160deg,#7a4c2c,#f6ecd6)",
+  "qr": [
+   "#5a3720",
+   "#a8322a"
+  ],
+  "short": {
+   "it": "trattoria rustica, piatti disegnati, menu in 4 lingue",
+   "en": "rustic trattoria, illustrated dishes, menu in 4 languages",
+   "es": "trattoria rústica, platos dibujados, menú en 4 idiomas",
+   "pt": "trattoria rústica, pratos desenhados, menu em 4 línguas",
+   "de": "rustikale Trattoria, gezeichnete Gerichte, Karte in 4 Sprachen",
+   "fr": "trattoria rustique, plats dessinés, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Trattoria rustica: insegna di legno con il nome dipinto, carta color paglia e piccoli piatti disegnati.",
+   "en": "Rustic trattoria: wooden sign with the painted name, straw-coloured paper and small illustrated dishes.",
+   "es": "Trattoria rústica: letrero de madera con el nombre pintado, papel color paja y pequeños platos dibujados.",
+   "pt": "Trattoria rústica: tabuleta de madeira com o nome pintado, papel cor de palha e pequenos pratos desenhados.",
+   "de": "Rustikale Trattoria: Holzschild mit gemaltem Namen, strohfarbenes Papier und kleine gezeichnete Gerichte.",
+   "fr": "Trattoria rustique : enseigne en bois au nom peint, papier couleur paille et petits plats dessinés."
+  },
+  "tags": {
+   "it": [
+    "Trattoria",
+    "Piatti disegnati",
+    "4 lingue"
+   ],
+   "en": [
+    "Trattoria",
+    "Illustrated dishes",
+    "4 languages"
+   ],
+   "es": [
+    "Trattoria",
+    "Platos dibujados",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Trattoria",
+    "Pratos desenhados",
+    "4 línguas"
+   ],
+   "de": [
+    "Trattoria",
+    "Gezeichnete Gerichte",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Trattoria",
+    "Plats dessinés",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-018": {
+  "group": "pizzeria",
+  "emoji": "🍕",
+  "bg": "linear-gradient(160deg,#c8221a,#fff4e0 60%,#2f8a2f)",
+  "qr": [
+   "#a91a14",
+   "#2f8a2f"
+  ],
+  "short": {
+   "it": "pizzeria, tovaglia a quadri, menu in 4 lingue",
+   "en": "pizzeria, checked tablecloth, menu in 4 languages",
+   "es": "pizzería, mantel de cuadros, menú en 4 idiomas",
+   "pt": "pizzaria, toalha aos quadrados, menu em 4 línguas",
+   "de": "Pizzeria, karierte Tischdecke, Karte in 4 Sprachen",
+   "fr": "pizzeria, nappe à carreaux, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Pizzeria napoletana: tovaglia a quadri rossi in testata, nome a caratteri pieni e pizze disegnate dal nome.",
+   "en": "Neapolitan pizzeria: red checked tablecloth in the header, a bold name and pizzas drawn from their name.",
+   "es": "Pizzería napolitana: mantel de cuadros rojos en la cabecera, nombre en letras gruesas y pizzas dibujadas a partir del nombre.",
+   "pt": "Pizzaria napolitana: toalha aos quadrados vermelhos no cabeçalho, nome em letras cheias e pizzas desenhadas a partir do nome.",
+   "de": "Neapolitanische Pizzeria: rot karierte Tischdecke im Kopf, kräftiger Name und Pizzen nach ihrem Namen gezeichnet.",
+   "fr": "Pizzeria napolitaine : nappe à carreaux rouges en en-tête, nom en lettres pleines et pizzas dessinées d’après leur nom."
+  },
+  "tags": {
+   "it": [
+    "Pizzeria",
+    "Piatti disegnati",
+    "4 lingue"
+   ],
+   "en": [
+    "Pizzeria",
+    "Illustrated dishes",
+    "4 languages"
+   ],
+   "es": [
+    "Pizzería",
+    "Platos dibujados",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pizzaria",
+    "Pratos desenhados",
+    "4 línguas"
+   ],
+   "de": [
+    "Pizzeria",
+    "Gezeichnete Gerichte",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pizzeria",
+    "Plats dessinés",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-019": {
+  "group": "street",
+  "emoji": "🫓",
+  "bg": "linear-gradient(160deg,#fbf3e3,#e7a83a 55%,#9a3a1c)",
+  "qr": [
+   "#9a3a1c",
+   "#1f6f6a"
+  ],
+  "short": {
+   "it": "piadineria, piatti disegnati, menu in 4 lingue",
+   "en": "piadina bar, illustrated dishes, menu in 4 languages",
+   "es": "piadinería, platos dibujados, menú en 4 idiomas",
+   "pt": "piadinaria, pratos desenhados, menu em 4 línguas",
+   "de": "Piadina-Bar, gezeichnete Gerichte, Karte in 4 Sprachen",
+   "fr": "piadineria, plats dessinés, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Piadineria allegra: ruggine e senape a scacchi, nome tondo e piadine disegnate dagli ingredienti.",
+   "en": "Cheerful piadina bar: rust and mustard checks, a rounded name and piadinas drawn from their fillings.",
+   "es": "Piadinería alegre: óxido y mostaza a cuadros, nombre redondeado y piadinas dibujadas a partir de los ingredientes.",
+   "pt": "Piadinaria alegre: ferrugem e mostarda aos quadrados, nome arredondado e piadinas desenhadas a partir dos ingredientes.",
+   "de": "Fröhliche Piadina-Bar: Rost und Senf kariert, runder Name und Piadine nach ihren Zutaten gezeichnet.",
+   "fr": "Piadineria joyeuse : damier rouille et moutarde, nom arrondi et piadine dessinées d’après leur garniture."
+  },
+  "tags": {
+   "it": [
+    "Piadina",
+    "Piatti disegnati",
+    "4 lingue"
+   ],
+   "en": [
+    "Piadina",
+    "Illustrated dishes",
+    "4 languages"
+   ],
+   "es": [
+    "Piadina",
+    "Platos dibujados",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Piadina",
+    "Pratos desenhados",
+    "4 línguas"
+   ],
+   "de": [
+    "Piadina",
+    "Gezeichnete Gerichte",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Piadina",
+    "Plats dessinés",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-020": {
+  "group": "bar",
+  "emoji": "🍰",
+  "bg": "linear-gradient(160deg,#fff8f0,#ffe3e8 55%,#e85d7a)",
+  "qr": [
+   "#4a2c2a",
+   "#e85d7a"
+  ],
+  "short": {
+   "it": "bar pasticceria, dolci disegnati, menu in 4 lingue",
+   "en": "café and pastry shop, illustrated sweets, menu in 4 languages",
+   "es": "cafetería pastelería, dulces dibujados, menú en 4 idiomas",
+   "pt": "pastelaria café, doces desenhados, menu em 4 línguas",
+   "de": "Café-Konditorei, gezeichnete Süßes, Karte in 4 Sprachen",
+   "fr": "café pâtisserie, douceurs dessinées, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Bar pasticceria: rosa confetto, pistacchio e cacao, dolci disegnati su piattini colorati e il nome in corsivo.",
+   "en": "Café and pastry shop: candy pink, pistachio and cocoa, sweets drawn on coloured saucers and the name in italics.",
+   "es": "Cafetería pastelería: rosa caramelo, pistacho y cacao, dulces dibujados en platitos de colores y el nombre en cursiva.",
+   "pt": "Pastelaria café: rosa-bombom, pistácio e cacau, doces desenhados em pratinhos coloridos e o nome em itálico.",
+   "de": "Café-Konditorei: Zuckerrosa, Pistazie und Kakao, Süßes auf bunten Tellerchen gezeichnet und der Name kursiv.",
+   "fr": "Café pâtisserie : rose bonbon, pistache et cacao, douceurs dessinées sur des soucoupes colorées et le nom en italique."
+  },
+  "tags": {
+   "it": [
+    "Pasticceria",
+    "Colazione",
+    "4 lingue"
+   ],
+   "en": [
+    "Pastry shop",
+    "Breakfast",
+    "4 languages"
+   ],
+   "es": [
+    "Pastelería",
+    "Desayuno",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pastelaria",
+    "Pequeno-almoço",
+    "4 línguas"
+   ],
+   "de": [
+    "Konditorei",
+    "Frühstück",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pâtisserie",
+    "Petit-déjeuner",
+    "4 langues"
+   ]
+  }
+ },
+ "mdc-021": {
+  "group": "bar",
+  "emoji": "🦊",
+  "bg": "linear-gradient(160deg,#14100c,#3a2a1f 55%,#3ff2e0)",
+  "qr": [
+   "#14100c",
+   "#c87533"
+  ],
+  "short": {
+   "it": "pub, insegna al neon, menu in 4 lingue",
+   "en": "pub, neon sign, menu in 4 languages",
+   "es": "pub, rótulo de neón, menú en 4 idiomas",
+   "pt": "pub, letreiro de néon, menu em 4 línguas",
+   "de": "Pub, Neonschild, Karte in 4 Sprachen",
+   "fr": "pub, enseigne néon, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Pub con insegna al neon: muro di mattoni, nome in una cornice luminosa, birre e piatti disegnati.",
+   "en": "Pub with a neon sign: brick wall, the name in a glowing frame, illustrated beers and dishes.",
+   "es": "Pub con rótulo de neón: pared de ladrillo, nombre en un marco luminoso, cervezas y platos dibujados.",
+   "pt": "Pub com letreiro de néon: parede de tijolo, nome numa moldura luminosa, cervejas e pratos desenhados.",
+   "de": "Pub mit Neonschild: Ziegelwand, der Name in einem leuchtenden Rahmen, gezeichnete Biere und Gerichte.",
+   "fr": "Pub à l’enseigne néon : mur de briques, nom dans un cadre lumineux, bières et plats dessinés."
+  },
+  "tags": {
+   "it": [
+    "Pub",
+    "Birre",
+    "4 lingue"
+   ],
+   "en": [
+    "Pub",
+    "Beers",
+    "4 languages"
+   ],
+   "es": [
+    "Pub",
+    "Cervezas",
+    "4 idiomas"
+   ],
+   "pt": [
+    "Pub",
+    "Cervejas",
+    "4 línguas"
+   ],
+   "de": [
+    "Pub",
+    "Biere",
+    "4 Sprachen"
+   ],
+   "fr": [
+    "Pub",
+    "Bières",
+    "4 langues"
+   ]
+  }
+ }
+}

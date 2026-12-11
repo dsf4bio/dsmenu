@@ -1,16 +1,15 @@
 // =====================================================================
 // dsmenu.it/<nome-locale>  →  menu del locale, preso dal gestionale.
 // Legge da Supabase la versione PUBBLICATA (funzione menu_public) e la
-// mostra con il tema scelto (themes/mdc-XXX.html). Nessun dato del menu
+// mostra con il modello scelto (motore comune in engine/, 27 modelli mdc-001 … mdc-021 e
+// mdc-101 … mdc-106, scritte in it/fr/en/es). Nessun dato del menu
 // sta in questo repository: si modifica solo dal gestionale.
 //   /<slug>               menu pubblicato (in cache ~1 minuto)
-//   /anteprima/<token>    anteprima di una bozza (link segreto, mai in cache)
+//   /anteprima/<token>    anteprima di una bozza (link segreto, mai in cache; ?tema=mdc-XXX per provarla con un altro modello, ?colore=rrggbb con un altro colore)
 //   /prova/<codice>       anteprima preparata da Lia per un locale, con "Attiva la prova"
 //   /stop/<codice>        disiscrizione dalle email di Lia (pulsante, o "un clic" da Gmail)
 //   /prova/<codice>/qr.png QR code dell'anteprima (immagine per le email di Lia)
 // =====================================================================
-import fs from 'node:fs';
-import path from 'node:path';
 import { qrPng } from './lib/qr-png.js';
 import { renderV2 } from '../engine/render.js';
 import { isV2 } from '../engine/themes.js';
@@ -20,32 +19,13 @@ const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xzhbyxvlrxemujrqatbl.s
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_sfam2xLCQig0550kvfkUdg_yGaU0IA_';
 // stesso indirizzo della home, della sitemap e del materiale (dsmenu.it/nomelocale): un solo dominio per Google
 const SITE = 'https://dsmenu.it';
-const THEMES = new Set(Array.from({ length: 21 }, (_, i) => `mdc-${String(i + 1).padStart(3, '0')}`));
-// temi preparati con tools/prepara_temi.py: dati e intestazione tramite segnaposto
-const PLACEHOLDER_THEMES = new Set(['mdc-002', 'mdc-005', 'mdc-006', 'mdc-007', 'mdc-008', 'mdc-009', 'mdc-010',
-  'mdc-011', 'mdc-012', 'mdc-013', 'mdc-014', 'mdc-015',
-  'mdc-016', 'mdc-017', 'mdc-018', 'mdc-019', 'mdc-020', 'mdc-021']);
-// temi animati con i piatti illustrati di assets/piatti.js (Aura, Il Focolare, Vesuvio,
-// La Piadaia, Zucchero Velo, The Copper Fox): stessi dati, disegno scelto dal nome del piatto
-// Bella Napoli, Ice Lounge e Smash Lab rifatti (tools/nuovi_modelli.py) usano la stessa forma dei dati
-const ILLUSTRATED_THEMES = new Set(['mdc-002', 'mdc-009', 'mdc-010', 'mdc-016', 'mdc-017', 'mdc-018', 'mdc-019', 'mdc-020', 'mdc-021']);
-const DEFAULT_THEME = 'mdc-001';
-const ALLERGENS = new Set(['glutine', 'crostacei', 'uova', 'pesce', 'arachidi', 'soia', 'latte',
-  'frutta', 'sedano', 'senape', 'sesamo', 'solfiti', 'lupini', 'molluschi']);
+const DEFAULT_THEME = 'mdc-101';
 
 // ---------- utilità ----------
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-const bold = (v) => esc(v).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
 const json = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 const num = (v, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
-const digits = (v) => String(v || '').replace(/[^\d+]/g, '');
-
-const cache = new Map();
-function theme(name) {
-  if (!cache.has(name)) cache.set(name, fs.readFileSync(path.join(process.cwd(), 'themes', `${name}.html`), 'utf8'));
-  return cache.get(name);
-}
 
 async function rpc(fn, args) {
   const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {
@@ -57,367 +37,14 @@ async function rpc(fn, args) {
   return r.json();
 }
 
-// ---------- dai dati del gestionale al formato dei temi ----------
-// Tutti i testi vengono "puliti" qui: i temi li inseriscono così come sono nella pagina.
-// ---------- foto dei piatti (migrazione 033) ----------
-// Solo dal contenitore "menu-photos" del nostro Supabase. Nei temi con l'emoji del
-// piatto la foto ne prende il posto; negli altri va sopra la descrizione.
+
+// foto e logo dei locali: solo dal contenitore "menu-photos" del nostro Supabase
 const PHOTO_RE = new RegExp(`^${SUPABASE_URL.replace(/[.]/g, '\\.')}/storage/v1/object/public/menu-photos/[0-9a-f-]{36}/[A-Za-z0-9_-]{6,40}\\.(webp|jpg|jpeg|png)$`);
-const PHOTO_IN_DESC = new Set(['mdc-001', 'mdc-004', 'mdc-005', 'mdc-012']);
 const photoOk = (u) => typeof u === 'string' && PHOTO_RE.test(u);
-// logo del locale (migrazione 046 del gestionale): stessa cartella delle foto
-// tondo con l'anello colorato, come la foto profilo nelle storie di Instagram
-const STORY_RING = 'linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)';
-const logoImg = (u, size) => (photoOk(u)
-  ? `<span class="dsm-logo" style="display:inline-block;box-sizing:border-box;width:${size};height:${size};aspect-ratio:1;padding:3px;border-radius:50%;background:${STORY_RING};flex:0 0 auto;vertical-align:middle"><img src="${esc(u)}" alt="Logo" decoding="async" style="display:block;box-sizing:border-box;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff"></span>`
-  : '');
-const MONO_LOGO = '100%';
-// slogan sotto il nome: al massimo 60 caratteri (come nel gestionale), così non riempie la copertina
-const slogan = (t) => { const v = String(t || '').replace(/\s+/g, ' ').trim(); return v.length <= 60 ? v : `${v.slice(0, 59).replace(/\s+\S*$/, '')}…`; };
-// tondo con l'iniziale finché il logo non c'è (stesso anello del logo)
-const monoRing = (ch) => `<span class="dsm-logo dsm-mono" aria-hidden="true" style="display:inline-block;box-sizing:border-box;width:100%;height:100%;padding:3px;border-radius:50%;background:${STORY_RING};vertical-align:middle"><span style="display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:3px solid #fff;background:#fffbf2;color:#2a1b14;font:700 2.1rem/1 Georgia,'Times New Roman',serif">${esc(ch)}</span></span>`;
-const initial = (r) => (r.info?.monogram || String(r.name || '?').trim().replace(/^the\s+/i, '').charAt(0).toUpperCase() || '?');
-// tondo in alto al centro della copertina: logo intero dentro al tondo, o l'iniziale
-const hdLogo = (r) => logoImg(r.info?.logo, '100%') || monoRing(initial(r));
-const photoImg = (u, alt, cls) => `<img class="${cls}" src="${esc(u)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
-const PHOTO_CSS = `<style>
-img.dsm-ph{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit;max-width:none}
-.pic{position:relative;overflow:hidden}.pic>img.dsm-ph{position:absolute;inset:0}
-img.dsm-ph-big{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:6px 0 10px}
-</style>`;
-// etichette dei piatti (migrazione 060 del gestionale): accanto al nome, colorate in tutti i modelli;
-// "esaurito" rende il piatto sbiadito
-const FLAG_INFO = { esaurito: 'Esaurito', novita: 'Novità', offerta: 'In offerta', consigliato: 'Consigliato', stagione: 'Di stagione' };
-const flagsHtml = (it) => (Array.isArray(it?.flags) ? it.flags : []).filter((k) => FLAG_INFO[k]).slice(0, 4)
-  .map((k) => ` <span class="dsm-flag dsm-f-${k}${k === 'esaurito' ? ' dsm-so' : ''}">${FLAG_INFO[k]}</span>`).join('');
-const hasFlags = (data) => (data?.sections || []).some((s) => (s.items || []).some((i) => flagsHtml(i)));
-const FLAG_CSS = `<style>
-.dsm-flag{display:inline-block;vertical-align:middle;margin:0 0 0 6px;padding:2px 8px;border-radius:999px;font:700 .62em/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.02em;color:#fff;white-space:nowrap;text-transform:none;font-style:normal;-webkit-text-fill-color:#fff;text-shadow:none}
-.dsm-f-esaurito{background:#6b7280}.dsm-f-novita{background:#7c3aed}.dsm-f-offerta{background:#16a34a}
-.dsm-f-consigliato{background:#2563eb}.dsm-f-stagione{background:#ea580c}
-:is(article,li,button,.card,.item,.it,.dish):has(.dsm-so):not(:has(:is(article,li,button,.card,.item,.it,.dish) .dsm-so)){opacity:.55;filter:grayscale(.7)}
-</style>`;
-const hasPhotos = (data) => (data?.sections || []).some((s) => (s.items || []).some((i) => photoOk(i.photo)));
 
-function toTheme(name, data) {
-  const sections = Array.isArray(data?.sections) ? data.sections : [];
-  const DIET = { veg: 'Vegetariano', vegan: 'Vegano' };
-  const MENU = sections.map((s) => {
-    const sec = { id: esc(s.id), t: esc(s.title), s: esc(s.subtitle || ''), e: esc(s.emoji || ''),
-                  da: num(s.from, 0), a: num(s.to, 24), items: [] };
-    sec.items = (Array.isArray(s.items) ? s.items : []).map((it) => {
-      const labels = (Array.isArray(it.labels) ? it.labels : []).map(esc);
-      const o = { n: esc(it.name) + flagsHtml(it), d: esc(it.description || ''), p: num(it.price, 0),
-                  a: (Array.isArray(it.allergens) ? it.allergens : []).filter((x) => ALLERGENS.has(x)),
-                  e: esc(it.emoji || '') };
-      if (name === 'mdc-001') o.t = [...(DIET[it.diet] ? [DIET[it.diet]] : []), ...labels];
-      if (name === 'mdc-002') o.t = [...(it.diet ? ['veg'] : []), ...(it.spicy ? ['hot'] : []), ...(it.new ? ['new'] : [])];
-      if (name === 'mdc-003') { if (it.diet === 'vegan') o.vg = 1; else if (it.diet === 'veg') o.v = 1; }
-      if (name === 'mdc-004') o.t = labels[0] || '';
-      if (photoOk(it.photo)) {
-        if (PHOTO_IN_DESC.has(name)) o.d = photoImg(it.photo, it.name, 'dsm-ph-big') + o.d;
-        else o.e = photoImg(it.photo, it.name, 'dsm-ph');
-      }
-      return o;
-    });
-    return sec;
-  });
-  const t = data?.extras?.tasting;
-  const TASTING = t && t.after
-    ? { after: esc(t.after), t: esc(t.title), items: (t.items || []).map(esc), p: num(t.price, 0), note: esc(t.note || '') }
-    : { after: '\u0000nessuno', t: '', items: [], p: 0, note: '' };
-  const NOTE = data?.extras?.note ? bold(data.extras.note) : '';
-  return { MENU, TASTING, NOTE };
-}
-
-// ---------- intestazione e piè di pagina ----------
-function header(name, r) {
-  // copertina uguale in tutti i modelli: tondo del logo, nome, slogan (vedi tools/copertina.mjs)
-  const info = r.info || {};
-  const n = esc(r.name);
-  let h1 = n;
-  if (name === 'mdc-004') {
-    const w = String(r.name || '').trim().split(/\s+/);
-    if (w.length > 1) h1 = `${esc(w.slice(0, -1).join(' '))}<br><span>${esc(w[w.length - 1])}</span>`;
-  }
-  const cls = name === 'mdc-001' ? 'hero' : 'top';
-  return `<header class="${cls} dsm-hdr">
-<div class="dsm-hd"><span class="dsm-hd-logo">${hdLogo(r)}</span><h1>${h1}</h1>${slogan(info.tagline) ? `<p>${esc(slogan(info.tagline))}</p>` : ''}</div>
-</header>`;
-}
-
-const ICON = {
-  fb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.1 23.7v-8H6.6V12h2.5v-1.6c0-4.1 1.9-6 5.9-6l1.6.1v3.3h-1.3c-1.6 0-2.1.6-2.1 2.1V12h3.3l-.6 3.7h-2.7v8a12 12 0 1 0-4.1 0z"/></svg>',
-  ig: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor" stroke="none"/></svg>',
-  tt: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a8 8 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>',
-  wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.8 4.9-1.3A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1a17 17 0 0 1-1.7-.6 13.4 13.4 0 0 1-5.1-4.5c-.4-.5-1.3-1.7-1.3-3.3s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2.1 1.3 2.4 1.4.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4z"/></svg>',
-};
-
-// link del footer: "#" = segnaposto (link non ancora fornito dal locale): icona visibile, nessuna apertura
-const fLink = (u) => (u === '#' ? 'href="#"' : `href="${esc(u)}" target="_blank" rel="noopener"`);
-
-// ---------- testi del piè di pagina nella lingua del menu (lingua del cliente, migrazione 076) ----------
+// lingua del menu = lingua del cliente (migrazione 076)
 const LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
 const menuLang = (r) => (LANGS.includes(r?.lang) ? r.lang : 'it');
-const FOOT = {
-  it: { tel: 'Tel.', call: '📞 Chiama', where: '📍 Dove siamo', review: '⭐ Lascia una recensione', web: '🌐 Sito web', contacts: 'Contatti', vat: 'P.IVA',
-    al: '<b>⚠️ Allergeni</b> (Reg. UE 1169/2011): gli allergeni sono indicati per ogni piatto. Se hai allergie o intolleranze alimentari chiedi sempre al personale prima di ordinare: i piatti possono contenere tracce di altri allergeni per contaminazione durante la preparazione.',
-    by: 'Menu digitale by', want: 'Lo vuoi per il tuo locale?', privacy: 'Privacy',
-    desc: (n, c) => `Il menu di ${n}${c ? ` a ${c}` : ''}: piatti, prezzi e allergeni sempre aggiornati.` },
-  en: { tel: 'Tel.', call: '📞 Call', where: '📍 Find us', review: '⭐ Leave a review', web: '🌐 Website', contacts: 'Contacts', vat: 'VAT',
-    al: '<b>⚠️ Allergens</b> (EU Reg. 1169/2011): allergens are shown for every dish. If you have food allergies or intolerances, always ask the staff before ordering: dishes may contain traces of other allergens due to cross-contamination during preparation.',
-    by: 'Digital menu by', want: 'Want one for your venue?', privacy: 'Privacy',
-    desc: (n, c) => `The menu of ${n}${c ? ` in ${c}` : ''}: dishes, prices and allergens always up to date.` },
-  es: { tel: 'Tel.', call: '📞 Llamar', where: '📍 Dónde estamos', review: '⭐ Deja una reseña', web: '🌐 Sitio web', contacts: 'Contactos', vat: 'NIF/IVA',
-    al: '<b>⚠️ Alérgenos</b> (Reg. UE 1169/2011): los alérgenos se indican en cada plato. Si tienes alergias o intolerancias alimentarias, pregunta siempre al personal antes de pedir: los platos pueden contener trazas de otros alérgenos por contaminación durante la preparación.',
-    by: 'Menú digital by', want: '¿Lo quieres para tu local?', privacy: 'Privacidad',
-    desc: (n, c) => `El menú de ${n}${c ? ` en ${c}` : ''}: platos, precios y alérgenos siempre actualizados.` },
-  pt: { tel: 'Tel.', call: '📞 Ligar', where: '📍 Onde estamos', review: '⭐ Deixe uma avaliação', web: '🌐 Site', contacts: 'Contactos', vat: 'NIF',
-    al: '<b>⚠️ Alergénios</b> (Reg. UE 1169/2011): os alergénios estão indicados em cada prato. Se tem alergias ou intolerâncias alimentares, pergunte sempre ao pessoal antes de pedir: os pratos podem conter vestígios de outros alergénios por contaminação durante a preparação.',
-    by: 'Menu digital by', want: 'Quer um para o seu estabelecimento?', privacy: 'Privacidade',
-    desc: (n, c) => `O menu de ${n}${c ? ` em ${c}` : ''}: pratos, preços e alergénios sempre atualizados.` },
-  de: { tel: 'Tel.', call: '📞 Anrufen', where: '📍 So findest du uns', review: '⭐ Bewertung schreiben', web: '🌐 Website', contacts: 'Kontakt', vat: 'USt-IdNr.',
-    al: '<b>⚠️ Allergene</b> (VO (EU) 1169/2011): Die Allergene sind bei jedem Gericht angegeben. Bei Lebensmittelallergien oder -unverträglichkeiten frag bitte immer vor der Bestellung beim Personal nach: Die Gerichte können durch die Zubereitung Spuren anderer Allergene enthalten.',
-    by: 'Digitale Speisekarte by', want: 'Willst du eine für dein Lokal?', privacy: 'Datenschutz',
-    desc: (n, c) => `Die Speisekarte von ${n}${c ? ` in ${c}` : ''}: Gerichte, Preise und Allergene immer aktuell.` },
-  fr: { tel: 'Tél.', call: '📞 Appeler', where: '📍 Nous trouver', review: '⭐ Laisser un avis', web: '🌐 Site web', contacts: 'Contacts', vat: 'TVA',
-    al: '<b>⚠️ Allergènes</b> (Règl. UE 1169/2011) : les allergènes sont indiqués pour chaque plat. En cas d’allergies ou d’intolérances alimentaires, demandez toujours au personnel avant de commander : les plats peuvent contenir des traces d’autres allergènes par contamination lors de la préparation.',
-    by: 'Menu digital by', want: 'Vous le voulez pour votre établissement ?', privacy: 'Confidentialité',
-    desc: (n, c) => `Le menu de ${n}${c ? ` à ${c}` : ''} : plats, prix et allergènes toujours à jour.` },
-};
-// la pubblicità in fondo al menu porta alla home di dsmenu.it nella stessa lingua
-const adUrl = (lang, slug) => `https://dsmenu.it/${lang === 'it' ? '' : lang}?utm_source=dsmenu&amp;utm_medium=menu&amp;utm_campaign=${encodeURIComponent(slug || '')}`;
-
-// dicitura sugli allergeni: sempre in fondo a ogni menu, con qualsiasi modello
-const allergenNotice = (t) => '<p class="fallergeni" role="note" style="max-width:600px;margin:16px auto 0;padding-top:12px;'
-  + 'border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.35);font-size:.78rem;line-height:1.5;opacity:.88">' + t.al + '</p>';
-
-function footer(r) {
-  const i = r.info || {};
-  const lang = menuLang(r), t = FOOT[lang];
-  const line = [i.address, i.phone ? `${t.tel} ${i.phone}` : '', i.hours].filter(Boolean).map(esc).join(' · ');
-  const wa = digits(i.whatsapp).replace('+', '');
-  const mapsUrl = i.maps && i.maps !== '#' ? i.maps
-    : i.address ? `https://maps.google.com/?q=${encodeURIComponent([i.address, r.city].filter(Boolean).join(', '))}` : i.maps;
-  const soc = [
-    i.facebook && `<a class="fb" ${fLink(i.facebook)} aria-label="Facebook">${ICON.fb}</a>`,
-    i.instagram && `<a class="ig" ${fLink(i.instagram)} aria-label="Instagram">${ICON.ig}</a>`,
-    i.tiktok && `<a class="tt" ${fLink(i.tiktok)} aria-label="TikTok">${ICON.tt}</a>`,
-    wa && `<a class="wa" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}</a>`,
-  ].filter(Boolean).join('');
-  const links = [
-    i.phone && `<a href="tel:${esc(digits(i.phone))}">${t.call}</a>`,
-    mapsUrl && `<a ${fLink(mapsUrl)}>${t.where}</a>`,
-    i.reviews && `<a ${fLink(i.reviews)}>${t.review}</a>`,
-    i.website && `<a ${fLink(i.website)}>${t.web}</a>`,
-  ].filter(Boolean).join('');
-  // la firma "Menu digitale by DS Service" è sempre l'ultima riga in basso
-  return `<footer>
-  ${i.logo && photoOk(i.logo) ? `<div style="margin:0 auto 12px">${logoImg(i.logo, '92px')}</div>` : ''}
-  <strong>${esc(r.name)}</strong>
-  ${line ? `<div class="finfo">${line}</div>` : ''}
-  ${i.vat ? `<div class="fvat" style="font-size:.8em;opacity:.8;margin-top:6px">${t.vat} ${esc(String(i.vat).replace(/^IT/i, '').replace(/\s+/g, ''))}</div>` : ''}
-  ${soc ? `<div class="soc">${soc}</div>` : ''}${links ? `<nav class="flinks" aria-label="${t.contacts}">${links}</nav>` : ''}
-  ${allergenNotice(t)}
-  <small class="fby" style="display:block;margin-top:14px;opacity:.75">${t.by} <a href="${adUrl(lang, r.slug)}" target="_blank" rel="noopener">DS Service</a> · <a href="${adUrl(lang, r.slug)}" target="_blank" rel="noopener">${t.want}</a> · <a href="https://dsfabio.com/${lang === 'it' ? '' : lang + '/'}privacy#menu" target="_blank" rel="noopener">${t.privacy}</a></small>
-</footer>`;
-}
-
-// ---------- temi mdc-005 … mdc-021 (segnaposto) ----------
-const AL_JS = "{glutine:['🌾','Glutine'],crostacei:['🦐','Crostacei'],uova:['🥚','Uova'],pesce:['🐟','Pesce'],arachidi:['🥜','Arachidi'],soia:['🫘','Soia'],latte:['🥛','Latte'],frutta:['🌰','Frutta a guscio'],sedano:['🥬','Sedano'],senape:['🟡','Senape'],sesamo:['⚪','Sesamo'],solfiti:['🍷','Solfiti'],lupini:['🌼','Lupini'],molluschi:['🐚','Molluschi']}";
-const HIGHLIGHT = /consigl|speciali|chef|\btop\b|più (scelt|amat|chiest|vendut)|signature|best/i;
-const DRINK_SECTION = /cocktail|drink|spritz|aperitiv|vin[io]|bevand|bibit|bere|birr|distillat|gin|rum|whisk|analcolic|zero|signature|classici|sake|long/i;
-const LIQ = ['#7fe3ff', '#ff7a2f', '#2f8cff', '#ff4d6d', '#9bd13a', '#c58bff'];
-// piatto senza emoji: quella della sezione, altrimenti una neutra
-const DEFAULT_EMOJI = { 'mdc-009': '🍸' };
-
-/** Dati del gestionale → forma comune, con tutti i testi già "puliti". */
-function normalize(name, data) {
-  const fallback = DEFAULT_EMOJI[name] || '🍽️';
-  return (Array.isArray(data?.sections) ? data.sections : []).map((s, si) => {
-    const sec = { id: `s-${String(s.id || si).replace(/[^A-Za-z0-9_-]/g, '')}`, title: esc(s.title), TITLE: esc(String(s.title || '').toUpperCase()), sub: esc(s.subtitle || ''),
-                  emoji: esc(s.emoji || '') };
-    sec.items = (Array.isArray(s.items) ? s.items : []).map((it) => {
-      const labels = (Array.isArray(it.labels) ? it.labels : []).map(String);
-      return {
-        n: esc(it.name) + flagsHtml(it), d: esc(it.description || ''), p: num(it.price, 0),
-        a: (Array.isArray(it.allergens) ? it.allergens : []).filter((x) => ALLERGENS.has(x)),
-        e: esc(it.emoji || s.emoji || fallback),
-        veg: it.diet === 'veg' || it.diet === 'vegan', hot: !!it.spicy, isNew: !!it.new,
-        top: labels.some((l) => HIGHLIGHT.test(l)), label: esc(labels[0] || ''), LABEL: esc((labels[0] || '').toUpperCase()),
-        dPlain: esc(it.description || ''),
-        emo: esc(it.emoji || s.emoji || fallback), ph: photoOk(it.photo) ? it.photo : '',
-        ...(photoOk(it.photo) ? (PHOTO_IN_DESC.has(name)
-          ? { d: photoImg(it.photo, it.name, 'dsm-ph-big') + esc(it.description || '') }
-          : { e: photoImg(it.photo, it.name, 'dsm-ph') }) : {}),
-      };
-    });
-    return sec;
-  });
-}
-
-const tagList = (it, keys) => keys.filter((k) => ({ hot: it.hot, veg: it.veg, top: it.top, new: it.isNew })[k]);
-
-function themeData(name, S) {
-  const v = (n, val) => `var ${n} = ${json(val)};\n`;
-  const base = (it, extra = {}) => ({ n: it.n, d: it.d, p: it.p, a: it.a, ...extra });
-  const out = { js: '', css: '', vars: {} };
-  switch (name) {
-    case 'mdc-005':
-      out.js = `var AL = ${AL_JS};\nvar GIORNI = ['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];\nvar LAVAGNA = [[],[],[],[],[],[],[]];\n`
-        + v('MENU', S.map((s) => ({ id: s.id, t: s.title, s: s.sub, items: s.items.map((it) => base(it, it.top ? { star: 1 } : {})) })));
-      break;
-    case 'mdc-006':
-      out.js = `var AL = ${AL_JS};\nvar PESCATO = [];\n`
-        + v('MENU', S.map((s) => ({ id: s.id, t: s.title, s: s.sub, items: s.items.map((it) => base(it, { e: it.e, ...(it.top ? { t: 'top' } : {}) })) })));
-      break;
-    case 'mdc-007': {
-      const views = {};
-      S.forEach((s) => { views[s.id] = [{ id: s.id, t: s.title, items: s.items.map((it) => base(it, { e: it.e, t: it.label || (it.top ? 'Top' : it.veg ? 'Veg' : '') })) }]; });
-      out.js = `var AL = ${AL_JS};\nvar SIZES = ['', '', ''];\nvar STYLES = {};\nvar BIRRE = [];\n`
-        + v('DSM_VIEWS', views) + v('DSM_START', S[0]?.id || '');
-      out.vars.TABS = S.map((s, i) => `<button role="tab" data-v="${s.id}" aria-selected="${i === 0}">${s.emoji ? `${s.emoji} ` : ''}${s.title}</button>`).join('\n  ');
-      break;
-    }
-    case 'mdc-008':
-      out.js = `var AL = ${AL_JS};\nvar TAGS = {hot:'Piccante', veg:'Veg', top:'Consigliata'};\n`
-        + v('MENU', S.map((s) => ({ id: s.id, t: s.title, s: s.sub, items: s.items.map((it) => base(it, { e: it.e, t: tagList(it, ['hot', 'veg', 'top']) })) })));
-      break;
-    case 'mdc-011':
-      out.js = `var AL = ${AL_JS};\n`
-        + v('MENU', S.map((s) => ({ id: s.id, t: s.title, s: s.sub, items: s.items.map((it) => base(it, { e: it.e, h: it.hot ? 3 : 0, t: it.label || (it.top ? 'Il più scelto' : it.veg ? 'Veg' : '') })) })));
-      if (!S.some((s) => s.items.some((it) => it.hot))) out.css = '.spice,.chilis{display:none!important}';
-      break;
-    case 'mdc-012':
-      out.js = `var AL = ${AL_JS};\nvar TAGS = {veg:'Veg', top:'La più chiesta', hot:'Piccante'};\n`
-        + v('MENU', S.map((s) => ({ id: s.id, t: s.title, s: s.sub, items: s.items.map((it) => base(it, { t: tagList(it, ['veg', 'top']) })) })))
-        + "var IMPASTI = [['', 0]];\nvar FORMATI = [['', 0]];\nvar RIPIENI = [];\n";
-      break;
-    case 'mdc-013':
-      out.js = `var AL = ${AL_JS};\nvar FORMATI = [['🥙','Panino']];\nvar FORMATI_D = [''];\nvar TAGS = {hot:'Piccante', veg:'Veg', top:'Il più scelto'};\n`
-        + v('MENU', S.map((s) => ({ id: s.id, t: s.title, s: s.sub, items: s.items.map((it) => base(it, { e: it.e, t: tagList(it, ['hot', 'veg', 'top']) })) })));
-      break;
-    case 'mdc-014':
-      out.js = `const AL = ${AL_JS};\nconst TAGS = {veg:'🌱 Veg', hot:'🌶 Piccante', new:'✨ Novità'};\n`
-        + `const MENU = ${json(S.map((s) => ({ id: s.id, label: s.title, e: s.emoji || '🍽️', items: s.items.map((it) => base(it, { e: it.e, t: tagList(it, ['veg', 'hot', 'new']), ...(it.top ? { top: 1 } : {}) })) })))};\n`;
-      if (!S.some((s) => s.items.some((it) => it.top))) out.css = '.specials{display:none!important}';
-      break;
-    case 'mdc-015':
-      out.js = `const CATS = ${json(S.map((s) => ({ id: s.id, e: s.emoji || '🍽️', l: { it: s.title, en: s.title }, s: { it: s.sub, en: s.sub },
-        items: s.items.map((it, i) => ({ e: it.e, h: (i * 47 + 330) % 360, n: { it: it.n, en: it.n }, d: { it: it.d, en: it.d }, p: it.p, a: it.a, t: tagList(it, ['top', 'hot', 'veg', 'new']) })) })))};\n`;
-      break;
-    default:
-      if (ILLUSTRATED_THEMES.has(name)) {
-        // forma comune dei temi animati: il disegno del piatto lo sceglie assets/piatti.js
-        out.js = v('M', S.map((s) => ({ n: s.title, s: s.sub, e: s.emoji, items: s.items.map((it) => ({
-          n: it.n, d: it.dPlain, p: it.p, al: it.a, e: it.emo,
-          ...(it.ph ? { ph: it.ph } : {}), ...(it.label ? { lb: it.label } : {}),
-          ...(it.top ? { top: 1 } : {}), ...(it.hot ? { hot: 1 } : {}), ...(it.veg ? { veg: 1 } : {}), ...(it.isNew ? { isNew: 1 } : {}),
-        })) })));
-      }
-  }
-  return out;
-}
-
-function fillTheme(name, r, h) {
-  const info = r.info || {};
-  const S = normalize(name, r.data);
-  const firstEmoji = (r.data?.sections || []).flatMap((s) => [s.emoji, ...(s.items || []).map((i) => i.emoji)]).find(Boolean);
-  const { js, css, vars } = themeData(name, S);
-  const words = String(r.name || '').trim().split(/\s+/).filter(Boolean);
-  const values = {
-    NAME: esc(r.name),
-    NAME_A: esc(words.length > 1 ? words.slice(0, -1).join(' ') : words.join(' ')),
-    NAME_B: esc(words.length > 1 ? ` ${words[words.length - 1]}` : ''),
-    KICKER: esc(info.kicker || ''),
-    TAGLINE: esc(slogan(info.tagline)),
-    HOURS: esc(info.hours || ''),
-    HERO_EMOJI: esc(firstEmoji || '🍽️'),
-    HDLOGO: hdLogo(r),
-    NOTE: r.data?.extras?.note ? bold(r.data.extras.note) : '',
-    MONO: logoImg(info.logo, MONO_LOGO) || esc(info.monogram || String(r.name || '?').trim().charAt(0).toUpperCase()),
-    // tema Aura: il tondo in alto c'è sempre, con il logo oppure con l'iniziale del locale finché il logo non c'è
-    LOGO: logoImg(info.logo, '76px') || `<span class="dsm-logo dsm-mono" aria-hidden="true" style="display:inline-block;box-sizing:border-box;width:76px;height:76px;padding:3px;border-radius:50%;background:${STORY_RING};vertical-align:middle"><span style="display:grid;place-items:center;width:100%;height:100%;box-sizing:border-box;border-radius:50%;border:3px solid #fff;background:#fffbf2;color:#424e1d;font:600 2rem/1 'Fraunces',Georgia,serif">${esc(info.monogram || String(r.name || '?').trim().charAt(0).toUpperCase())}</span></span>`,
-    MARQUEE: `${Array(2).fill(S.map((s) => s.TITLE).join(' ✦ ')).join(' ✦ ')} ✦&nbsp;`,
-    // scritta che gira attorno al piatto (tema Aura)
-    RING: esc(Array(3).fill(String(info.kicker || r.name || '').toUpperCase()).join(' · ') + ' ·'),
-    TITLE_LINES: words.map((w) => `<span class="line${w === '&' ? ' amp' : ''}" aria-hidden="true">${esc(w)}</span>`).join(''),
-    ...vars,
-  };
-  // elementi facoltativi: spariscono se il dato manca
-  h = h.replace(/<(\w+)([^>]*?) data-dsm-opt="([A-Z_]+)">([\s\S]*?)<\/\1>/g,
-    (m, tag, attrs, key, inner) => (values[key] ? `<${tag}${attrs}>${inner}</${tag}>` : ''));
-  h = h.replace(/__DSM_([A-Z_]+?)__/g, (m, key) => (key in values ? values[key] : ''));
-  h = h.replace('/*DSM:DATA*/', () => `/* dati del menu: dal gestionale */\n${js}`);
-  if (name === 'mdc-015') h = h.replace('/* dati del menu: dal gestionale */', () => `/* dati del menu: dal gestionale */\nconst DSM_TAG = ${json(values.TAGLINE || values.KICKER)};`);
-  if (css) h = h.replace('</head>', () => `<style>${css}</style>\n</head>`);
-  return h;
-}
-
-// ---------- logo e copertina nell'intestazione (tutti i modelli) ----------
-// Tabella condivisa con dsfabio/attiva.html (anteprima nel modulo): tenerle uguali.
-//  at    intestazione (tag.classe) dietro cui va la copertina
-//  rgb,a velo sopra la foto: colore del modello e opacità (0.40 = 40%: la foto si vede, il testo resta leggibile)
-//  tx    'dk' testo chiaro su velo scuro, 'lt' testo scuro su velo chiaro: ombra/alone dietro ai testi
-//  css   ritocchi del modello quando c'è la copertina
-// La copertina è uguale in tutti i modelli (tools/copertina.mjs): tondo del logo in alto al centro, nome, slogan.
-const BRAND_LOOK = {
-  'mdc-001': { at: 'header.hero', rgb: '250,246,238', a: 0.52, tx: 'lt' },
-  'mdc-002': { at: 'header.hero', rgb: '16,40,90', a: 0.36, tx: 'dk' },
-  'mdc-003': { at: 'header.top', rgb: '255,250,242', a: 0.52, tx: 'lt' },
-  'mdc-004': { at: 'header.top', rgb: '18,18,20', a: 0.4, tx: 'dk' },
-  'mdc-005': { at: 'header.top', rgb: '52,32,20', a: 0.4, tx: 'dk' },
-  'mdc-006': { at: 'header.top', rgb: '12,52,104', a: 0.36, tx: 'dk' },
-  'mdc-007': { at: 'header.top', rgb: '18,16,14', a: 0.4, tx: 'dk' },
-  'mdc-008': { at: 'header.hero', rgb: '18,10,8', a: 0.4, tx: 'dk' },
-  'mdc-009': { at: 'header.hero', rgb: '8,12,28', a: 0.42, tx: 'dk' },
-  'mdc-010': { at: 'header.hero', rgb: '17,17,17', a: 0.36, tx: 'dk' },
-  'mdc-011': { at: 'header.hero', rgb: '14,14,14', a: 0.4, tx: 'dk' },
-  'mdc-012': { at: 'header.hero', rgb: '250,240,222', a: 0.52, tx: 'lt' },
-  'mdc-013': { at: 'header.hero', rgb: '12,26,62', a: 0.4, tx: 'dk' },
-  'mdc-014': { at: 'header.hero', rgb: '16,34,26', a: 0.38, tx: 'dk' },
-  'mdc-015': { at: 'header.top', rgb: '30,12,54', a: 0.4, tx: 'dk', h1: false },
-  'mdc-016': { at: 'header.hero', rgb: '52,62,22', a: 0.4, tx: 'dk' },
-  'mdc-017': { at: 'header.top', rgb: '40,22,12', a: 0.36, tx: 'dk' },
-  'mdc-018': { at: 'header.hero', rgb: '20,14,12', a: 0.32, tx: 'dk' },
-  'mdc-019': { at: 'header.hero', rgb: '250,243,228', a: 0.5, tx: 'lt' },
-  'mdc-020': { at: 'header.hero', rgb: '253,238,242', a: 0.48, tx: 'lt' },
-  'mdc-021': { at: 'header.wall', rgb: '16,10,8', a: 0.4, tx: 'dk' },
-};
-const BRAND_CSS = '<style>:where(.dsm-cov){position:relative}.dsm-cov{isolation:isolate}'
-  // foto + velo; in basso sfuma nello sfondo del modello, così non c'è uno stacco netto
-  + '.dsm-cov>.dsm-cov-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;'
-  + 'background:linear-gradient(var(--dsm-tint),var(--dsm-tint)),var(--dsm-cover) center center/cover no-repeat;'
-  + '-webkit-mask-image:linear-gradient(180deg,#000 0,#000 60%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.15) 92%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 60%,rgba(0,0,0,.55) 80%,rgba(0,0,0,.15) 92%,transparent 100%)}'
-  // con la copertina la testata non ha più un suo sfondo: la foto sfuma direttamente nello sfondo della pagina del modello
-  + '.dsm-cov{background:transparent!important;background-image:none!important;box-shadow:none!important}.dsm-cov::before,.dsm-cov::after{display:none!important}'
-  + '.dsm-cov .dsm-hd{padding-bottom:130px!important}@media (max-width:600px){.dsm-cov .dsm-hd{padding-bottom:112px!important}}'
-  // testi sempre leggibili sulla foto
-  + '.dsm-cov-dk p,.dsm-cov-dk small,.dsm-cov-dk .kick,.dsm-cov-dk .kicker,.dsm-cov-dk .est{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 16px rgba(0,0,0,.45)}'
-  + ':where(.dsm-cov-dk:not(.dsm-cov-noh1)) h1{text-shadow:0 2px 4px rgba(0,0,0,.35),0 4px 24px rgba(0,0,0,.45)}'
-  + '.dsm-cov-lt p,.dsm-cov-lt small,.dsm-cov-lt .kick,.dsm-cov-lt .kicker{text-shadow:0 0 2px rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.85)}'
-  + ':where(.dsm-cov-lt:not(.dsm-cov-noh1)) h1{text-shadow:0 0 18px rgba(255,255,255,.85)}'
-  + '</style>';
-
-// apertura del primo elemento "tag.classe" (o "tag") dopo la posizione from
-function findTag(h, sel, from = 0) {
-  const [tag, cls] = sel.split('.');
-  const re = new RegExp(cls ? `<${tag}\\b[^>]*\\bclass="[^"]*\\b${cls}\\b[^"]*"[^>]*>` : `<${tag}\\b[^>]*>`, 'g');
-  re.lastIndex = from;
-  return re.exec(h);
-}
-
-function brandHeader(name, info, h) {
-  const cfg = BRAND_LOOK[name];
-  const cover = cfg && photoOk(info.cover) ? info.cover : null;
-  if (!cover) return h;
-  const m = findTag(h, cfg.at);
-  if (!m) return h;
-  const open = m[0].replace(/class="([^"]*)"/, (x, c) => `class="${c} dsm-cov dsm-cov-${cfg.tx}${cfg.h1 === false ? ' dsm-cov-noh1' : ''}"`)
-    .replace(/>$/, ` style="--dsm-tint:rgba(${cfg.rgb},${cfg.a});--dsm-cover:url(&quot;${esc(cover)}&quot;)">`);
-  h = h.slice(0, m.index) + open + '<span class="dsm-cov-bg" aria-hidden="true"></span>' + h.slice(m.index + m[0].length);
-  return h.replace('</head>', () => `${BRAND_CSS}${cfg.css ? `<style>${cfg.css}</style>` : ''}\n</head>`);
-}
 
 // ---------- pagina del menu ----------
 // Visite: ogni telefono conta una volta al giorno per menu (la pagina è in cache,
@@ -463,187 +90,14 @@ function structuredData(r, url) {
   return `<script type="application/ld+json">${json(ld)}</script>\n`;
 }
 
-// ---------- scritte fisse dei temi nella lingua del menu (fr, en) ----------
-// Si traducono nel TEMA prima di inserire i piatti (i nomi dei piatti non si toccano).
-const UI_TR = [
-  ['Per informazioni su allergeni e intolleranze chiedi al personale di sala. I piatti possono contenere tracce di altri allergeni.',
-    'Pour toute information sur les allergènes et intolérances, demandez au personnel de salle. Les plats peuvent contenir des traces d’autres allergènes.',
-    'For information on allergens and intolerances, please ask our staff. Dishes may contain traces of other allergens.'],
-  ['Per informazioni su allergeni e intolleranze chiedi al personale.', 'Pour toute information sur les allergènes et intolérances, demandez au personnel.',
-    'For information on allergens and intolerances, please ask our staff.'],
-  ['I piatti possono contenere tracce di altri allergeni.', 'Les plats peuvent contenir des traces d’autres allergènes.', 'Dishes may contain traces of other allergens.'],
-  ["Tocca un'esigenza per vedere solo i piatti adatti. Per allergie gravi chiedi sempre conferma al personale.",
-    'Touchez un besoin pour ne voir que les plats adaptés. En cas d’allergie grave, demandez toujours confirmation au personnel.',
-    'Tap a need to see only suitable dishes. For serious allergies, always check with our staff.'],
-  ["In questa sezione non ci sono piatti adatti. Prova un\\'altra categoria o chiedi al personale.",
-    'Aucun plat adapté dans cette section. Essayez une autre catégorie ou demandez au personnel.',
-    'No suitable dishes in this section. Try another category or ask our staff.'],
-  ['Menu del giorno · primo, secondo, contorno, acqua e caffè', 'Menu du jour · entrée, plat, accompagnement, eau et café', 'Set menu · starter, main, side, water and coffee'],
-  ["Pesce fresco al peso: scegli il pesce e la cottura (alla griglia, al forno, all'acqua pazza).",
-    'Poisson frais au poids : choisissez le poisson et la cuisson (grillé, au four, à la nage).',
-    'Fresh fish by weight: choose the fish and how it is cooked (grilled, baked or poached).'],
-  ['Nessun piatto entro questo livello di piccante. Alza il cursore 🌶', 'Aucun plat à ce niveau de piquant. Montez le curseur 🌶', 'No dishes at this heat level. Raise the slider 🌶'],
-  ["waiter:'Mostra questa schermata al cameriere per ordinare. Il menu non invia ordini.'",
-    "waiter:'Montrez cet écran au serveur pour commander. Le menu n’envoie pas de commandes.'", "waiter:'Show this screen to your waiter to order. This menu does not send orders.'"],
-  ["add:'Aggiungi',added:'Aggiunto!',choice:'La mia scelta'", "add:'Ajouter',added:'Ajouté !',choice:'Mon choix'", "add:'Add',added:'Added!',choice:'My choice'"],
-  ["swipe:'← scorri per cambiare categoria →'", "swipe:'← glissez pour changer de catégorie →'", "swipe:'← swipe to change category →'"],
-  ["total:'Totale indicativo'", "total:'Total indicatif'", "total:'Estimated total'"],
-  ["clear:'Svuota la lista'", "clear:'Vider la liste'", "clear:'Clear list'"],
-  ["items:'proposte'", "items:'propositions'", "items:'items'"],
-  ["LBL = ['Per niente','Delicato','Leggero','Medio','Forte','Estremo'];", "LBL = ['Pas du tout','Doux','Léger','Moyen','Fort','Extrême'];", "LBL = ['Not at all','Mild','Light','Medium','Hot','Extreme'];"],
-  ['Tutte le birre contengono glutine.', 'Toutes les bières contiennent du gluten.', 'All beers contain gluten.'],
-  ['title="Consigliato">★ consigliato', 'title="Conseillé">★ conseillé', 'title="Recommended">★ recommended'],
-  ['Cerca una pizza o un ingrediente…', 'Chercher une pizza ou un ingrédient…', 'Search for a pizza or an ingredient…'],
-  ['Legenda allergeni', 'Légende des allergènes', 'Allergen legend'],
-  ['Senza frutta a guscio', 'Sans fruits à coque', 'No tree nuts'],
-  ['Senza lattosio', 'Sans lactose', 'Lactose-free'],
-  ['Senza uova', 'Sans œufs', 'Egg-free'],
-  ["'🌱 Vegetariano'", "'🌱 Végétarien'", "'🌱 Vegetarian'"],
-  ["'🌿 Vegano'", "'🌿 Végan'", "'🌿 Vegan'"],
-  ['🌱 Vegetariano<', '🌱 Végétarien<', '🌱 Vegetarian<'],
-  ['🌿 Vegano<', '🌿 Végan<', '🌿 Vegan<'],
-  ['Piccante max', 'Piquant max', 'Max heat'],
-  ['aria-label="Piccante: ', 'aria-label="Piquant : ', 'aria-label="Heat: '],
-  ['"Categorie e piccante"', '"Catégories et piquant"', '"Categories and heat"'],
-  ['"Categorie del menu"', '"Catégories du menu"', '"Menu categories"'],
-  ['"Sezioni del menu"', '"Sections du menu"', '"Menu sections"'],
-  ['aria-label="Categorie"', 'aria-label="Catégories"', 'aria-label="Categories"'],
-  ['aria-label="Sezioni"', 'aria-label="Sections"', 'aria-label="Sections"'],
-  ['"Categoria precedente"', '"Catégorie précédente"', '"Previous category"'],
-  ['"Categoria successiva"', '"Catégorie suivante"', '"Next category"'],
-  ['"mazzo di carte"', '"jeu de cartes"', '"deck of cards"'],
-  ['👉 scorri', '👉 glissez', '👉 swipe'],
-  ['Nessun allergene dichiarato', 'Aucun allergène déclaré', 'No allergens declared'],
-  ['Nessun piatto trovato per “', 'Aucun plat trouvé pour « ', 'No dishes found for “'],
-  ['Nessuna birra di questo stile alla spina oggi.', 'Pas de bière de ce style à la pression aujourd’hui.', 'No beer of this style on tap today.'],
-  ['Non hai ancora scelto nulla. Tocca “Aggiungi” sui piatti.', 'Vous n’avez encore rien choisi. Touchez « Ajouter » sur les plats.', 'You haven’t picked anything yet. Tap “Add” on the dishes.'],
-  ['Mostra questa schermata al banco. Il menu non invia ordini.', 'Montrez cet écran au comptoir. Le menu n’envoie pas de commandes.', 'Show this screen at the counter. The menu does not send orders.'],
-  ['Tocca uno spicchio per scegliere la categoria', 'Touchez une part pour choisir la catégorie', 'Tap a slice to choose a category'],
-  [', scorri per vedere tutti i piatti', ', faites défiler pour voir tous les plats', ', scroll to see all dishes'],
-  [' · tocca un piatto per i dettagli', ' · touchez un plat pour les détails', ' · tap a dish for details'],
-  ['Torna alla pizza delle categorie', 'Retour aux catégories', 'Back to categories'],
-  ["' piatto nascosto' : ' piatti nascosti'", "' plat masqué' : ' plats masqués'", "' dish hidden' : ' dishes hidden'"],
-  ["' piatto' : ' piatti'", "' plat' : ' plats'", "' dish' : ' dishes'"],
-  ['Piatto successivo', 'Plat suivant', 'Next dish'],
-  ['Piatto precedente', 'Plat précédent', 'Previous dish'],
-  ['Consigliati dallo chef', 'Les conseils du chef', 'Chef’s picks'],
-  ['Proposta dello chef', 'Suggestion du chef', 'Chef’s suggestion'],
-  ['Oggi in lavagna ', 'Aujourd’hui à l’ardoise ', 'Today on the board '],
-  ['Cerca nel menu', 'Rechercher dans le menu', 'Search the menu'],
-  ['Senza glutine', 'Sans gluten', 'Gluten-free'],
-  ["'Togli uno'", "'Retirer un'", "'Remove one'"],
-  ["'Aggiungi uno'", "'Ajouter un'", "'Add one'"],
-  ['"in servizio"', '"en service"', '"serving now"'],
-  ['>Tutte<', '>Toutes<', '>All<'],
-  ['"Indietro"', '"Retour"', '"Back"'],
-  ["'Chiudi'", "'Fermer'", "'Close'"],
-  ['"Chiudi"', '"Fermer"', '"Close"'],
-  ['"Allergeni"', '"Allergènes"', '"Allergens"'],
-  ["'Il più scelto'", "'Le plus choisi'", "'Most popular'"],
-  ["'Novità'", "'Nouveau'", "'New'"],
-];
-const AL_NAMES = {
-  fr: { Glutine: 'Gluten', Crostacei: 'Crustacés', Uova: 'Œufs', Pesce: 'Poisson', Arachidi: 'Arachides', Soia: 'Soja', Latte: 'Lait',
-    'Frutta a guscio': 'Fruits à coque', Sedano: 'Céleri', Senape: 'Moutarde', Sesamo: 'Sésame', Solfiti: 'Sulfites', Lupini: 'Lupin', Molluschi: 'Mollusques' },
-  en: { Glutine: 'Gluten', Crostacei: 'Crustaceans', Uova: 'Eggs', Pesce: 'Fish', Arachidi: 'Peanuts', Soia: 'Soy', Latte: 'Milk',
-    'Frutta a guscio': 'Tree nuts', Sedano: 'Celery', Senape: 'Mustard', Sesamo: 'Sesame', Solfiti: 'Sulphites', Lupini: 'Lupin', Molluschi: 'Molluscs' },
-};
-// etichette dei piatti scritte da themeData/toTheme (esatte, dentro il codice della pagina)
-const TAG_TR = {
-  fr: { Piccante: 'Épicé', Consigliata: 'Conseillée', 'Il più scelto': 'Le plus choisi', 'La più chiesta': 'La plus demandée',
-    Vegetariano: 'Végétarien', Vegano: 'Végan', 'Novità': 'Nouveau', Panino: 'Sandwich' },
-  en: { Piccante: 'Spicy', Consigliata: 'Recommended', 'Il più scelto': 'Most popular', 'La più chiesta': 'Most requested',
-    Vegetariano: 'Vegetarian', Vegano: 'Vegan', 'Novità': 'New', Panino: 'Sandwich' },
-};
-const reLit = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/** tema: scritte fisse in francese o inglese (prima di inserire i piatti) */
-function localizeTheme(h, lang) {
-  const col = lang === 'fr' ? 1 : lang === 'en' ? 2 : 0;
-  if (!col) return h;
-  for (const row of UI_TR) h = h.split(row[0]).join(row[col]);
-  for (const [it, tr] of Object.entries(AL_NAMES[lang])) {
-    h = h.replace(new RegExp(`(['">])${reLit(it)}(['"<])`, 'g'), `$1${tr}$2`);
-  }
-  return h;
-}
-
-/** etichette e legenda allergeni scritte dal codice (dopo l'inserimento dei piatti, solo forme esatte) */
-function localizeCode(h, lang) {
-  if (lang !== 'fr' && lang !== 'en') return h;
-  let al = AL_JS;
-  for (const [it, tr] of Object.entries(AL_NAMES[lang])) al = al.split(`'${it}'`).join(`'${tr}'`);
-  h = h.split(AL_JS).join(al);
-  for (const [it, tr] of Object.entries(TAG_TR[lang])) {
-    h = h.replace(new RegExp(`([:,\\[{]\\s*)'(🌶 |✨ )?${reLit(it)}'`, 'g'), `$1'$2${tr}'`)
-         .replace(new RegExp(`"${reLit(it)}"(?=[,\\]}])`, 'g'), `"${tr}"`);
-  }
-  return h;
-}
-
+// ---------- pagina del menu: motore v2 per tutti i modelli ----------
 function render(r, { preview = false, lia = null, lang = null, basePath = null } = {}) {
-  // modelli v2 (mdc-101 e seguenti): motore comune in engine/, scritte in 4 lingue
-  if (isV2(r.theme)) {
-    let v = renderV2(r, { theme: r.theme, lang, preview: preview || !!lia, band: preview && !lia, basePath: basePath || `/${r.slug}` });
-    if (!preview && !lia) v = v.replace('</head>', () => `${structuredData(r, `${SITE}/${r.slug}`)}</head>`).replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
-    if (lia) v = v.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);
-    return v;
-  }
-  const name = THEMES.has(r.theme) ? r.theme : DEFAULT_THEME;
-  let h = localizeTheme(theme(name), menuLang(r));
-  const placeholders = PLACEHOLDER_THEMES.has(name);
-  const { MENU, TASTING, NOTE } = placeholders ? {} : toTheme(name, r.data);
-  if (hasPhotos(r.data)) h = h.replace('</head>', () => `${PHOTO_CSS}\n</head>`);
-  if (hasFlags(r.data)) h = h.replace('</head>', () => `${FLAG_CSS}\n</head>`);
-  const url = `${SITE}/${r.slug}`;
-  const title = `${r.name} · Menu${r.city ? ` · ${r.city}` : ''}`;
-  const desc = [r.info?.tagline, FOOT[menuLang(r)].desc(r.name, r.city)]
-    .filter(Boolean).join(' · ');
-
-  if (placeholders) {
-    h = fillTheme(name, r, h);
-  } else {
-    // dati: sostituisce solo i piatti, tiene legenda allergeni e filtri del tema
-    h = h.replace(/var MENU = \[[\s\S]*?\n\];/, () => `var MENU = ${json(MENU)};`)
-         .replace(/var TASTING = \{.*\};/, () => `var TASTING = ${json(TASTING)};`)
-         .replace(/var NOTE = '.*';/, () => `var NOTE = ${json(NOTE)};`);
-  }
-
-  // testa della pagina
-  h = h.replace(/<meta name="robots"[^>]*>/, preview ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow">')
-       .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${esc(title)}</title>`)
-       .replace(/<meta name="description"[^>]*>/, () => `<meta name="description" content="${esc(desc)}">`)
-       .replace(/<meta property="og:site_name"[^>]*>/, '<meta property="og:site_name" content="dsmenu.it">')
-       .replace(/<meta property="og:title"[^>]*>/, () => `<meta property="og:title" content="${esc(title)}">`)
-       .replace(/<meta property="og:description"[^>]*>/, () => `<meta property="og:description" content="${esc(desc)}">`)
-       .replace(/<meta property="og:url"[^>]*>/, () => `<meta property="og:url" content="${esc(url)}">\n<link rel="canonical" href="${esc(url)}">`)
-       .replace(/<meta property="og:image(:width|:height)?"[^>]*>\n?/g, '')
-       .replace(/<meta name="twitter:card"[^>]*>/, '<meta name="twitter:card" content="summary">')
-       .replace(/(href|src)="(assets\/|favicon\.svg)/g, '$1="/$2');
-
-  // niente componenti di vendita dei modelli dimostrativi
-  h = h.replace(/<script[^>]*src="\/?assets\/trial\.js"[^>]*><\/script>\n?/g, '');
-  if (placeholders && preview && !lia) {
-    h = h.replace(/<body([^>]*)>/, (m) => `${m}\n<div style="position:sticky;top:0;z-index:2147483000;background:#c2410c;color:#fff;text-align:center;font:600 13px/1.3 system-ui,sans-serif;padding:8px 12px">ANTEPRIMA · versione ${esc(r.version)} non ancora pubblicata</div>`);
-  }
-  h = h.replace(/<div class="demo">[\s\S]*?<\/div>/, preview && !lia
-    ? `<div class="demo">ANTEPRIMA · versione ${esc(r.version)} non ancora pubblicata</div>` : '');
-
-  if (!placeholders) h = h.replace(/<header[\s\S]*?<\/header>/, () => header(name, r));
-  h = h.replace(/<footer>[\s\S]*?<\/footer>/, () => footer(r));
-  // lingua della pagina = lingua del menu (il browser non propone traduzioni sbagliate)
-  h = h.replace(/<html lang="it"/i, `<html lang="${menuLang(r)}"`);
-  h = brandHeader(name, r.info || {}, h);
-  if (!preview) h = h.replace('</head>', () => `${structuredData(r, url)}</head>`);
-  if (!preview) h = h.replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
-  h = localizeCode(h, menuLang(r));
-  if (lia) h = h.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);
-  // nome del locale sempre dentro lo schermo (nomi lunghi o con parole lunghe)
-  h = h.replace(/<\/body>/i, () => `<script>${fitTitleJs()}</script>\n</body>`);
-  return h;
+  const theme = isV2(r.theme) ? r.theme : DEFAULT_THEME;
+  let v = renderV2({ ...r, theme }, { theme, lang, preview: preview || !!lia, band: preview && !lia, basePath: basePath || `/${r.slug}` });
+  if (!preview && !lia) v = v.replace('</head>', () => `${structuredData(r, `${SITE}/${r.slug}`)}</head>`).replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
+  if (lia) v = v.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);
+  return v;
 }
-let FIT_JS;
-const fitTitleJs = () => (FIT_JS ??= fs.readFileSync(path.join(process.cwd(), 'assets', 'v2', 'fit-title.js'), 'utf8'));
 
 // ---------- /prova/<codice>: anteprima di Lia con "Attiva la prova" ----------
 const LIA_PRICE = 169;   // dopo la prova, in euro all'anno (come su dsfabio.com)
@@ -1005,6 +459,12 @@ export default async function handler(req, res) {
       if (!/^[0-9a-f-]{36}$/i.test(token)) out = simplePage('Anteprima non trovata', 'Il link non è valido.', 404);
       else {
         const r = await rpc('menu_preview', { p_token: token });
+        // ?tema=mdc-XXX: la stessa bozza con un altro modello (anteprima nel gestionale)
+        if (isV2(q.get('tema'))) r.theme = q.get('tema');
+        // ?colore=rrggbb (o «no»): il colore del locale non ancora salvato (dati del locale nel gestionale)
+        const col = String(q.get('colore') || '').replace(/^#/, '').toLowerCase();
+        if (/^[0-9a-f]{6}$/.test(col)) r.info = { ...(r.info || {}), color: `#${col}` };
+        else if (col === 'no' && r.info) { r.info = { ...r.info }; delete r.info.color; }
         out = r.state === 'preview' ? { status: 200, html: render(r, { preview: true, lang, basePath: `/anteprima/${token}` }) }
           : simplePage('Anteprima non disponibile', 'Questa anteprima non esiste più: probabilmente è già stata pubblicata o sostituita.', 404);
       }

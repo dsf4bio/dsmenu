@@ -16,6 +16,7 @@ import path from 'node:path';
 import { T, UI_LANGS, LANG_NAMES, ALLERGEN_KEYS, ALLERGEN_NAMES, baseLang, fmt, priceFmt } from './i18n.js';
 import { ALLERGEN_ICONS, UI_ICONS, SOCIAL_ICONS } from './icons.js';
 import { V2_THEMES } from './themes.js';
+import { brandColors } from './color.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xzhbyxvlrxemujrqatbl.supabase.co';
 const SITE = 'https://dsmenu.it';
@@ -130,7 +131,9 @@ function dish(it, i, sid, ctx) {
   const alList = al.length
     ? `<ul class="al" aria-label="${t.allergens}: ${esc(alNames.join(', '))}">${al.map((a) => `<li title="${ALLERGEN_NAMES[lang][a]}">${ctx.theme.allergens === 'text' ? '' : ALLERGEN_ICONS[a]}<span class="al-t">${ALLERGEN_NAMES[lang][a]}</span></li>`).join('')}</ul>` : '';
   const ph = photoOk(it.photo)
-    ? `<figure class="dish-ph"><img src="${esc(it.photo)}" alt="" loading="lazy" decoding="async"></figure>` : '';
+    ? `<figure class="dish-ph"><img src="${esc(it.photo)}" alt="" loading="lazy" decoding="async"></figure>`
+    // disegno scelto dal nome originale del piatto (assets/piatti.js); se non ne trova uno, il riquadro sparisce
+    : ctx.theme.art ? `<figure class="dish-ph dish-art" aria-hidden="true" data-art data-n="${esc(clean(it.name))}" data-d="${esc(clean(it.description))}" data-c="${esc(clean(ctx.sectionTitle))}"></figure>` : '';
   const q = fold([name.text, desc.text, it.name, it.description, ...labels, ...alNames].join(' '));
   const html = `<li class="dish${ph ? ' has-ph' : ''}${so ? ' is-so' : ''}" id="${id}" data-al="${al.join(' ')}"${it.diet === 'vegan' ? ' data-diet="vegan"' : veg ? ' data-diet="veg"' : ''}${it.spicy ? ' data-hot' : ''} data-p="${p}" data-q="${esc(q)}">
   <article class="dish-in" aria-labelledby="${id}-n">
@@ -180,7 +183,7 @@ function sections(r, ctx) {
     const sid = `s-${slugId(s.id, si)}`;
     const title = pick(s, 'title', lang, base);
     const sub = pick(s, 'subtitle', lang, base);
-    const items = (Array.isArray(s.items) ? s.items : []).map((it, i) => dish(it, i, sid, ctx)).filter((d) => d.html);
+    const items = (Array.isArray(s.items) ? s.items : []).map((it, i) => dish(it, i, sid, { ...ctx, sectionTitle: s.title })).filter((d) => d.html);
     if (!title.text && !items.length) return;
     const n = String(idx.length + 1).padStart(2, '0');
     const from = num(s.from, 0);
@@ -313,6 +316,7 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
   const ctx = { lang, base, t, theme, basePath: path0, price: priceFmt(lang) };
   const { index, body } = sections(r, ctx);
   const info = r.info || {};
+  const brand = brandColors(info.color, theme.bg || '#ffffff');
   const noteObj = { note: r.data?.extras?.note, i18n: Object.fromEntries(Object.entries(r.data?.extras?.i18n || {}).map(([k, v]) => [k, { note: v?.note }])) };
   const note = pick(noteObj, 'note', lang, base, bold);
 
@@ -341,7 +345,7 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
 <meta name="robots" content="${preview ? 'noindex, nofollow' : 'index, follow'}">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="${theme.color}">
+<meta name="theme-color" content="${theme.colorFromBrand && brand ? brand.accent : theme.color}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="dsmenu.it">
 <meta property="og:title" content="${esc(title)}">
@@ -355,6 +359,7 @@ ${theme.fonts.map((f) => `<link rel="preload" href="${f}" as="font" type="font/w
 ${photoOk(info.cover) ? `<link rel="preload" href="${esc(info.cover)}" as="image" fetchpriority="high">\n` : ''}<style>
 ${css(themeName)}
 </style>
+${brand ? `<style>:root{--accent:${brand.accent};--on-accent:${brand.onAccent}}</style>\n` : ''}
 </head>
 <body>
 <a class="skip" href="#menu">${t.skip}</a>
@@ -370,7 +375,7 @@ ${footer(r, ctx)}
 ${filtersDialog(ctx)}
 ${otherDialogs(ctx)}
 <script>window.__DSM=${json(client)};</script>
-<script>${asset('fit-title.js')}</script>
+${theme.art ? '<script src="/assets/piatti.js"></script>\n' : ''}<script>${asset('fit-title.js')}</script>
 <script>${asset('menu.js')}</script>
 </body>
 </html>

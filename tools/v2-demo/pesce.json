@@ -1,0 +1,340 @@
+{
+ "slug": "onda-blu",
+ "name": "Onda Blu",
+ "city": "Cesenatico",
+ "lang": "it",
+ "info": {
+  "kicker": "Cucina di mare",
+  "tagline": "Il pescato del giorno, dalla barca alla tavola.",
+  "hours": "Tutti i giorni 12–15 · 19–23",
+  "address": "Porto Canale 14",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Seafood restaurant",
+    "tagline": "The catch of the day, from boat to table.",
+    "hours": "Every day 12–3 pm · 7–11 pm"
+   },
+   "fr": {
+    "kicker": "Cuisine de la mer",
+    "tagline": "La pêche du jour, du bateau à la table.",
+    "hours": "Tous les jours 12h–15h · 19h–23h"
+   },
+   "es": {
+    "kicker": "Cocina de mar",
+    "tagline": "La pesca del día, del barco a la mesa.",
+    "hours": "Todos los días 12–15 · 19–23 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "crudi",
+    "title": "Crudi",
+    "subtitle": "Pescato della notte",
+    "items": [
+     {
+      "id": "r1",
+      "name": "Tartare di tonno",
+      "description": "Avocado, lime, sesamo",
+      "price": 16,
+      "allergens": [
+       "pesce",
+       "sesamo"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tuna tartare",
+        "description": "Avocado, lime, sesame"
+       },
+       "fr": {
+        "name": "Tartare de thon",
+        "description": "Avocat, citron vert, sésame"
+       },
+       "es": {
+        "name": "Tartar de atún",
+        "description": "Aguacate, lima, sésamo"
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "name": "Ostriche",
+      "description": "Sei pezzi, limone e scalogno",
+      "price": 18,
+      "allergens": [
+       "molluschi"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Oysters",
+        "description": "Six pieces, lemon and shallot"
+       },
+       "fr": {
+        "name": "Huîtres",
+        "description": "Six pièces, citron et échalote"
+       },
+       "es": {
+        "name": "Ostras",
+        "description": "Seis piezas, limón y chalota"
+       }
+      }
+     },
+     {
+      "id": "r3",
+      "name": "Carpaccio di ricciola",
+      "description": "Agrumi, finocchio, pepe rosa",
+      "price": 15,
+      "allergens": [
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Amberjack carpaccio",
+        "description": "Citrus, fennel, pink pepper"
+       },
+       "fr": {
+        "name": "Carpaccio de sériole",
+        "description": "Agrumes, fenouil, baies roses"
+       },
+       "es": {
+        "name": "Carpaccio de pez limón",
+        "description": "Cítricos, hinojo, pimienta rosa"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Raw",
+      "subtitle": "Caught last night"
+     },
+     "fr": {
+      "title": "Crus",
+      "subtitle": "Pêche de la nuit"
+     },
+     "es": {
+      "title": "Crudos",
+      "subtitle": "Pescado esta noche"
+     }
+    }
+   },
+   {
+    "id": "primi",
+    "title": "Primi",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Spaghetti alle vongole",
+      "description": "Vongole veraci, aglio, prezzemolo",
+      "price": 16,
+      "allergens": [
+       "glutine",
+       "molluschi"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Spaghetti with clams",
+        "description": "Clams, garlic, parsley"
+       },
+       "fr": {
+        "name": "Spaghetti aux palourdes",
+        "description": "Palourdes, ail, persil"
+       },
+       "es": {
+        "name": "Espaguetis con almejas",
+        "description": "Almejas, ajo, perejil"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Risotto alla pescatora",
+      "description": "Cozze, vongole, gamberi, calamari",
+      "price": 19,
+      "allergens": [
+       "crostacei",
+       "molluschi",
+       "latte",
+       "sedano"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Seafood risotto",
+        "description": "Mussels, clams, prawns, squid"
+       },
+       "fr": {
+        "name": "Risotto de la mer",
+        "description": "Moules, palourdes, crevettes, calamars"
+       },
+       "es": {
+        "name": "Risotto marinero",
+        "description": "Mejillones, almejas, gambas, calamares"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Passatelli con seppie e piselli",
+      "description": "Ricetta romagnola",
+      "price": 17,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "molluschi"
+      ],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Passatelli with cuttlefish and peas",
+        "description": "A Romagna recipe"
+       },
+       "fr": {
+        "name": "Passatelli seiche et petits pois",
+        "description": "Recette de Romagne"
+       },
+       "es": {
+        "name": "Passatelli con sepia y guisantes",
+        "description": "Receta de la Romaña"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Pasta",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Pâtes",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Pastas",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "secondi",
+    "title": "Secondi",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Grigliata mista",
+      "description": "Pesce del giorno, gamberoni, calamari",
+      "price": 26,
+      "allergens": [
+       "pesce",
+       "crostacei",
+       "molluschi"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Mixed grill",
+        "description": "Fish of the day, king prawns, squid"
+       },
+       "fr": {
+        "name": "Grillade mixte",
+        "description": "Poisson du jour, gambas, calamars"
+       },
+       "es": {
+        "name": "Parrillada mixta",
+        "description": "Pescado del día, langostinos, calamares"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Fritto di paranza",
+      "description": "Pesce piccolo dell’Adriatico, limone",
+      "price": 18,
+      "allergens": [
+       "pesce",
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fried small fish",
+        "description": "Small Adriatic fish, lemon"
+       },
+       "fr": {
+        "name": "Friture du golfe",
+        "description": "Petits poissons de l’Adriatique, citron"
+       },
+       "es": {
+        "name": "Fritura de pescaíto",
+        "description": "Pescado pequeño del Adriático, limón"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "name": "Branzino al forno",
+      "description": "Patate, olive, pomodorini",
+      "price": 24,
+      "allergens": [
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Baked sea bass",
+        "description": "Potatoes, olives, cherry tomatoes"
+       },
+       "fr": {
+        "name": "Bar au four",
+        "description": "Pommes de terre, olives, tomates cerises"
+       },
+       "es": {
+        "name": "Lubina al horno",
+        "description": "Patatas, aceitunas, tomates cherry"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Mains",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Plats",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Segundos",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {
+   "note": "Il pesce cambia ogni giorno: **chiedi il pescato** al personale.",
+   "i18n": {
+    "en": {
+     "note": "The fish changes every day: **ask our staff about the catch**."
+    },
+    "fr": {
+     "note": "Le poisson change chaque jour : **demandez la pêche du jour** au personnel."
+    },
+    "es": {
+     "note": "El pescado cambia cada día: **pregunta por la pesca del día** al personal."
+    }
+   }
+  }
+ }
+}

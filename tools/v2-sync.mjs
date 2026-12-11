@@ -67,7 +67,7 @@ for (const code of CODES) {
   const theme = V2_THEMES[code], cat = CATALOG[code], demo = demoData(code);
   for (const l of SITE_LANGS) {
     const S = SITE[l];
-    let h = renderV2({ ...structuredClone(demo), slug: code, theme: code }, { theme: code, lang: MENU_LANG[l], basePath: '/x' });
+    let h = renderV2({ ...structuredClone(demo), ...(theme.venue || {}), slug: code, theme: code }, { theme: code, lang: MENU_LANG[l], basePath: '/x' });
     for (const ml of ['it', 'fr', 'en', 'es']) h = h.split(`href="/x${ml === 'it' ? '' : `?lang=${ml}`}"`).join(`href="${page(code, ml)}"`);
     h = h.replace(/"langUrls":\{[^}]*\}/, `"langUrls":${JSON.stringify(Object.fromEntries(['it', 'fr', 'en', 'es'].map((ml) => [ml, page(code, ml)])))}`);
     const title = `${theme.label} · ${S.title} | DS Service`;
@@ -108,7 +108,7 @@ function region(s, start, end, body, where, after = '') {
 }
 
 // ---------------------------------------------------------------- pagina Modelli
-const TOTAL = 21 + CODES.length;
+const TOTAL = CODES.length;
 const card = (code, k) => {
   const t = V2_THEMES[code], c = CATALOG[code];
   return `
@@ -129,14 +129,16 @@ const card = (code, k) => {
 {
   const f = path.join(fab, 'modelli.html');
   let s = read(f);
-  // scheda di Carta aggiunta a mano prima di questo script
-  s = s.replace(/\n      <article class="card model rv"[^>]*>\n        <div class="m-prev"[^\n]*data-src="mdc-1\d\d"[\s\S]*?<\/article>(?=\n)/g, (m) => (s.includes('<!-- modelli v2: inizio -->') ? m : ''));
+  // le schede scritte a mano dei modelli storici: tolte, ora sono tutte generate qui
+  s = s.replace(/\n      <article class="card model rv"[^>]*>\n        <div class="m-prev"[\s\S]*?<\/article>(?=\n)/g, (m, off) => {
+    const a = s.indexOf('<!-- modelli v2: inizio -->'), b = s.indexOf('<!-- modelli v2: fine -->');
+    return a >= 0 && off > a && off < b ? m : '';
+  });
   s = region(s, '<!-- modelli v2: inizio -->', '<!-- modelli v2: fine -->', `${CODES.map(card).join('')}\n      `, '    <div class="grid-m" id="grid">\n      ', '\n      ');
   s = s.replace(/<strong>\d+ modelli pronti<\/strong>/, `<strong>${TOTAL} modelli pronti</strong>`);
   // elenco per Google: prima i modelli v2, poi gli altri
   s = s.replace(/("mainEntity": \{"@type": "ItemList", "itemListElement": )(\[[\s\S]*?\])(\}\}<\/script>)/, (m, a, list, c) => {
-    const old = JSON.parse(list).filter((x) => !/\/mdc-1\d\d$/.test(x.url));
-    const all = [...CODES.map((code) => ({ '@type': 'ListItem', position: 0, name: V2_THEMES[code].label, url: `https://dsfabio.com/${code}` })), ...old];
+    const all = CODES.map((code) => ({ '@type': 'ListItem', position: 0, name: V2_THEMES[code].label, url: `https://dsfabio.com/${code}` }));
     all.forEach((x, i) => { x.position = i + 1; });
     return a + JSON.stringify(all).replace(/,"/g, ', "').replace(/":/g, '": ').replace(/\},\{/g, '}, {') + c;
   });
@@ -163,7 +165,11 @@ const themeLines = CODES.map((code) => `\n                ['${code}', '${escJ(V2
 for (const f of [path.join(fab, 'attiva.html'), path.join(gest, 'modulo-sito/attiva.html')]) {
   if (!fs.existsSync(f)) continue;
   let s = read(f);
-  s = s.replace(/\n                \['mdc-1\d\d', [^\n]*\],(?=\n)/g, (m) => (s.includes('// modelli v2: inizio') ? m : ''));
+  // voci scritte a mano (modelli storici, con le vecchie pagine): tolte, ora sono tutte generate
+  s = s.replace(/\n                \['mdc-\d{3}', '[^\n]*\],?(?=\n)/g, (m, off) => {
+    const a = s.indexOf('// modelli v2: inizio'), b = s.indexOf('// modelli v2: fine');
+    return a >= 0 && off > a && off < b ? m : '';
+  });
   s = region(s, '// modelli v2: inizio', '// modelli v2: fine', themeLines, '              var THEMES = [\n                ', '\n                ');
   write(f, s);
 }
@@ -187,14 +193,17 @@ for (const l of SITE_LANGS.filter((x) => x !== 'it')) {
     }
     out[nk] = nv;
   }
+  // nelle pagine «&» è scritto &amp;: le chiavi devono essere uguali al testo della pagina
+  const amp = (x) => String(x).replace(/&(?!amp;)/g, '&amp;');
+  const put = (k, v) => { if (amp(k) !== k) delete out[k]; out[amp(k)] = amp(v); };
   for (const code of CODES) {
     const t = V2_THEMES[code], c = CATALOG[code];
-    out[t.label] = t.label;
-    out[`Anteprima animata del menu ${t.label}`] = { en: `Animated preview of the ${t.label} menu`, es: `Vista previa animada del menú ${t.label}`, pt: `Pré-visualização animada do menu ${t.label}`, de: `Animierte Vorschau der Speisekarte ${t.label}`, fr: `Aperçu animé du menu ${t.label}` }[l];
-    out[`Apri l'anteprima del modello ${t.label}`] = { en: `Open the preview of the ${t.label} template`, es: `Abrir la vista previa de la plantilla ${t.label}`, pt: `Abrir a pré-visualização do modelo ${t.label}`, de: `Vorschau der Vorlage ${t.label} öffnen`, fr: `Ouvrir l'aperçu du modèle ${t.label}` }[l];
-    out[c.desc.it] = c.desc[l];
-    out[c.tags.it.map((x, i) => `<${i + 1}>${x}</${i + 1}>`).join('')] = c.tags[l].map((x, i) => `<${i + 1}>${x}</${i + 1}>`).join('');
-    out[c.short.it] = c.short[l];
+    put(t.label, t.label);
+    put(`Anteprima animata del menu ${t.label}`, { en: `Animated preview of the ${t.label} menu`, es: `Vista previa animada del menú ${t.label}`, pt: `Pré-visualização animada do menu ${t.label}`, de: `Animierte Vorschau der Speisekarte ${t.label}`, fr: `Aperçu animé du menu ${t.label}` }[l]);
+    put(`Apri l'anteprima del modello ${t.label}`, { en: `Open the preview of the ${t.label} template`, es: `Abrir la vista previa de la plantilla ${t.label}`, pt: `Abrir a pré-visualização do modelo ${t.label}`, de: `Vorschau der Vorlage ${t.label} öffnen`, fr: `Ouvrir l'aperçu du modèle ${t.label}` }[l]);
+    put(c.desc.it, c.desc[l]);
+    put(c.tags.it.map((x, i) => `<${i + 1}>${x}</${i + 1}>`).join(''), c.tags[l].map((x, i) => `<${i + 1}>${x}</${i + 1}>`).join(''));
+    put(c.short.it, c.short[l]);
   }
   write(f, `${JSON.stringify(out, null, 1)}\n`.replace(/\n$/, read(f).endsWith('\n') ? '\n' : ''));
 }
@@ -203,14 +212,16 @@ for (const l of SITE_LANGS.filter((x) => x !== 'it')) {
 if (fs.existsSync(path.join(gest, 'assets/js/menu.js'))) {
   const f = path.join(gest, 'assets/js/menu.js');
   let s = read(f);
-  s = s.replace(/\n  \/\/ modelli v2 \(dsmenu\/engine\)[^\n]*\n  \{ id: 'mdc-101'[^\n]*\n/, (m) => (s.includes('// modelli v2: inizio') ? m : '\n'));
-  const lines = CODES.map((code) => `\n  { id: '${code}', name: '${escJ(V2_THEMES[code].label)} – ${escJ(CATALOG[code].short.it)}', uses: ${JSON.stringify(CATALOG[code].uses).replace(/"/g, "'").replace(/,/g, ', ')} },`).join('');
+  // voci scritte a mano dei modelli storici (e i loro commenti): tolte, ora sono tutte generate
+  s = s.replace(/\n  (\/\/ temi animati[^\n]*|\{ id: 'mdc-0\d\d'[^\n]*\},)(?=\n)/g, '');
+  const lines = CODES.map((code) => `\n  { id: '${code}', name: '${escJ(V2_THEMES[code].label)} – ${escJ(CATALOG[code].short.it)}' },`).join('');
   s = region(s, '  // modelli v2: inizio (dsmenu/engine, menu in it/fr/en/es; generato da dsmenu/tools/v2-sync.mjs)', '\n  // modelli v2: fine', lines, 'export const THEMES = [\n', '\n');
   write(f, s);
   const q = path.join(gest, 'assets/js/menu-qr.js');
-  let qs = read(q).replace(/\n  'mdc-101': \['#1d1915', '#a9351a'\],(?=\n)/, (m) => (read(q).includes('// modelli v2: inizio') ? m : ''));
+  // colori scritti a mano dei modelli storici: tolti, ora sono tutti generati
+  let qs = read(q).replace(/\n  'mdc-0\d\d': \['#[0-9a-f]{6}', '#[0-9a-f]{6}'\],(?: 'mdc-0\d\d': \['#[0-9a-f]{6}', '#[0-9a-f]{6}'\],)*(?=\n)/g, '');
   const pal = CODES.map((code) => `\n  '${code}': ['${CATALOG[code].qr[0]}', '${CATALOG[code].qr[1]}'],`).join('');
-  qs = region(qs, '\n  // modelli v2: inizio', '\n  // modelli v2: fine', pal, "'mdc-021': ['#14100c', '#c87533'],");
+  qs = region(qs, '\n  // modelli v2: inizio', '\n  // modelli v2: fine', pal, 'const PALETTE = {');
   write(q, qs);
   for (const code of CODES) {
     const src = path.join(fab, 'assets/anteprime', `${code}.jpg`), dst = path.join(gest, 'assets/anteprime', `${code}.jpg`);

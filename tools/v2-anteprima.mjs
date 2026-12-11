@@ -32,6 +32,8 @@ http.createServer((req, res) => {
     return res.end(fs.readFileSync(f));
   }
   const data = structuredClone(fixture);
+  // nome e città del locale dimostrativo del modello (modelli storici)
+  if (V2_THEMES[theme]?.venue) Object.assign(data, V2_THEMES[theme].venue);
   if (u.searchParams.get('foto') && process.env.SUPABASE_URL) {
     const ph = (n) => `${process.env.SUPABASE_URL}/storage/v1/object/public/menu-photos/00000000-0000-0000-0000-000000000000/prova${n}.jpg`;
     data.info.cover = ph('cover');

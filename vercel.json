@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "functions": {
     "api/menu.js": {
-      "includeFiles": "{themes/**,assets/v2/**}",
+      "includeFiles": "assets/v2/**",
       "maxDuration": 10
     }
   },
