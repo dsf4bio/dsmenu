@@ -1,0 +1,224 @@
+{
+ "slug": "la-piadaia",
+ "name": "La Piadaia",
+ "city": "Cesenatico",
+ "lang": "it",
+ "info": {
+  "kicker": "Chiosco di piadine sul mare",
+  "tagline": "Piadina, ombrellone e un tuffo prima del caffè.",
+  "hours": "Mag–Set 10–1",
+  "address": "Lungomare Carducci, bagno 41",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Beach piadina kiosk",
+    "tagline": "Piadina, a beach umbrella and a swim before coffee.",
+    "hours": "May–Sep 10 am–1 am"
+   },
+   "fr": {
+    "kicker": "Kiosque à piadine sur la plage",
+    "tagline": "Piadina, parasol et une baignade avant le café.",
+    "hours": "Mai–sept 10h–1h"
+   },
+   "es": {
+    "kicker": "Quiosco de piadinas en la playa",
+    "tagline": "Piadina, sombrilla y un baño antes del café.",
+    "hours": "May–sep 10–1 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "piadine",
+    "title": "Piadine",
+    "subtitle": "Cotte sul testo davanti a te",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Bagnina",
+      "description": "Squacquerone, rucola, pomodorini",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Lifeguard",
+        "description": "Squacquerone cheese, rocket, cherry tomatoes"
+       },
+       "fr": {
+        "name": "Maître-nageuse",
+        "description": "Squacquerone, roquette, tomates cerises"
+       },
+       "es": {
+        "name": "Socorrista",
+        "description": "Squacquerone, rúcula, tomatitos"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Pescatora",
+      "description": "Sardoncini alla griglia, cipolla, radicchio",
+      "price": 9,
+      "allergens": [
+       "glutine",
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fisherwoman",
+        "description": "Grilled sardines, onion, radicchio"
+       },
+       "fr": {
+        "name": "Pêcheuse",
+        "description": "Sardines grillées, oignon, trévise"
+       },
+       "es": {
+        "name": "Pescadora",
+        "description": "Sardinas a la parrilla, cebolla, radicchio"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Mora",
+      "description": "Mora romagnola, scalogno, fichi",
+      "price": 9,
+      "allergens": [
+       "glutine"
+      ],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Mora",
+        "description": "Mora romagnola ham, shallot, figs"
+       },
+       "fr": {
+        "name": "Mora",
+        "description": "Jambon de mora romagnola, échalote, figues"
+       },
+       "es": {
+        "name": "Mora",
+        "description": "Jamón de mora romagnola, chalota, higos"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Piadinas",
+      "subtitle": "Cooked on the griddle in front of you"
+     },
+     "fr": {
+      "title": "Piadine",
+      "subtitle": "Cuites sur le testo devant vous"
+     },
+     "es": {
+      "title": "Piadinas",
+      "subtitle": "Cocidas en el testo delante de ti"
+     }
+    }
+   },
+   {
+    "id": "freddo",
+    "title": "Freschi",
+    "subtitle": "Dal frigo del chiosco",
+    "items": [
+     {
+      "id": "f1",
+      "name": "Granita al limone",
+      "description": "Limoni di Siracusa",
+      "price": 3.5,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Lemon granita",
+        "description": "Syracuse lemons"
+       },
+       "fr": {
+        "name": "Granité au citron",
+        "description": "Citrons de Syracuse"
+       },
+       "es": {
+        "name": "Granizado de limón",
+        "description": "Limones de Siracusa"
+       }
+      }
+     },
+     {
+      "id": "f2",
+      "name": "Anguria a fette",
+      "description": "Due fette",
+      "price": 3,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Watermelon slices",
+        "description": "Two slices"
+       },
+       "fr": {
+        "name": "Tranches de pastèque",
+        "description": "Deux tranches"
+       },
+       "es": {
+        "name": "Sandía en rodajas",
+        "description": "Dos rodajas"
+       }
+      }
+     },
+     {
+      "id": "f3",
+      "name": "Sangiovese fresco",
+      "description": "Calice",
+      "price": 4.5,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chilled Sangiovese",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Sangiovese frais",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Sangiovese fresco",
+        "description": "Copa"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Cold",
+      "subtitle": "From the kiosk fridge"
+     },
+     "fr": {
+      "title": "Frais",
+      "subtitle": "Du frigo du kiosque"
+     },
+     "es": {
+      "title": "Frescos",
+      "subtitle": "De la nevera del quiosco"
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

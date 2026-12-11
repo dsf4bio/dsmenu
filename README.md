@@ -31,12 +31,15 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
   - **Stessi campi per tutti i modelli**, personalizzazione «prima la tipografia»: nome del locale composto dal modello,
     slogan, frase sopra il nome, **colore del locale** (`info.color`, `engine/color.js`: almeno 5:1 sullo sfondo del modello,
     testo sopra bianco o nero a 4,5:1; nei modelli `accentFill` il colore fa da fondo e resta vivo), logo piccolo accanto al nome,
-    icone social monocromatiche. **I piatti sono solo testo**: nome, descrizione, prezzo, allergeni (più le piccole etichette
+    icone social monocromatiche, **cuore «mi piace»** su ogni piatto (rosso quando scelto, uguale in tutti i modelli). **I piatti sono solo testo**: nome, descrizione, prezzo, allergeni (più le piccole etichette
     di testo: vegetariano, piccante, novità…). Niente foto dei piatti, disegni, emoji né copertina: se nei dati ci sono ancora, non si vedono.
   - `engine/themes.js` – elenco dei modelli: i sei nuovi scritti a mano (CSS in `assets/v2/themes/mdc-10X-*.css`) e i 21 storici
     da `engine/themes-remake.js` (generato). Ogni modello è un CSS sopra `assets/v2/base.css`.
     Il database accetta già qualsiasi `mdc-NNN` (migrazione 026): nessuna migrazione per aggiungerne.
-  - I 21 storici: `python3 tools/v2-remake/genera.py` (scheda per modello in `SPECS`: colori, caratteri, testata, sezioni, piatti)
+  - Otto storici ridisegnati da capo (dicembre 2026, `mdc-004` Linea, `mdc-014` Fuoco & Brace, `mdc-016` Aura, `mdc-017` Il Focolare,
+    `mdc-018` Vesuvio, `mdc-019` La Piadaia, `mdc-020` Zucchero Velo, `mdc-021` The Copper Fox): `python3 tools/v2-nuovi/genera.py`
+    → `assets/v2/themes/n-*.css`, voci in `engine/themes.js`, ognuno con il suo menu di fantasia in `tools/v2-demo/`.
+  - Gli altri 13 storici: `python3 tools/v2-remake/genera.py` (scheda per modello in `SPECS`: colori, caratteri, testata, sezioni, piatti)
     scrive `assets/v2/themes/r-<nome>.css` e `engine/themes-remake.js`.
   - Un modello nuovo: CSS in `assets/v2/themes/`, voce in `engine/themes.js`, menu di fantasia in `tools/v2-demo/`
     (`python3 tools/v2-demo/genera.py`), testi di vetrina in 6 lingue in `tools/v2-catalog.mjs` (storici: `tools/v2-catalog-storici.json`); poi

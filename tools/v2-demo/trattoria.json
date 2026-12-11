@@ -1,0 +1,291 @@
+{
+ "slug": "il-focolare",
+ "name": "Il Focolare",
+ "city": "Arezzo",
+ "lang": "it",
+ "info": {
+  "kicker": "Trattoria di famiglia",
+  "tagline": "Le ricette della nonna Lina, scritte sul quaderno.",
+  "hours": "Gio–Mar 12–14:30 · 19–22",
+  "address": "Via della Fonte 7",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Family trattoria",
+    "tagline": "Grandma Lina’s recipes, written in her notebook.",
+    "hours": "Thu–Tue 12–2:30 pm · 7–10 pm"
+   },
+   "fr": {
+    "kicker": "Trattoria familiale",
+    "tagline": "Les recettes de mamie Lina, écrites dans son cahier.",
+    "hours": "Jeu–mar 12h–14h30 · 19h–22h"
+   },
+   "es": {
+    "kicker": "Trattoria familiar",
+    "tagline": "Las recetas de la abuela Lina, escritas en su cuaderno.",
+    "hours": "Jue–mar 12–14:30 · 19–22 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "primi",
+    "title": "Primi",
+    "subtitle": "Come li faceva lei",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Pici all’aglione",
+      "description": "Pomodoro, aglione della Valdichiana",
+      "price": 11,
+      "allergens": [
+       "glutine"
+      ],
+      "diet": "vegan",
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pici all’aglione",
+        "description": "Tomato, Valdichiana giant garlic"
+       },
+       "fr": {
+        "name": "Pici all’aglione",
+        "description": "Tomate, ail géant du Valdichiana"
+       },
+       "es": {
+        "name": "Pici all’aglione",
+        "description": "Tomate, ajo gigante de la Valdichiana"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Ribollita",
+      "description": "Pane, cavolo nero, fagioli",
+      "price": 10,
+      "allergens": [
+       "glutine",
+       "sedano"
+      ],
+      "diet": "vegan",
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Ribollita",
+        "description": "Bread, black kale, beans"
+       },
+       "fr": {
+        "name": "Ribollita",
+        "description": "Pain, chou noir, haricots"
+       },
+       "es": {
+        "name": "Ribollita",
+        "description": "Pan, col negra, alubias"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Pappardelle al cinghiale",
+      "description": "Sugo cotto quattro ore",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "uova",
+       "sedano",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pappardelle with wild boar",
+        "description": "Sauce cooked for four hours"
+       },
+       "fr": {
+        "name": "Pappardelle au sanglier",
+        "description": "Sauce mijotée quatre heures"
+       },
+       "es": {
+        "name": "Pappardelle de jabalí",
+        "description": "Salsa cocinada cuatro horas"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "First courses",
+      "subtitle": "The way she made them"
+     },
+     "fr": {
+      "title": "Primi",
+      "subtitle": "Comme elle les faisait"
+     },
+     "es": {
+      "title": "Primeros",
+      "subtitle": "Como los hacía ella"
+     }
+    }
+   },
+   {
+    "id": "secondi",
+    "title": "Secondi",
+    "subtitle": "Dal camino",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Peposo",
+      "description": "Manzo al vino rosso e pepe nero",
+      "price": 16,
+      "allergens": [
+       "solfiti"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Peposo",
+        "description": "Beef in red wine and black pepper"
+       },
+       "fr": {
+        "name": "Peposo",
+        "description": "Bœuf au vin rouge et poivre noir"
+       },
+       "es": {
+        "name": "Peposo",
+        "description": "Ternera al vino tinto y pimienta negra"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Coniglio in porchetta",
+      "description": "Finocchietto e lardo",
+      "price": 15,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Rabbit in porchetta",
+        "description": "Wild fennel and lard"
+       },
+       "fr": {
+        "name": "Lapin en porchetta",
+        "description": "Fenouil sauvage et lard"
+       },
+       "es": {
+        "name": "Conejo en porchetta",
+        "description": "Hinojo silvestre y tocino"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Main courses",
+      "subtitle": "From the fireplace"
+     },
+     "fr": {
+      "title": "Plats",
+      "subtitle": "De la cheminée"
+     },
+     "es": {
+      "title": "Segundos",
+      "subtitle": "De la chimenea"
+     }
+    }
+   },
+   {
+    "id": "dolci",
+    "title": "Dolci",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Cantucci e vin santo",
+      "description": "Mandorle, vin santo del Chianti",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "uova",
+       "frutta",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cantucci and vin santo",
+        "description": "Almonds, Chianti vin santo"
+       },
+       "fr": {
+        "name": "Cantucci et vin santo",
+        "description": "Amandes, vin santo du Chianti"
+       },
+       "es": {
+        "name": "Cantucci y vin santo",
+        "description": "Almendras, vin santo del Chianti"
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Zuppa inglese",
+      "description": "Alchermes, crema, cioccolato",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Zuppa inglese",
+        "description": "Alchermes, custard, chocolate"
+       },
+       "fr": {
+        "name": "Zuppa inglese",
+        "description": "Alchermes, crème, chocolat"
+       },
+       "es": {
+        "name": "Zuppa inglese",
+        "description": "Alchermes, crema, chocolate"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Postres",
+      "subtitle": ""
+     }
+    }
+   }
+  ],
+  "extras": {
+   "note": "Coperto 2 €. Il pane è **fatto in casa**, senza sale come vuole la tradizione toscana.",
+   "i18n": {
+    "en": {
+     "note": "Cover charge €2. Our bread is **home-made**, without salt as Tuscan tradition wants."
+    },
+    "fr": {
+     "note": "Couvert 2 €. Le pain est **fait maison**, sans sel comme le veut la tradition toscane."
+    },
+    "es": {
+     "note": "Cubierto 2 €. El pan es **casero**, sin sal como manda la tradición toscana."
+    }
+   }
+  }
+ }
+}

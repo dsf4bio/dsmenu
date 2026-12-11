@@ -1,0 +1,212 @@
+/* =====================================================================
+   mdc-014 · "Fuoco & Brace" — carne alla brace con i cartellini della macelleria
+   Generato da tools/v2-nuovi/genera.py: modificare lì, non qui.
+   ===================================================================== */
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/alfaslabone-7e5141f8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Alfa Slab One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/alfaslabone-0d51ac9e.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-fd8c59c3.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-b8db197d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-fd8c59c3.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-b8db197d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-fd8c59c3.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-b8db197d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-fd8c59c3.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(/assets/fonts/nunito-b8db197d.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+body{font:400 1rem/1.55 var(--f-text)}
+::selection{background:var(--accent);color:var(--on-accent)}
+.mast{position:relative;max-width:var(--wrap);margin:0 auto;padding:var(--s-4) var(--gutter) var(--s-6)}
+.mast-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3)}
+.mast-kicker{display:flex;align-items:center;gap:var(--s-2);min-width:0;font:600 .74rem/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase}
+.mast-logo{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
+.langs{display:flex;align-items:center;gap:4px;font:600 .76rem/1 var(--f-ui)}
+.langs>svg{width:16px;height:16px;opacity:.7}
+.langs ul{display:flex;gap:2px;list-style:none}
+.langs a{display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:var(--r-pill);text-decoration:none;color:inherit}
+.langs a[aria-current]{background:var(--ink);color:var(--bg)}
+.mast-name{text-wrap:balance}
+.mast-name .w{display:inline-block}
+.mast-tag{max-width:36ch;margin-top:var(--s-3);text-wrap:balance}
+.mast-meta{margin-top:var(--s-3);font:600 .72rem/1.5 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.bar{background:var(--bar-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.idx ol{gap:6px;padding-block:8px}
+.idx a{min-height:40px;padding:0 var(--s-3);font:600 .86rem/1 var(--f-ui);color:var(--ink-2);text-decoration:none}
+.idx .n{font:600 .7rem/1 var(--f-num);opacity:.7}
+.tool{color:var(--ink)}
+.note{max-width:var(--wrap);margin:var(--s-6) auto 0;padding:0 var(--gutter)}
+.note p{max-width:60ch;font:400 .98rem/1.5 var(--f-text)}
+.sec{max-width:var(--wrap);margin:clamp(48px,10vw,96px) auto 0;padding:0 var(--gutter)}
+.sec-h{margin-bottom:var(--s-4)}
+.sec-sub{margin-top:var(--s-1);color:var(--ink-2)}
+.sec-meta{display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-3);margin-top:var(--s-2);font:600 .7rem/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.sec-hours{display:inline-flex;align-items:center;gap:5px}.sec-hours svg{width:13px;height:13px}
+.sec-now{color:var(--accent)}
+.dish-in{display:grid;grid-template-columns:1fr 44px;column-gap:var(--s-2)}
+.dish-head,.dish-d,.dish-meta{grid-column:1}
+.dish-add{grid-column:2;grid-row:1/span 3;align-self:start;margin:-8px -6px 0 0}
+.dish-head{grid-template-columns:minmax(0,1fr) auto;align-items:baseline}
+.dish-lead{display:none}
+.dish-p{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dish-d{margin-top:4px;color:var(--ink-2)}
+.dish-meta{margin-top:var(--s-2)}
+.dish-open{text-decoration:none}
+.al{color:var(--ink-2)}
+.flag,.tag{font:700 .64rem/1 var(--f-ui);letter-spacing:.07em;text-transform:uppercase;padding:5px 8px}
+.tag{padding-inline:2px}
+.f-consigliato{background:var(--accent);color:var(--on-accent)}
+.flag:not(.f-consigliato){background:var(--bg-2);color:var(--ink)}
+.tag-veg{color:var(--veg)}.tag-hot{color:var(--hot)}.tag-lb{color:var(--ink-2)}
+.is-so .dish-p{text-decoration:line-through}
+.is-picked .dish-n{color:var(--accent)}
+.tasting{max-width:560px;margin:clamp(48px,10vw,96px) auto 0;padding:var(--s-6) var(--s-5);text-align:center;background:var(--card)}
+.tasting-k{font:700 .7rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tasting h2{margin-top:var(--s-2);font:400 2rem/1.1 var(--f-display)}
+.tasting li{padding:var(--s-2) 0}
+.tasting-p{margin-top:var(--s-3);font:700 1.3rem/1 var(--f-num)}
+.tasting-n{margin-top:var(--s-2);color:var(--ink-2)}
+.hidden-note{text-align:center}
+.empty{text-align:center}
+.foot{margin-top:clamp(64px,12vw,120px);background:var(--foot-bg);color:var(--foot-ink);padding:clamp(48px,9vw,88px) 0 calc(96px + env(safe-area-inset-bottom))}
+.foot-in{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.foot-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--s-4);margin-top:var(--s-5)}
+.foot-info dt{display:flex;align-items:center;gap:6px;font:700 .68rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;opacity:.8}
+.foot-info dt svg{width:14px;height:14px}
+.foot-info dd{font:400 1rem/1.5 var(--f-text)}
+.foot-info a{color:inherit;text-underline-offset:3px}
+.foot-act{margin-top:var(--s-5)}
+.act{padding:0 var(--s-4);border:1px solid currentColor;border-radius:var(--r-pill);color:inherit;font:600 .84rem/1 var(--f-ui)}
+.foot-soc{margin-top:var(--s-3)}.foot-soc a{color:inherit;border-radius:50%}
+.foot-al{max-width:64ch;margin-top:var(--s-6);font:400 .86rem/1.55 var(--f-text);opacity:.85}
+.foot-by{margin-top:var(--s-4);font:400 .76rem/1.5 var(--f-ui);opacity:.75}.foot-by a{color:inherit}
+.foot :focus-visible{outline-color:currentColor}
+.sheet{background:var(--sheet-bg);border-radius:var(--r-sheet) var(--r-sheet) 0 0}
+@media (min-width:700px){.sheet{border-radius:var(--r-sheet)}}
+.sheet-h h2{font:400 1.9rem/1 var(--f-display)}
+.sheet legend{font:700 .7rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.sheet label span{border-radius:var(--r-2);background:var(--bg-2);font:500 .95rem/1.2 var(--f-ui)}
+.sheet label input:checked+span{background:var(--ink);color:var(--bg)}
+.sheet label input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.sheet-f{background:var(--sheet-bg);border-top:1px solid var(--line)}
+.btn,.btn-ghost{font:700 .9rem/1 var(--f-ui)}
+.btn{background:var(--accent);color:var(--on-accent)}
+.btn-ghost{border-color:var(--line-2);color:var(--ink)}
+.sd-k0{font:700 .7rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.picks-bar{background:var(--ink);color:var(--bg);font:700 .86rem/1 var(--f-ui)}
+:root{--bg:#171311;--bg-2:#2a2320;--card:#efe3cc;--ink:#f3eadb;--ink-2:#c9b9a3;--line:rgba(243,234,219,.14);--line-2:rgba(243,234,219,.3);
+  --accent:#e2552a;--on-accent:#1a0f0a;--veg:#9ccc7a;--hot:#ff8a5c;--paper-ink:#2b1d16;--paper-ink-2:#5a4436;--stamp:#a8261c;
+  --f-display:"Alfa Slab One",Georgia,serif;--f-text:"Nunito",system-ui,sans-serif;--f-ui:"Nunito",system-ui,sans-serif;--f-num:"Alfa Slab One",Georgia,serif;
+  --bar-bg:rgba(23,19,17,.94);--foot-bg:#0f0c0a;--foot-ink:#f3eadb;--sheet-bg:#211b18;--r-2:6px;--r-sheet:16px;color-scheme:dark}
+body{background:radial-gradient(120% 60% at 50% 0,#3a1d12 0,transparent 60%),var(--bg)}
+/* testata: le braci */
+.mast{padding-bottom:var(--s-7)}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:radial-gradient(circle at 10% 100%,rgba(255,110,40,.55),transparent 40%),radial-gradient(circle at 40% 100%,rgba(255,150,60,.45),transparent 35%),radial-gradient(circle at 75% 100%,rgba(255,90,30,.5),transparent 40%);filter:blur(6px);pointer-events:none}
+.mast-kicker{display:inline-flex;padding:6px 10px;border:2px solid var(--accent);color:var(--accent);transform:rotate(-2deg)}
+.mast-name{margin-top:clamp(36px,9vw,72px);font:400 clamp(3rem,15vw,7.6rem)/.92 var(--f-display);color:var(--ink);text-shadow:0 0 30px rgba(226,85,42,.35)}
+.mast-name .w:nth-child(2){color:var(--accent)}
+.mast-tag{font:500 clamp(1.05rem,3.8vw,1.3rem)/1.45 var(--f-text);color:var(--ink-2)}
+.mast-rule{display:none}
+.idx a[aria-current]{background:var(--accent);color:var(--on-accent);border-radius:4px}
+.idx a{border-radius:4px}
+.note p{padding:var(--s-3) var(--s-4);border-left:4px solid var(--accent);background:var(--bg-2);color:var(--ink)}
+/* sezione: il timbro */
+.sec-h{text-align:left}
+.sec-no{display:inline-grid;place-items:center;width:54px;height:54px;margin-bottom:var(--s-3);border:3px double var(--accent);border-radius:50%;color:var(--accent);font:400 1.1rem/1 var(--f-num);transform:rotate(-8deg)}
+.sec-h h2{font:400 clamp(2rem,9vw,3rem)/1 var(--f-display)}
+.sec-sub{font:600 .95rem/1.4 var(--f-text)}
+/* piatti: i cartellini di carta da macelleria */
+.dishes{display:grid;gap:var(--s-4)}
+@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
+.dish{position:relative;background:var(--card);color:var(--paper-ink);border-radius:4px 18px 18px 4px;padding:var(--s-4) var(--s-4) var(--s-4) calc(var(--s-4) + 22px);box-shadow:0 14px 26px -16px rgba(0,0,0,.8)}
+.dish:nth-child(odd){transform:rotate(-.6deg)}.dish:nth-child(even){transform:rotate(.5deg)}
+.dish::before{content:"";position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px #b9a789}
+.dish::after{content:"";position:absolute;left:34px;top:10px;bottom:10px;border-left:2px dashed rgba(43,29,22,.25)}
+.dish-in{padding-left:var(--s-3)}
+.dish-n{font:400 1.25rem/1.15 var(--f-display);color:var(--paper-ink)}
+.dish-p{font:400 1.25rem/1 var(--f-num);color:var(--stamp)}
+.dish-d{font:600 .93rem/1.45 var(--f-text);color:var(--paper-ink-2)}
+.dish .al,.dish .tag-lb{color:var(--paper-ink-2)}
+.dish .tag-veg{color:#2f6b25}.dish .tag-hot{color:var(--stamp)}
+.dish .flag:not(.f-consigliato){background:rgba(43,29,22,.1);color:var(--paper-ink)}
+.dish .f-consigliato{background:var(--stamp);color:#fff;transform:rotate(-3deg)}
+.dish .dish-add.dish-add.dish-add{color:var(--paper-ink-2)}
+.dish .dish-add.dish-add.dish-add[aria-pressed=true]{color:#c4122f}
+.tasting{background:var(--card);color:var(--paper-ink);border-radius:6px}
+.foot-name{font:400 clamp(2.2rem,10vw,4rem)/1 var(--f-display);color:var(--accent)}

@@ -1,0 +1,344 @@
+{
+ "slug": "caffe-centrale",
+ "name": "Caffè Centrale",
+ "city": "Milano",
+ "lang": "it",
+ "info": {
+  "kicker": "Bar e caffetteria",
+  "tagline": "Dal primo espresso all’ultimo aperitivo, sotto la galleria.",
+  "hours": "Lun–Sab 7–21",
+  "address": "Galleria del Corso 2",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Café and coffee bar",
+    "tagline": "From the first espresso to the last aperitivo, under the arcade.",
+    "hours": "Mon–Sat 7 am–9 pm"
+   },
+   "fr": {
+    "kicker": "Bar et café",
+    "tagline": "Du premier espresso au dernier apéritif, sous la galerie.",
+    "hours": "Lun–sam 7h–21h"
+   },
+   "es": {
+    "kicker": "Bar y cafetería",
+    "tagline": "Del primer espresso al último aperitivo, bajo la galería.",
+    "hours": "Lun–sáb 7–21 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "caffe",
+    "title": "Caffetteria",
+    "subtitle": "Miscela 80% arabica, tostata a Milano",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Espresso",
+      "description": "Al banco o al tavolo",
+      "price": 1.3,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Espresso",
+        "description": "At the bar or at the table"
+       },
+       "fr": {
+        "name": "Espresso",
+        "description": "Au comptoir ou à table"
+       },
+       "es": {
+        "name": "Espresso",
+        "description": "En barra o en mesa"
+       }
+      }
+     },
+     {
+      "id": "c2",
+      "name": "Cappuccino",
+      "description": "Latte intero o di avena",
+      "price": 1.8,
+      "allergens": [
+       "latte"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cappuccino",
+        "description": "Whole or oat milk"
+       },
+       "fr": {
+        "name": "Cappuccino",
+        "description": "Lait entier ou d’avoine"
+       },
+       "es": {
+        "name": "Capuchino",
+        "description": "Leche entera o de avena"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Marocchino",
+      "description": "Espresso, cacao, schiuma di latte",
+      "price": 2,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Marocchino",
+        "description": "Espresso, cocoa, milk foam"
+       },
+       "fr": {
+        "name": "Marocchino",
+        "description": "Espresso, cacao, mousse de lait"
+       },
+       "es": {
+        "name": "Marocchino",
+        "description": "Espresso, cacao, espuma de leche"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Cold brew",
+      "description": "Infuso a freddo 18 ore",
+      "price": 3.5,
+      "allergens": [],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cold brew",
+        "description": "Steeped cold for 18 hours"
+       },
+       "fr": {
+        "name": "Cold brew",
+        "description": "Infusé à froid 18 heures"
+       },
+       "es": {
+        "name": "Cold brew",
+        "description": "Infusionado en frío 18 horas"
+       }
+      }
+     }
+    ],
+    "from": 7,
+    "to": 21,
+    "i18n": {
+     "en": {
+      "title": "Coffee",
+      "subtitle": "80% arabica blend, roasted in Milan"
+     },
+     "fr": {
+      "title": "Cafés",
+      "subtitle": "Mélange 80 % arabica, torréfié à Milan"
+     },
+     "es": {
+      "title": "Cafetería",
+      "subtitle": "Mezcla 80% arábica, tostada en Milán"
+     }
+    }
+   },
+   {
+    "id": "banco",
+    "title": "Dal banco",
+    "subtitle": "Brioche sfornate ogni mattina",
+    "items": [
+     {
+      "id": "b1",
+      "name": "Brioche vuota",
+      "description": "Burro e lievito madre",
+      "price": 1.3,
+      "allergens": [
+       "glutine",
+       "latte",
+       "uova"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Plain brioche",
+        "description": "Butter and sourdough"
+       },
+       "fr": {
+        "name": "Brioche nature",
+        "description": "Beurre et levain"
+       },
+       "es": {
+        "name": "Brioche sola",
+        "description": "Mantequilla y masa madre"
+       }
+      }
+     },
+     {
+      "id": "b2",
+      "name": "Toast",
+      "description": "Prosciutto cotto e fontina",
+      "price": 4.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Toastie",
+        "description": "Ham and fontina"
+       },
+       "fr": {
+        "name": "Croque",
+        "description": "Jambon et fontina"
+       },
+       "es": {
+        "name": "Sándwich tostado",
+        "description": "Jamón cocido y fontina"
+       }
+      }
+     },
+     {
+      "id": "b3",
+      "name": "Spremuta",
+      "description": "Arance di Sicilia",
+      "price": 4,
+      "allergens": [],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fresh orange juice",
+        "description": "Sicilian oranges"
+       },
+       "fr": {
+        "name": "Jus d’orange pressé",
+        "description": "Oranges de Sicile"
+       },
+       "es": {
+        "name": "Zumo natural",
+        "description": "Naranjas de Sicilia"
+       }
+      }
+     }
+    ],
+    "from": 7,
+    "to": 12,
+    "i18n": {
+     "en": {
+      "title": "From the counter",
+      "subtitle": "Pastries baked every morning"
+     },
+     "fr": {
+      "title": "Au comptoir",
+      "subtitle": "Viennoiseries cuites chaque matin"
+     },
+     "es": {
+      "title": "Del mostrador",
+      "subtitle": "Bollería recién horneada cada mañana"
+     }
+    }
+   },
+   {
+    "id": "aperitivo",
+    "title": "Aperitivo",
+    "subtitle": "Con stuzzichini, dalle 18",
+    "items": [
+     {
+      "id": "a1",
+      "name": "Negroni sbagliato",
+      "description": "Campari, vermouth rosso, spumante",
+      "price": 9,
+      "allergens": [
+       "solfiti"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Negroni sbagliato",
+        "description": "Campari, red vermouth, sparkling wine"
+       },
+       "fr": {
+        "name": "Negroni sbagliato",
+        "description": "Campari, vermouth rouge, mousseux"
+       },
+       "es": {
+        "name": "Negroni sbagliato",
+        "description": "Campari, vermut rojo, espumoso"
+       }
+      }
+     },
+     {
+      "id": "a2",
+      "name": "Spritz",
+      "description": "Aperitivo, prosecco, soda",
+      "price": 8,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Spritz",
+        "description": "Aperitivo, prosecco, soda"
+       },
+       "fr": {
+        "name": "Spritz",
+        "description": "Apéritif, prosecco, soda"
+       },
+       "es": {
+        "name": "Spritz",
+        "description": "Aperitivo, prosecco, soda"
+       }
+      }
+     },
+     {
+      "id": "a3",
+      "name": "Analcolico al bergamotto",
+      "description": "Bergamotto, tonica, rosmarino",
+      "price": 6,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Bergamot soft drink",
+        "description": "Bergamot, tonic, rosemary"
+       },
+       "fr": {
+        "name": "Sans alcool à la bergamote",
+        "description": "Bergamote, tonic, romarin"
+       },
+       "es": {
+        "name": "Sin alcohol de bergamota",
+        "description": "Bergamota, tónica, romero"
+       }
+      }
+     }
+    ],
+    "from": 18,
+    "to": 21,
+    "i18n": {
+     "en": {
+      "title": "Aperitivo",
+      "subtitle": "With nibbles, from 6 pm"
+     },
+     "fr": {
+      "title": "Apéritif",
+      "subtitle": "Avec amuse-bouches, dès 18h"
+     },
+     "es": {
+      "title": "Aperitivo",
+      "subtitle": "Con picoteo, desde las 18"
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}
