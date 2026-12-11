@@ -139,7 +139,7 @@ function dish(it, i, sid, ctx) {
     </div>
     ${desc.html ? `<p class="dish-d"${desc.original ? ` lang="${base}"` : ''}>${desc.html}</p>` : ''}
     ${tags || alList ? `<div class="dish-meta">${tags}${alList}</div>` : ''}
-    ${so ? '' : `<button type="button" class="dish-add" aria-pressed="false" aria-label="${esc(t.add)}: ${esc(name.text)}">${UI_ICONS.plus}${UI_ICONS.check}</button>`}
+    ${so ? '' : `<button type="button" class="dish-add" aria-pressed="false" aria-label="${esc(t.add)}: ${esc(name.text)}">${UI_ICONS.heart}${UI_ICONS.heartFill}</button>`}
   </article>
 </li>`;
   return { html, q };

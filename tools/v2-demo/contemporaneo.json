@@ -1,0 +1,278 @@
+{
+ "slug": "aura",
+ "name": "Aura",
+ "city": "Bologna",
+ "lang": "it",
+ "info": {
+  "kicker": "Cucina contemporanea",
+  "tagline": "Tre stagioni nell’orto, una sola cucina.",
+  "hours": "Mer–Dom 19:30–23",
+  "address": "Via Santo Stefano 31",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Contemporary cuisine",
+    "tagline": "Three seasons in the garden, one kitchen.",
+    "hours": "Wed–Sun 7:30–11 pm"
+   },
+   "fr": {
+    "kicker": "Cuisine contemporaine",
+    "tagline": "Trois saisons au potager, une seule cuisine.",
+    "hours": "Mer–dim 19h30–23h"
+   },
+   "es": {
+    "kicker": "Cocina contemporánea",
+    "tagline": "Tres estaciones en el huerto, una sola cocina.",
+    "hours": "Mié–dom 19:30–23 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "orto",
+    "title": "Orto",
+    "subtitle": "Verdure di Casalecchio",
+    "items": [
+     {
+      "id": "o1",
+      "name": "Barbabietola",
+      "description": "Cotta nel sale, kefir, nocciole",
+      "price": 14,
+      "allergens": [
+       "latte",
+       "frutta"
+      ],
+      "diet": "veg",
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Beetroot",
+        "description": "Salt-baked, kefir, hazelnuts"
+       },
+       "fr": {
+        "name": "Betterave",
+        "description": "Cuite en croûte de sel, kéfir, noisettes"
+       },
+       "es": {
+        "name": "Remolacha",
+        "description": "A la sal, kéfir, avellanas"
+       }
+      }
+     },
+     {
+      "id": "o2",
+      "name": "Sedano rapa",
+      "description": "Arrosto, burro nocciola, tartufo nero",
+      "price": 18,
+      "allergens": [
+       "latte",
+       "sedano"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Celeriac",
+        "description": "Roasted, brown butter, black truffle"
+       },
+       "fr": {
+        "name": "Céleri-rave",
+        "description": "Rôti, beurre noisette, truffe noire"
+       },
+       "es": {
+        "name": "Apionabo",
+        "description": "Asado, mantequilla tostada, trufa negra"
+       }
+      }
+     },
+     {
+      "id": "o3",
+      "name": "Cavolo nero",
+      "description": "Crudo e fermentato, olio al fumo",
+      "price": 12,
+      "allergens": [],
+      "diet": "vegan",
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Black kale",
+        "description": "Raw and fermented, smoked oil"
+       },
+       "fr": {
+        "name": "Chou noir",
+        "description": "Cru et fermenté, huile fumée"
+       },
+       "es": {
+        "name": "Col negra",
+        "description": "Cruda y fermentada, aceite ahumado"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Garden",
+      "subtitle": "Vegetables from Casalecchio"
+     },
+     "fr": {
+      "title": "Potager",
+      "subtitle": "Légumes de Casalecchio"
+     },
+     "es": {
+      "title": "Huerto",
+      "subtitle": "Verduras de Casalecchio"
+     }
+    }
+   },
+   {
+    "id": "pasta",
+    "title": "Pasta",
+    "subtitle": "Tirata a mano ogni mattina",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Tortelli di zucca",
+      "description": "Burro, salvia, amaretto",
+      "price": 16,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Pumpkin tortelli",
+        "description": "Butter, sage, amaretto biscuit"
+       },
+       "fr": {
+        "name": "Tortelli à la courge",
+        "description": "Beurre, sauge, amaretto"
+       },
+       "es": {
+        "name": "Tortelli de calabaza",
+        "description": "Mantequilla, salvia, amaretto"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Tagliolini",
+      "description": "Ragù bianco di cortile, limone",
+      "price": 18,
+      "allergens": [
+       "glutine",
+       "uova",
+       "sedano"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tagliolini",
+        "description": "White poultry ragù, lemon"
+       },
+       "fr": {
+        "name": "Tagliolini",
+        "description": "Ragoût blanc de volaille, citron"
+       },
+       "es": {
+        "name": "Tagliolini",
+        "description": "Ragú blanco de corral, limón"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Pasta",
+      "subtitle": "Rolled by hand every morning"
+     },
+     "fr": {
+      "title": "Pâtes",
+      "subtitle": "Abaissées à la main chaque matin"
+     },
+     "es": {
+      "title": "Pasta",
+      "subtitle": "Estirada a mano cada mañana"
+     }
+    }
+   },
+   {
+    "id": "fuoco",
+    "title": "Fuoco",
+    "subtitle": "Carne e pesce",
+    "items": [
+     {
+      "id": "f1",
+      "name": "Piccione",
+      "description": "Rapa, mirtilli, jus al ginepro",
+      "price": 28,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pigeon",
+        "description": "Turnip, blueberries, juniper jus"
+       },
+       "fr": {
+        "name": "Pigeon",
+        "description": "Navet, myrtilles, jus au genièvre"
+       },
+       "es": {
+        "name": "Pichón",
+        "description": "Nabo, arándanos, jugo de enebro"
+       }
+      }
+     },
+     {
+      "id": "f2",
+      "name": "Rombo",
+      "description": "Cavolfiore, capperi, burro al vino",
+      "price": 26,
+      "allergens": [
+       "pesce",
+       "latte",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Turbot",
+        "description": "Cauliflower, capers, wine butter"
+       },
+       "fr": {
+        "name": "Turbot",
+        "description": "Chou-fleur, câpres, beurre au vin"
+       },
+       "es": {
+        "name": "Rodaballo",
+        "description": "Coliflor, alcaparras, mantequilla al vino"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Fire",
+      "subtitle": "Meat and fish"
+     },
+     "fr": {
+      "title": "Feu",
+      "subtitle": "Viande et poisson"
+     },
+     "es": {
+      "title": "Fuego",
+      "subtitle": "Carne y pescado"
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

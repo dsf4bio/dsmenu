@@ -1,0 +1,302 @@
+{
+ "slug": "zucchero-velo",
+ "name": "Zucchero Velo",
+ "city": "Torino",
+ "lang": "it",
+ "info": {
+  "kicker": "Caffè storico dal 1903",
+  "tagline": "Cioccolata in tazza, specchi dorati e torte di casa.",
+  "hours": "Tutti i giorni 8–20",
+  "address": "Piazza Carignano 4",
+  "phone": "+39 000 000 0000",
+  "website": "https://example.com",
+  "instagram": "https://instagram.com/example",
+  "i18n": {
+   "en": {
+    "kicker": "Historic café since 1903",
+    "tagline": "Hot chocolate, gilded mirrors and home-made cakes.",
+    "hours": "Every day 8 am–8 pm"
+   },
+   "fr": {
+    "kicker": "Café historique depuis 1903",
+    "tagline": "Chocolat chaud, miroirs dorés et gâteaux maison.",
+    "hours": "Tous les jours 8h–20h"
+   },
+   "es": {
+    "kicker": "Café histórico desde 1903",
+    "tagline": "Chocolate a la taza, espejos dorados y tartas caseras.",
+    "hours": "Todos los días 8–20 h"
+   }
+  }
+ },
+ "data": {
+  "sections": [
+   {
+    "id": "tazza",
+    "title": "In tazza",
+    "subtitle": "La specialità del caffè",
+    "items": [
+     {
+      "id": "t1",
+      "name": "Bicerin",
+      "description": "Caffè, cioccolato e crema di latte",
+      "price": 6,
+      "allergens": [
+       "latte"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Bicerin",
+        "description": "Coffee, chocolate and cream"
+       },
+       "fr": {
+        "name": "Bicerin",
+        "description": "Café, chocolat et crème de lait"
+       },
+       "es": {
+        "name": "Bicerin",
+        "description": "Café, chocolate y crema de leche"
+       }
+      }
+     },
+     {
+      "id": "t2",
+      "name": "Cioccolata calda",
+      "description": "Fondente 70%, panna a parte",
+      "price": 5.5,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Hot chocolate",
+        "description": "70% dark, cream on the side"
+       },
+       "fr": {
+        "name": "Chocolat chaud",
+        "description": "Noir 70 %, chantilly à part"
+       },
+       "es": {
+        "name": "Chocolate caliente",
+        "description": "Negro 70%, nata aparte"
+       }
+      }
+     },
+     {
+      "id": "t3",
+      "name": "Tè del pomeriggio",
+      "description": "Miscela della casa, limone o latte",
+      "price": 4.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Afternoon tea",
+        "description": "House blend, lemon or milk"
+       },
+       "fr": {
+        "name": "Thé de l’après-midi",
+        "description": "Mélange maison, citron ou lait"
+       },
+       "es": {
+        "name": "Té de la tarde",
+        "description": "Mezcla de la casa, limón o leche"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "In the cup",
+      "subtitle": "The café’s speciality"
+     },
+     "fr": {
+      "title": "En tasse",
+      "subtitle": "La spécialité du café"
+     },
+     "es": {
+      "title": "En taza",
+      "subtitle": "La especialidad del café"
+     }
+    }
+   },
+   {
+    "id": "torte",
+    "title": "Torte",
+    "subtitle": "Una fetta",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Torta gianduia",
+      "description": "Nocciole del Piemonte e cacao",
+      "price": 5.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "diet": "veg",
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Gianduia cake",
+        "description": "Piedmont hazelnuts and cocoa"
+       },
+       "fr": {
+        "name": "Gâteau gianduja",
+        "description": "Noisettes du Piémont et cacao"
+       },
+       "es": {
+        "name": "Tarta gianduia",
+        "description": "Avellanas del Piamonte y cacao"
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Sacher",
+      "description": "Albicocca e glassa al cioccolato",
+      "price": 5.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Sacher",
+        "description": "Apricot and chocolate glaze"
+       },
+       "fr": {
+        "name": "Sacher",
+        "description": "Abricot et glaçage au chocolat"
+       },
+       "es": {
+        "name": "Sacher",
+        "description": "Albaricoque y glaseado de chocolate"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Bonet",
+      "description": "Amaretti, cacao, caramello",
+      "price": 5,
+      "allergens": [
+       "uova",
+       "latte",
+       "frutta",
+       "glutine"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Bonet",
+        "description": "Amaretti, cocoa, caramel"
+       },
+       "fr": {
+        "name": "Bonet",
+        "description": "Amaretti, cacao, caramel"
+       },
+       "es": {
+        "name": "Bonet",
+        "description": "Amaretti, cacao, caramelo"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Cakes",
+      "subtitle": "A slice"
+     },
+     "fr": {
+      "title": "Gâteaux",
+      "subtitle": "Une part"
+     },
+     "es": {
+      "title": "Tartas",
+      "subtitle": "Una porción"
+     }
+    }
+   },
+   {
+    "id": "salato",
+    "title": "Salato",
+    "subtitle": "Fino alle 15",
+    "items": [
+     {
+      "id": "s1",
+      "name": "Tramezzino",
+      "description": "Tonno, uovo e capperi",
+      "price": 4,
+      "allergens": [
+       "glutine",
+       "pesce",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tramezzino",
+        "description": "Tuna, egg and capers"
+       },
+       "fr": {
+        "name": "Tramezzino",
+        "description": "Thon, œuf et câpres"
+       },
+       "es": {
+        "name": "Tramezzino",
+        "description": "Atún, huevo y alcaparras"
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Vitello tonnato",
+      "description": "Salsa tonnata alla piemontese",
+      "price": 12,
+      "allergens": [
+       "pesce",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Vitello tonnato",
+        "description": "Piedmont-style tuna sauce"
+       },
+       "fr": {
+        "name": "Vitello tonnato",
+        "description": "Sauce au thon à la piémontaise"
+       },
+       "es": {
+        "name": "Vitello tonnato",
+        "description": "Salsa de atún al estilo piamontés"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Savoury",
+      "subtitle": "Until 3 pm"
+     },
+     "fr": {
+      "title": "Salé",
+      "subtitle": "Jusqu’à 15h"
+     },
+     "es": {
+      "title": "Salado",
+      "subtitle": "Hasta las 15"
+     }
+    }
+   }
+  ],
+  "extras": {}
+ }
+}

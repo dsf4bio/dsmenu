@@ -118,3 +118,13 @@ abbr[title]{text-decoration:none}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.bar,.picks-bar,.lang-hint,.dish-add,dialog,.skip,.langs{display:none!important}.dish{break-inside:avoid}}
+
+/* ---------- cuore «mi piace» sui piatti: uguale in tutti i modelli ----------
+   (classe ripetuta: vale sopra gli stili dei singoli modelli) */
+.dish-add.dish-add.dish-add{background:none;border:0;box-shadow:none;border-radius:50%;color:var(--ink-2);transform:none}
+.dish-add.dish-add.dish-add::before,.dish-add.dish-add.dish-add::after{content:none;display:none}
+.dish-add.dish-add.dish-add svg{position:static;width:24px;height:24px;stroke-width:1.8}
+.dish-add.dish-add.dish-add:hover{color:#e0245e}
+.dish-add.dish-add.dish-add[aria-pressed=true]{color:#e0245e}
+@media (prefers-reduced-motion:no-preference){.dish-add[aria-pressed=true] svg+svg{animation:like .4s cubic-bezier(.2,1.6,.4,1)}}
+@keyframes like{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}

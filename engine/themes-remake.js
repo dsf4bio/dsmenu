@@ -1,4 +1,5 @@
-// Generato da tools/v2-remake/genera.py: i 21 modelli storici rifatti sul motore v2.
+// Generato da tools/v2-remake/genera.py: 13 dei 21 modelli storici rifatti sul motore v2
+// (gli altri 8 sono in engine/themes.js, da tools/v2-nuovi/genera.py).
 // Stessi codici di sempre (mdc-001 … mdc-021): i menu esistenti cambiano solo d'aspetto.
 export const REMAKE_THEMES = {
   "mdc-001": {
@@ -49,23 +50,6 @@ export const REMAKE_THEMES = {
     "demo": "bistrot",
     "venue": {
       "name": "Verde & Arancio",
-      "city": "Torino"
-    }
-  },
-  "mdc-004": {
-    "label": "Bistrot Urbano",
-    "family": "bar e caffetteria con gli orari",
-    "css": "r-bistrot-urbano.css",
-    "fonts": [
-      "/assets/fonts/spacegrotesk-a57c9413.woff2"
-    ],
-    "color": "#16171b",
-    "bg": "#16171b",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "bistrot",
-    "venue": {
-      "name": "Bistrot Urbano",
       "city": "Torino"
     }
   },
@@ -222,23 +206,6 @@ export const REMAKE_THEMES = {
       "city": "Bologna"
     }
   },
-  "mdc-014": {
-    "label": "Fuoco & Brace",
-    "family": "pizzeria e griglia",
-    "css": "r-fuoco-brace.css",
-    "fonts": [
-      "/assets/fonts/fraunces-63f1654d.woff2"
-    ],
-    "color": "#120d0a",
-    "bg": "#120d0a",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "pizzeria",
-    "venue": {
-      "name": "Fuoco & Brace",
-      "city": "Firenze"
-    }
-  },
   "mdc-015": {
     "label": "Sakura Neon",
     "family": "sushi con le luci al neon",
@@ -253,108 +220,6 @@ export const REMAKE_THEMES = {
     "demo": "sushi",
     "venue": {
       "name": "Sakura Neon",
-      "city": "Milano"
-    }
-  },
-  "mdc-016": {
-    "label": "Aura",
-    "family": "ristorante moderno",
-    "css": "r-aura.css",
-    "fonts": [
-      "/assets/fonts/fraunces-63f1654d.woff2"
-    ],
-    "color": "#ecdfc8",
-    "bg": "#ecdfc8",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "ristorante",
-    "venue": {
-      "name": "Aura",
-      "city": "Bologna"
-    }
-  },
-  "mdc-017": {
-    "label": "Il Focolare",
-    "family": "trattoria rustica",
-    "css": "r-il-focolare.css",
-    "fonts": [
-      "/assets/fonts/lora-6e1ec539.woff2"
-    ],
-    "color": "#f6ecd6",
-    "bg": "#f6ecd6",
-    "index": "num",
-    "allergens": "text",
-    "demo": "osteria",
-    "venue": {
-      "name": "Il Focolare",
-      "city": "Arezzo"
-    }
-  },
-  "mdc-018": {
-    "label": "Vesuvio",
-    "family": "pizzeria napoletana, tovaglia a quadri",
-    "css": "r-vesuvio.css",
-    "fonts": [
-      "/assets/fonts/bowlbyone-8fce5fc7.woff2"
-    ],
-    "color": "#fff4e0",
-    "bg": "#fff4e0",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "pizzeria",
-    "venue": {
-      "name": "Vesuvio",
-      "city": "Napoli"
-    }
-  },
-  "mdc-019": {
-    "label": "La Piadaia",
-    "family": "piadineria con le carte",
-    "css": "r-la-piadaia.css",
-    "fonts": [
-      "/assets/fonts/fredoka-849e3a33.woff2"
-    ],
-    "color": "#fbf3e3",
-    "bg": "#fbf3e3",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "piadina",
-    "venue": {
-      "name": "La Piadaia",
-      "city": "Cesena"
-    }
-  },
-  "mdc-020": {
-    "label": "Zucchero Velo",
-    "family": "bar pasticceria",
-    "css": "r-zucchero-velo.css",
-    "fonts": [
-      "/assets/fonts/dmserifdisplay-f5a25084.woff2"
-    ],
-    "color": "#fff8f0",
-    "bg": "#fff8f0",
-    "index": "none",
-    "allergens": "icons",
-    "demo": "pasticceria",
-    "venue": {
-      "name": "Zucchero Velo",
-      "city": "Torino"
-    }
-  },
-  "mdc-021": {
-    "label": "The Copper Fox",
-    "family": "pub con insegna al neon",
-    "css": "r-copper-fox.css",
-    "fonts": [
-      "/assets/fonts/bigshouldersdisplay-48e1b4bf.woff2"
-    ],
-    "color": "#14100c",
-    "bg": "#14100c",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "pub",
-    "venue": {
-      "name": "The Copper Fox",
       "city": "Milano"
     }
   }

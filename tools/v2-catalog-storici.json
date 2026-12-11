@@ -171,58 +171,58 @@
   }
  },
  "mdc-004": {
-  "group": "bistrot",
+  "group": "bar",
   "emoji": "☕",
-  "bg": "linear-gradient(160deg,#16171b,#272830 60%,#f2b134)",
+  "bg": "linear-gradient(160deg,#f6f5f0,#e9e7df 55%,#d0021b)",
   "qr": [
-   "#23262b",
-   "#e07a3f"
+   "#111111",
+   "#d0021b"
   ],
   "short": {
-   "it": "bar e caffetteria, orari, menu in 4 lingue",
-   "en": "café and bar, opening times, menu in 4 languages",
-   "es": "bar y cafetería, horarios, menú en 4 idiomas",
-   "pt": "café e bar, horários, menu em 4 línguas",
-   "de": "Café und Bar, Uhrzeiten, Karte in 4 Sprachen",
-   "fr": "bar et café, horaires, menu en 4 langues"
+   "it": "bar e caffetteria, segnaletica della metro, menu in 4 lingue",
+   "en": "café and coffee bar, metro signage, menu in 4 languages",
+   "es": "bar y cafetería, señalética de metro, menú en 4 idiomas",
+   "pt": "café, sinalética do metro, menu em 4 línguas",
+   "de": "Café-Bar, U-Bahn-Beschilderung, Karte in 4 Sprachen",
+   "fr": "bar et café, signalétique de métro, menu en 4 langues"
   },
   "desc": {
-   "it": "Bar e caffetteria in stile urbano: fondo antracite, senape, e le sezioni con gli orari che si accendono quando sono in servizio.",
-   "en": "Urban café and bar: charcoal background, mustard, and sections with times that light up while they are being served.",
-   "es": "Bar y cafetería urbano: fondo antracita, mostaza y secciones con horario que se encienden cuando están en servicio.",
-   "pt": "Café e bar urbano: fundo antracite, mostarda e secções com horário que se acendem quando estão em serviço.",
-   "de": "Urbanes Café: anthrazitfarbener Grund, Senfgelb und Bereiche mit Uhrzeiten, die aufleuchten, solange sie serviert werden.",
-   "fr": "Bar et café urbain : fond anthracite, moutarde, et rubriques avec horaires qui s’allument quand elles sont servies."
+   "it": "Bar e caffetteria come la metropolitana di Milano: linea rossa, fermate per ogni piatto e prezzi in carattere da tabellone.",
+   "en": "Café and coffee bar styled like the Milan metro: a red line, a stop for every item and prices in timetable type.",
+   "es": "Bar y cafetería como el metro de Milán: línea roja, una parada por producto y precios en letra de panel de horarios.",
+   "pt": "Café como o metro de Milão: linha vermelha, uma paragem por produto e preços em letra de painel de horários.",
+   "de": "Café-Bar im Stil der Mailänder U-Bahn: rote Linie, eine Haltestelle pro Produkt und Preise in Fahrplanschrift.",
+   "fr": "Bar et café façon métro de Milan : ligne rouge, un arrêt par produit et prix en caractères de tableau d’affichage."
   },
   "tags": {
    "it": [
     "Bar",
-    "Orari",
+    "Metro",
     "4 lingue"
    ],
    "en": [
     "Café",
-    "Opening times",
+    "Metro",
     "4 languages"
    ],
    "es": [
-    "Bar",
-    "Horarios",
+    "Cafetería",
+    "Metro",
     "4 idiomas"
    ],
    "pt": [
     "Café",
-    "Horários",
+    "Metro",
     "4 línguas"
    ],
    "de": [
     "Café",
-    "Uhrzeiten",
+    "U-Bahn",
     "4 Sprachen"
    ],
    "fr": [
-    "Bar",
-    "Horaires",
+    "Café",
+    "Métro",
     "4 langues"
    ]
   }
@@ -741,58 +741,58 @@
   }
  },
  "mdc-014": {
-  "group": "pizzeria",
-  "emoji": "🔥",
-  "bg": "linear-gradient(160deg,#120d0a,#3a1a0c 55%,#ff6a2b)",
+  "group": "ristorante",
+  "emoji": "🥩",
+  "bg": "radial-gradient(70% 70% at 50% 100%,#e2552a,#171311 70%)",
   "qr": [
-   "#1a1310",
-   "#f26b1d"
+   "#171311",
+   "#e2552a"
   ],
   "short": {
-   "it": "pizzeria e griglia, menu in 4 lingue",
-   "en": "pizzeria and grill, menu in 4 languages",
-   "es": "pizzería y parrilla, menú en 4 idiomas",
-   "pt": "pizzaria e grelha, menu em 4 línguas",
-   "de": "Pizzeria und Grill, Karte in 4 Sprachen",
-   "fr": "pizzeria et grill, menu en 4 langues"
+   "it": "carne alla brace, cartellini da macelleria, menu in 4 lingue",
+   "en": "grill house, butcher tags, menu in 4 languages",
+   "es": "carne a la brasa, etiquetas de carnicería, menú en 4 idiomas",
+   "pt": "carne grelhada, etiquetas de talho, menu em 4 línguas",
+   "de": "Grillrestaurant, Metzgeretiketten, Karte in 4 Sprachen",
+   "fr": "grillades, étiquettes de boucherie, menu en 4 langues"
   },
   "desc": {
-   "it": "Pizzeria e griglia: fondo scuro acceso dalle braci, serif caldo e la “&” del nome in corsivo infuocato.",
-   "en": "Pizzeria and grill: dark background lit by embers, warm serif and the “&” of the name in fiery italics.",
-   "es": "Pizzería y parrilla: fondo oscuro encendido por las brasas, serifa cálida y el “&” del nombre en cursiva ardiente.",
-   "pt": "Pizzaria e grelha: fundo escuro aceso pelas brasas, serifa quente e o “&” do nome em itálico ardente.",
-   "de": "Pizzeria und Grill: dunkler Grund, von Glut erhellt, warme Serifen und das „&“ im Namen in feuriger Kursive.",
-   "fr": "Pizzeria et grill : fond sombre éclairé par les braises, empattements chaleureux et le « & » du nom en italique ardent."
+   "it": "Carne alla brace: fondo carbone acceso dalle braci e ogni taglio su un cartellino di carta da macelleria, col prezzo timbrato.",
+   "en": "Grill house: charcoal background lit by embers and every cut on a butcher-paper tag, with a stamped price.",
+   "es": "Carne a la brasa: fondo carbón encendido por las brasas y cada corte en una etiqueta de papel de carnicería, con el precio sellado.",
+   "pt": "Carne grelhada: fundo carvão aceso pelas brasas e cada corte numa etiqueta de papel de talho, com o preço carimbado.",
+   "de": "Grillrestaurant: kohlschwarzer Grund mit Glut und jedes Stück auf einem Metzgeretikett, mit gestempeltem Preis.",
+   "fr": "Grillades : fond charbon allumé par les braises et chaque pièce sur une étiquette en papier de boucher, prix tamponné."
   },
   "tags": {
    "it": [
-    "Pizzeria",
-    "Griglia",
+    "Brace",
+    "Steakhouse",
     "4 lingue"
    ],
    "en": [
-    "Pizzeria",
     "Grill",
+    "Steakhouse",
     "4 languages"
    ],
    "es": [
-    "Pizzería",
-    "Parrilla",
+    "Brasa",
+    "Steakhouse",
     "4 idiomas"
    ],
    "pt": [
-    "Pizzaria",
     "Grelha",
+    "Steakhouse",
     "4 línguas"
    ],
    "de": [
-    "Pizzeria",
     "Grill",
+    "Steakhouse",
     "4 Sprachen"
    ],
    "fr": [
-    "Pizzeria",
-    "Grill",
+    "Braise",
+    "Steakhouse",
     "4 langues"
    ]
   }
@@ -856,114 +856,114 @@
  },
  "mdc-016": {
   "group": "ristorante",
-  "emoji": "🍝",
-  "bg": "radial-gradient(60% 60% at 70% 30%,#f8eba9,#5b6a2b 55%,#ecdfc8)",
+  "emoji": "🌿",
+  "bg": "linear-gradient(160deg,#dfe5d2,#ecc9b2 55%,#e8dcc0)",
   "qr": [
-   "#424e1d",
-   "#9c7b34"
+   "#1c1c1a",
+   "#3f5a3a"
   ],
   "short": {
-   "it": "ristorante moderno, menu in 4 lingue",
-   "en": "modern restaurant, menu in 4 languages",
-   "es": "restaurante moderno, menú en 4 idiomas",
-   "pt": "restaurante moderno, menu em 4 línguas",
-   "de": "modernes Restaurant, Karte in 4 Sprachen",
-   "fr": "restaurant moderne, menu en 4 langues"
+   "it": "cucina contemporanea, blocchi di colore, menu in 4 lingue",
+   "en": "contemporary cuisine, colour blocks, menu in 4 languages",
+   "es": "cocina contemporánea, bloques de color, menú en 4 idiomas",
+   "pt": "cozinha contemporânea, blocos de cor, menu em 4 línguas",
+   "de": "zeitgenössische Küche, Farbflächen, Karte in 4 Sprachen",
+   "fr": "cuisine contemporaine, aplats de couleur, menu en 4 langues"
   },
   "desc": {
-   "it": "Ristorante moderno: verde oliva e crema, schede morbide e nomi dei piatti in un serif ampio.",
-   "en": "Modern restaurant: olive green and cream, soft cards and dish names in a generous serif.",
-   "es": "Restaurante moderno: verde oliva y crema, fichas suaves y nombres de los platos en una serif amplia.",
-   "pt": "Restaurante moderno: verde-oliva e creme, cartões suaves e nomes dos pratos numa serifa ampla.",
-   "de": "Modernes Restaurant: Olivgrün und Creme, weiche Karten und Gerichte in einer großzügigen Serifenschrift.",
-   "fr": "Restaurant moderne : vert olive et crème, fiches douces et noms des plats dans un serif généreux."
+   "it": "Cucina contemporanea: ogni sezione è un blocco di colore a tutta pagina, numeri giganti al tratto e il nome in minuscolo.",
+   "en": "Contemporary cuisine: every section is a full-width colour block, with giant outline numbers and the name in lowercase.",
+   "es": "Cocina contemporánea: cada sección es un bloque de color a toda página, con números gigantes de contorno y el nombre en minúscula.",
+   "pt": "Cozinha contemporânea: cada secção é um bloco de cor a toda a largura, com números gigantes em contorno e o nome em minúsculas.",
+   "de": "Zeitgenössische Küche: jeder Bereich eine Farbfläche über die ganze Breite, riesige Konturziffern und der Name in Kleinbuchstaben.",
+   "fr": "Cuisine contemporaine : chaque section est un aplat de couleur pleine largeur, avec des chiffres géants au trait et le nom en minuscules."
   },
   "tags": {
    "it": [
     "Ristorante",
-    "Schede morbide",
+    "Blocchi di colore",
     "4 lingue"
    ],
    "en": [
     "Restaurant",
-    "Soft cards",
+    "Colour blocks",
     "4 languages"
    ],
    "es": [
     "Restaurante",
-    "Fichas suaves",
+    "Bloques de color",
     "4 idiomas"
    ],
    "pt": [
     "Restaurante",
-    "Cartões suaves",
+    "Blocos de cor",
     "4 línguas"
    ],
    "de": [
     "Restaurant",
-    "Weiche Karten",
+    "Farbflächen",
     "4 Sprachen"
    ],
    "fr": [
     "Restaurant",
-    "Fiches douces",
+    "Aplats de couleur",
     "4 langues"
    ]
   }
  },
  "mdc-017": {
   "group": "ristorante",
-  "emoji": "🔥",
-  "bg": "linear-gradient(160deg,#7a4c2c,#f6ecd6)",
+  "emoji": "📒",
+  "bg": "repeating-linear-gradient(180deg,#fdfaf0 0 14px,#dbe5f2 14px 15px)",
   "qr": [
-   "#5a3720",
-   "#a8322a"
+   "#1f2a44",
+   "#b3261e"
   ],
   "short": {
-   "it": "trattoria rustica, menu in 4 lingue",
-   "en": "rustic trattoria, menu in 4 languages",
-   "es": "trattoria rústica, menú en 4 idiomas",
-   "pt": "trattoria rústica, menu em 4 línguas",
-   "de": "rustikale Trattoria, Karte in 4 Sprachen",
-   "fr": "trattoria rustique, menu en 4 langues"
+   "it": "trattoria di famiglia, quaderno a righe, menu in 4 lingue",
+   "en": "family trattoria, ruled notebook, menu in 4 languages",
+   "es": "trattoria familiar, cuaderno de rayas, menú en 4 idiomas",
+   "pt": "trattoria familiar, caderno pautado, menu em 4 línguas",
+   "de": "Familien-Trattoria, liniertes Heft, Karte in 4 Sprachen",
+   "fr": "trattoria familiale, cahier ligné, menu en 4 langues"
   },
   "desc": {
-   "it": "Trattoria rustica: insegna di legno con il nome dipinto, carta color paglia e prezzi in grassetto.",
-   "en": "Rustic trattoria: wooden sign with the painted name, straw-coloured paper and bold prices.",
-   "es": "Trattoria rústica: letrero de madera con el nombre pintado, papel color paja y precios en negrita.",
-   "pt": "Trattoria rústica: tabuleta de madeira com o nome pintado, papel cor de palha e preços a negrito.",
-   "de": "Rustikale Trattoria: Holzschild mit gemaltem Namen, strohfarbenes Papier und fette Preise.",
-   "fr": "Trattoria rustique : enseigne en bois au nom peint, papier couleur paille et prix en gras."
+   "it": "Trattoria di famiglia: il quaderno delle ricette della nonna, a righe con il margine rosso, piatti scritti a mano e prezzi in rosso.",
+   "en": "Family trattoria: grandma’s recipe notebook, ruled with a red margin, dishes handwritten and prices in red.",
+   "es": "Trattoria familiar: el cuaderno de recetas de la abuela, de rayas con margen rojo, platos escritos a mano y precios en rojo.",
+   "pt": "Trattoria familiar: o caderno de receitas da avó, pautado com margem vermelha, pratos escritos à mão e preços a vermelho.",
+   "de": "Familien-Trattoria: Omas Rezeptheft, liniert mit rotem Rand, Gerichte handgeschrieben und Preise in Rot.",
+   "fr": "Trattoria familiale : le cahier de recettes de mamie, ligné avec la marge rouge, plats écrits à la main et prix en rouge."
   },
   "tags": {
    "it": [
     "Trattoria",
-    "Insegna di legno",
+    "Scritto a mano",
     "4 lingue"
    ],
    "en": [
     "Trattoria",
-    "Wooden sign",
+    "Handwritten",
     "4 languages"
    ],
    "es": [
     "Trattoria",
-    "Letrero de madera",
+    "Escrito a mano",
     "4 idiomas"
    ],
    "pt": [
     "Trattoria",
-    "Tabuleta de madeira",
+    "Escrito à mão",
     "4 línguas"
    ],
    "de": [
     "Trattoria",
-    "Holzschild",
+    "Handgeschrieben",
     "4 Sprachen"
    ],
    "fr": [
     "Trattoria",
-    "Enseigne en bois",
+    "Écrit à la main",
     "4 langues"
    ]
   }
@@ -971,227 +971,227 @@
  "mdc-018": {
   "group": "pizzeria",
   "emoji": "🍕",
-  "bg": "linear-gradient(160deg,#c8221a,#fff4e0 60%,#2f8a2f)",
+  "bg": "linear-gradient(160deg,#f2ecdf,#f2b441 55%,#1b2a5e)",
   "qr": [
-   "#a91a14",
-   "#2f8a2f"
+   "#1b2a5e",
+   "#c8202f"
   ],
   "short": {
-   "it": "pizzeria, tovaglia a quadri, menu in 4 lingue",
-   "en": "pizzeria, checked tablecloth, menu in 4 languages",
-   "es": "pizzería, mantel de cuadros, menú en 4 idiomas",
-   "pt": "pizzaria, toalha aos quadrados, menu em 4 línguas",
-   "de": "Pizzeria, karierte Tischdecke, Karte in 4 Sprachen",
-   "fr": "pizzeria, nappe à carreaux, menu en 4 langues"
+   "it": "pizza fritta, cartolina di Napoli, menu in 4 lingue",
+   "en": "fried pizza, Naples postcard, menu in 4 languages",
+   "es": "pizza frita, postal de Nápoles, menú en 4 idiomas",
+   "pt": "pizza frita, postal de Nápoles, menu em 4 línguas",
+   "de": "frittierte Pizza, Neapel-Postkarte, Karte in 4 Sprachen",
+   "fr": "pizza frite, carte postale de Naples, menu en 4 langues"
   },
   "desc": {
-   "it": "Pizzeria napoletana: tovaglia a quadri rossi in testata, nome a caratteri pieni e pizze su schede chiare.",
-   "en": "Neapolitan pizzeria: red checked tablecloth in the header, bold lettering and pizzas on light cards.",
-   "es": "Pizzería napolitana: mantel de cuadros rojos en la cabecera, letras gruesas y pizzas en fichas claras.",
-   "pt": "Pizzaria napolitana: toalha aos quadrados vermelhos no cabeçalho, letras cheias e pizzas em cartões claros.",
-   "de": "Neapolitanische Pizzeria: rot karierte Tischdecke im Kopf, kräftige Schrift und Pizzen auf hellen Karten.",
-   "fr": "Pizzeria napolitaine : nappe à carreaux rouges en en-tête, lettres pleines et pizzas sur fiches claires."
+   "it": "Pizza fritta e friggitoria: la testata è una cartolina di Napoli con francobollo e timbro, le sezioni sono francobolli e i prezzi bolli rossi.",
+   "en": "Fried pizza and street food: the header is a Naples postcard with stamp and postmark, sections are stamps and prices red seals.",
+   "es": "Pizza frita y freiduría: la cabecera es una postal de Nápoles con sello y matasellos, las secciones son sellos y los precios sellos rojos.",
+   "pt": "Pizza frita: o cabeçalho é um postal de Nápoles com selo e carimbo, as secções são selos e os preços selos vermelhos.",
+   "de": "Frittierte Pizza: der Kopf ist eine Neapel-Postkarte mit Briefmarke und Stempel, die Bereiche sind Briefmarken, die Preise rote Siegel.",
+   "fr": "Pizza frite : l’en-tête est une carte postale de Naples avec timbre et cachet, les sections sont des timbres et les prix des pastilles rouges."
   },
   "tags": {
    "it": [
-    "Pizzeria",
-    "Tovaglia a quadri",
+    "Pizza fritta",
+    "Cartolina",
     "4 lingue"
    ],
    "en": [
-    "Pizzeria",
-    "Checked tablecloth",
+    "Fried pizza",
+    "Postcard",
     "4 languages"
    ],
    "es": [
-    "Pizzería",
-    "Mantel de cuadros",
+    "Pizza frita",
+    "Postal",
     "4 idiomas"
    ],
    "pt": [
-    "Pizzaria",
-    "Toalha aos quadrados",
+    "Pizza frita",
+    "Postal",
     "4 línguas"
    ],
    "de": [
-    "Pizzeria",
-    "Karierte Tischdecke",
+    "Frittierte Pizza",
+    "Postkarte",
     "4 Sprachen"
    ],
    "fr": [
-    "Pizzeria",
-    "Nappe à carreaux",
+    "Pizza frite",
+    "Carte postale",
     "4 langues"
    ]
   }
  },
  "mdc-019": {
   "group": "street",
-  "emoji": "🫓",
-  "bg": "linear-gradient(160deg,#fbf3e3,#e7a83a 55%,#9a3a1c)",
+  "emoji": "⛱️",
+  "bg": "repeating-linear-gradient(90deg,#1666a3 0 22px,#fff 22px 44px)",
   "qr": [
-   "#9a3a1c",
-   "#1f6f6a"
+   "#0f3550",
+   "#1666a3"
   ],
   "short": {
-   "it": "piadineria, menu in 4 lingue",
-   "en": "piadina bar, menu in 4 languages",
-   "es": "piadinería, menú en 4 idiomas",
-   "pt": "piadinaria, menu em 4 línguas",
-   "de": "Piadina-Bar, Karte in 4 Sprachen",
-   "fr": "piadineria, menu en 4 langues"
+   "it": "chiosco di piadine in riviera, menu in 4 lingue",
+   "en": "seaside piadina kiosk, menu in 4 languages",
+   "es": "quiosco de piadinas en la playa, menú en 4 idiomas",
+   "pt": "quiosque de piadinas na praia, menu em 4 línguas",
+   "de": "Piadina-Kiosk am Strand, Karte in 4 Sprachen",
+   "fr": "kiosque à piadine en bord de mer, menu en 4 langues"
   },
   "desc": {
-   "it": "Piadineria allegra: ruggine e senape a scacchi, nome tondo e schede chiare con gli ingredienti.",
-   "en": "Cheerful piadina bar: rust and mustard checks, round name and light cards with the ingredients.",
-   "es": "Piadinería alegre: cuadros óxido y mostaza, nombre redondo y fichas claras con los ingredientes.",
-   "pt": "Piadinaria alegre: xadrez ferrugem e mostarda, nome redondo e cartões claros com os ingredientes.",
-   "de": "Fröhliche Piadina-Bar: Rost- und Senfkaros, runder Name und helle Karten mit den Zutaten.",
-   "fr": "Piadineria joyeuse : damier rouille et moutarde, nom tout rond et fiches claires avec les ingrédients."
+   "it": "Chiosco di piadine in riviera: tenda a righe da ombrellone, schede bianche come cabine e prezzi su adesivi gialli.",
+   "en": "Seaside piadina kiosk: striped beach-umbrella awning, white cards like beach huts and prices on yellow stickers.",
+   "es": "Quiosco de piadinas en la playa: toldo de rayas de sombrilla, fichas blancas como casetas y precios en pegatinas amarillas.",
+   "pt": "Quiosque de piadinas na praia: toldo às riscas de chapéu de sol, cartões brancos como barracas e preços em autocolantes amarelos.",
+   "de": "Piadina-Kiosk am Strand: gestreifte Sonnenschirm-Markise, weiße Karten wie Strandkabinen und Preise auf gelben Aufklebern.",
+   "fr": "Kiosque à piadine en bord de mer : auvent rayé de parasol, fiches blanches comme des cabines et prix sur autocollants jaunes."
   },
   "tags": {
    "it": [
     "Piadina",
-    "Scacchi",
+    "Riviera",
     "4 lingue"
    ],
    "en": [
     "Piadina",
-    "Checks",
+    "Riviera",
     "4 languages"
    ],
    "es": [
     "Piadina",
-    "Cuadros",
+    "Riviera",
     "4 idiomas"
    ],
    "pt": [
     "Piadina",
-    "Xadrez",
+    "Riviera",
     "4 línguas"
    ],
    "de": [
     "Piadina",
-    "Karos",
+    "Riviera",
     "4 Sprachen"
    ],
    "fr": [
     "Piadina",
-    "Damier",
+    "Riviera",
     "4 langues"
    ]
   }
  },
  "mdc-020": {
   "group": "bar",
-  "emoji": "🍰",
-  "bg": "linear-gradient(160deg,#fff8f0,#ffe3e8 55%,#e85d7a)",
+  "emoji": "☕",
+  "bg": "linear-gradient(160deg,#f3ead6,#b8923d 55%,#173b30)",
   "qr": [
-   "#4a2c2a",
-   "#e85d7a"
+   "#173b30",
+   "#8a6a1f"
   ],
   "short": {
-   "it": "bar pasticceria, menu in 4 lingue",
-   "en": "café and pastry shop, menu in 4 languages",
-   "es": "cafetería pastelería, menú en 4 idiomas",
-   "pt": "café pastelaria, menu em 4 línguas",
-   "de": "Café-Konditorei, Karte in 4 Sprachen",
-   "fr": "bar pâtisserie, menu en 4 langues"
+   "it": "caffè storico liberty, menu in 4 lingue",
+   "en": "historic Art Nouveau café, menu in 4 languages",
+   "es": "café histórico modernista, menú en 4 idiomas",
+   "pt": "café histórico Arte Nova, menu em 4 línguas",
+   "de": "historisches Jugendstil-Café, Karte in 4 Sprachen",
+   "fr": "café historique Art nouveau, menu en 4 langues"
   },
   "desc": {
-   "it": "Bar pasticceria: rosa confetto, pistacchio e cacao, schede delicate e il nome in corsivo.",
-   "en": "Café and pastry shop: candy pink, pistachio and cocoa, delicate cards and the name in italics.",
-   "es": "Cafetería pastelería: rosa confite, pistacho y cacao, fichas delicadas y el nombre en cursiva.",
-   "pt": "Café pastelaria: rosa amêndoa, pistácio e cacau, cartões delicados e o nome em itálico.",
-   "de": "Café-Konditorei: Bonbonrosa, Pistazie und Kakao, zarte Karten und der Name kursiv.",
-   "fr": "Bar pâtisserie : rose dragée, pistache et cacao, fiches délicates et le nom en italique."
+   "it": "Caffè storico in stile liberty: carta avorio, verde bottiglia e oro, il nome in una cornice da specchio e la carta con i puntini fino al prezzo.",
+   "en": "Historic Art Nouveau café: ivory paper, bottle green and gold, the name in a mirror frame and dotted leaders to the price.",
+   "es": "Café histórico modernista: papel marfil, verde botella y oro, el nombre en un marco de espejo y puntos hasta el precio.",
+   "pt": "Café histórico Arte Nova: papel marfim, verde-garrafa e dourado, o nome numa moldura de espelho e pontos até ao preço.",
+   "de": "Historisches Jugendstil-Café: Elfenbeinpapier, Flaschengrün und Gold, der Name in einem Spiegelrahmen und Punkte bis zum Preis.",
+   "fr": "Café historique Art nouveau : papier ivoire, vert bouteille et or, le nom dans un cadre de miroir et des points de conduite jusqu’au prix."
   },
   "tags": {
    "it": [
-    "Pasticceria",
-    "Pastello",
+    "Caffè storico",
+    "Liberty",
     "4 lingue"
    ],
    "en": [
-    "Pastry shop",
-    "Pastel",
+    "Historic café",
+    "Art Nouveau",
     "4 languages"
    ],
    "es": [
-    "Pastelería",
-    "Pastel",
+    "Café histórico",
+    "Modernismo",
     "4 idiomas"
    ],
    "pt": [
-    "Pastelaria",
-    "Pastel",
+    "Café histórico",
+    "Arte Nova",
     "4 línguas"
    ],
    "de": [
-    "Konditorei",
-    "Pastell",
+    "Historisches Café",
+    "Jugendstil",
     "4 Sprachen"
    ],
    "fr": [
-    "Pâtisserie",
-    "Pastel",
+    "Café historique",
+    "Art nouveau",
     "4 langues"
    ]
   }
  },
  "mdc-021": {
   "group": "bar",
-  "emoji": "🦊",
-  "bg": "linear-gradient(160deg,#14100c,#3a2a1f 55%,#3ff2e0)",
+  "emoji": "🍺",
+  "bg": "linear-gradient(160deg,#11252a,#1b343a 55%,#d07a3a)",
   "qr": [
-   "#14100c",
-   "#c87533"
+   "#11252a",
+   "#d07a3a"
   ],
   "short": {
-   "it": "pub, insegna al neon, menu in 4 lingue",
-   "en": "pub, neon sign, menu in 4 languages",
-   "es": "pub, letrero de neón, menú en 4 idiomas",
-   "pt": "pub, letreiro néon, menu em 4 línguas",
-   "de": "Pub, Neonschild, Karte in 4 Sprachen",
-   "fr": "pub, enseigne néon, menu en 4 langues"
+   "it": "birrificio, etichette delle birre, menu in 4 lingue",
+   "en": "brewery, beer labels, menu in 4 languages",
+   "es": "cervecería, etiquetas de cerveza, menú en 4 idiomas",
+   "pt": "cervejaria, rótulos de cerveja, menu em 4 línguas",
+   "de": "Brauerei, Bieretiketten, Karte in 4 Sprachen",
+   "fr": "brasserie, étiquettes de bière, menu en 4 langues"
   },
   "desc": {
-   "it": "Pub con insegna al neon: muro di mattoni, nome in una cornice luminosa e birre in grandi lettere.",
-   "en": "Pub with a neon sign: brick wall, name in a glowing frame and beers in big letters.",
-   "es": "Pub con letrero de neón: pared de ladrillo, nombre en un marco luminoso y cervezas en letras grandes.",
-   "pt": "Pub com letreiro néon: parede de tijolo, nome numa moldura luminosa e cervejas em letras grandes.",
-   "de": "Pub mit Neonschild: Backsteinwand, Name in leuchtendem Rahmen und Biere in großen Buchstaben.",
-   "fr": "Pub à l’enseigne néon : mur de briques, nom dans un cadre lumineux et bières en grandes lettres."
+   "it": "Birrificio artigianale: verde petrolio e rame, il nome su uno stemma ad angoli tagliati e ogni birra su un’etichetta.",
+   "en": "Craft brewery: petrol green and copper, the name on a cut-corner badge and every beer on its own label.",
+   "es": "Cervecería artesanal: verde petróleo y cobre, el nombre en un escudo de esquinas cortadas y cada cerveza en su etiqueta.",
+   "pt": "Cervejaria artesanal: verde-petróleo e cobre, o nome num emblema de cantos cortados e cada cerveja no seu rótulo.",
+   "de": "Handwerksbrauerei: Petrolgrün und Kupfer, der Name auf einem Wappen mit abgeschrägten Ecken und jedes Bier auf seinem Etikett.",
+   "fr": "Brasserie artisanale : vert pétrole et cuivre, le nom sur un écusson aux coins coupés et chaque bière sur son étiquette."
   },
   "tags": {
    "it": [
-    "Pub",
-    "Neon",
+    "Birrificio",
+    "Etichette",
     "4 lingue"
    ],
    "en": [
-    "Pub",
-    "Neon",
+    "Brewery",
+    "Labels",
     "4 languages"
    ],
    "es": [
-    "Pub",
-    "Neón",
+    "Cervecería",
+    "Etiquetas",
     "4 idiomas"
    ],
    "pt": [
-    "Pub",
-    "Néon",
+    "Cervejaria",
+    "Rótulos",
     "4 línguas"
    ],
    "de": [
-    "Pub",
-    "Neon",
+    "Brauerei",
+    "Etiketten",
     "4 Sprachen"
    ],
    "fr": [
-    "Pub",
-    "Néon",
+    "Brasserie",
+    "Étiquettes",
     "4 langues"
    ]
   }
