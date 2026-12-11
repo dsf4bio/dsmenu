@@ -38,15 +38,6 @@
     $$('[data-close]', dl).forEach(function (b) { b.addEventListener('click', function () { closeDlg(dl); }); });
   });
 
-  /* ---------- piatti disegnati (modelli con i disegni: assets/piatti.js) ---------- */
-  $$('[data-art]').forEach(function (f) {
-    var P = window.Piatti, li = f.closest('.dish');
-    var n = f.getAttribute('data-n') || '', dd = f.getAttribute('data-d') || '', c = f.getAttribute('data-c') || '';
-    var ok = P && (P.guess(n) || P.guess(n + ' ' + dd) || P.guess(c));
-    if (!ok) { f.remove(); if (li) li.classList.remove('has-ph'); return; }
-    f.innerHTML = P.art({ n: n, d: dd }, { n: c });
-  });
-
   /* ---------- indice: sezione attiva ---------- */
   var idxLinks = $$('.idx a');
   var idxNav = $('.idx');
@@ -240,13 +231,10 @@
   function openDish(li) {
     if (!dDlg) return;
     var art = $('.dish-in', li);
-    var ph = $('.dish-ph img', art), drawn = $('.dish-art', art);
     var name = $('.dish-open', art), price = $('.dish-p', art), desc = $('.dish-d', art);
     var tags = $$('.flag, .tag', art);
     var al = (li.getAttribute('data-al') || '').split(' ').filter(Boolean);
     var h = '';
-    if (ph) h += '<figure class="sd-ph"><img src="' + ph.getAttribute('src') + '" alt=""></figure>';
-    else if (drawn && drawn.innerHTML) h += '<figure class="sd-ph sd-art" aria-hidden="true">' + drawn.innerHTML + '</figure>';
     h += '<h2 id="dish-t" class="sd-n"' + (name.getAttribute('lang') ? ' lang="' + name.getAttribute('lang') + '"' : '') + '></h2>';
     if (price) h += '<p class="sd-p">' + price.innerHTML + '</p>';
     if (desc) h += '<p class="sd-d"' + (desc.getAttribute('lang') ? ' lang="' + desc.getAttribute('lang') + '"' : '') + '>' + desc.innerHTML + '</p>';

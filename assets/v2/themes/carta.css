@@ -43,14 +43,10 @@ body{
 .mast-rule{height:7px;margin-top:clamp(16px,3.5vw,28px);border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
 .mast-tag{max-width:34ch;margin-top:var(--s-4);font:italic 400 clamp(1.15rem,3.6vw,1.6rem)/1.3 var(--f-text);font-variation-settings:"opsz" 14;text-wrap:balance}
 .mast-meta{margin-top:var(--s-3);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
-.mast-cover{position:relative;margin-top:var(--s-5)}
-.mast-cover img{width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.92) contrast(1.02)}
-.mast-cover::after{content:"";position:absolute;inset:8px;border:1px solid rgba(251,247,239,.55);pointer-events:none}
 @media (min-width:900px){
   .mast{display:grid;grid-template-columns:1fr auto;column-gap:var(--s-7)}
-  .mast-top,.mast-name,.mast-rule,.mast-cover{grid-column:1/-1}
+  .mast-top,.mast-name,.mast-rule{grid-column:1/-1}
   .mast-meta{align-self:end;text-align:right}
-  .mast-cover img{aspect-ratio:21/9}
 }
 @media (prefers-reduced-motion:no-preference){
   .mast-name .w{animation:rise 1s var(--ease) both;animation-delay:calc(var(--i) * 90ms + 80ms)}
@@ -109,11 +105,7 @@ main{outline:0}
 .dish-in{display:grid;grid-template-columns:1fr 44px;column-gap:var(--s-2);padding:var(--s-4) 0 calc(var(--s-4) + 2px)}
 .dish-head,.dish-d,.dish-meta{grid-column:1}
 .dish-add{grid-column:2;grid-row:1/span 3;align-self:start;margin-top:-10px;color:var(--ink)}
-.has-ph .dish-in{grid-template-columns:clamp(60px,17vw,120px) 1fr 44px;column-gap:var(--s-3)}
-@media (min-width:600px){.has-ph .dish-in{column-gap:var(--s-4)}}
-.has-ph .dish-head,.has-ph .dish-d,.has-ph .dish-meta{grid-column:2}
-.has-ph .dish-add{grid-column:3}
-.dish-ph{grid-column:1;grid-row:1/span 3;align-self:start;aspect-ratio:1;overflow:hidden;background:var(--bg-2)}
+
 .dish-n{font:560 1.16rem/1.22 var(--f-display);font-variation-settings:"opsz" 24;letter-spacing:-.008em}
 .dish-open{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .25s}
 .dish:hover .dish-open{text-decoration-color:var(--line-2)}

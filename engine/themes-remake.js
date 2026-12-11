@@ -12,7 +12,6 @@ export const REMAKE_THEMES = {
     "bg": "#f6f1e7",
     "index": "none",
     "allergens": "text",
-    "art": false,
     "demo": "ristorante",
     "venue": {
       "name": "Gusto 360°",
@@ -30,7 +29,6 @@ export const REMAKE_THEMES = {
     "bg": "#fffaf0",
     "index": "num",
     "allergens": "icons",
-    "art": true,
     "demo": "pizzeria",
     "venue": {
       "name": "Bella Napoli",
@@ -48,7 +46,6 @@ export const REMAKE_THEMES = {
     "bg": "#fbf7ef",
     "index": "num",
     "allergens": "icons",
-    "art": false,
     "demo": "bistrot",
     "venue": {
       "name": "Verde & Arancio",
@@ -66,7 +63,6 @@ export const REMAKE_THEMES = {
     "bg": "#16171b",
     "index": "num",
     "allergens": "icons",
-    "art": false,
     "demo": "bistrot",
     "venue": {
       "name": "Bistrot Urbano",
@@ -84,7 +80,6 @@ export const REMAKE_THEMES = {
     "bg": "#f7efe0",
     "index": "num",
     "allergens": "text",
-    "art": false,
     "demo": "osteria",
     "venue": {
       "name": "Osteria del Borgo",
@@ -102,7 +97,6 @@ export const REMAKE_THEMES = {
     "bg": "#f6efe2",
     "index": "none",
     "allergens": "icons",
-    "art": false,
     "demo": "pesce",
     "venue": {
       "name": "Onda Blu",
@@ -120,7 +114,6 @@ export const REMAKE_THEMES = {
     "bg": "#140d08",
     "index": "num",
     "allergens": "icons",
-    "art": false,
     "demo": "pub",
     "venue": {
       "name": "Hop House",
@@ -138,7 +131,6 @@ export const REMAKE_THEMES = {
     "bg": "#0c0706",
     "index": "none",
     "allergens": "icons",
-    "art": false,
     "demo": "pizzeria",
     "venue": {
       "name": "Forno Rosso",
@@ -156,7 +148,6 @@ export const REMAKE_THEMES = {
     "bg": "#0b1020",
     "index": "none",
     "allergens": "text",
-    "art": true,
     "demo": "cocktail",
     "venue": {
       "name": "Ice Lounge",
@@ -174,7 +165,6 @@ export const REMAKE_THEMES = {
     "bg": "#fff8e7",
     "index": "num",
     "allergens": "icons",
-    "art": true,
     "demo": "burger",
     "venue": {
       "name": "Smash Lab",
@@ -192,7 +182,6 @@ export const REMAKE_THEMES = {
     "bg": "#0e0e10",
     "index": "num",
     "allergens": "icons",
-    "art": false,
     "demo": "burger",
     "venue": {
       "name": "Smoke & Steel",
@@ -210,7 +199,6 @@ export const REMAKE_THEMES = {
     "bg": "#f6eedd",
     "index": "num",
     "allergens": "text",
-    "art": false,
     "demo": "piadina",
     "venue": {
       "name": "Al Testo",
@@ -228,7 +216,6 @@ export const REMAKE_THEMES = {
     "bg": "#0b1730",
     "index": "num",
     "allergens": "icons",
-    "art": false,
     "demo": "kebab",
     "venue": {
       "name": "Bosforo Kebab",
@@ -246,7 +233,6 @@ export const REMAKE_THEMES = {
     "bg": "#120d0a",
     "index": "num",
     "allergens": "icons",
-    "art": false,
     "demo": "pizzeria",
     "venue": {
       "name": "Fuoco & Brace",
@@ -264,7 +250,6 @@ export const REMAKE_THEMES = {
     "bg": "#0d0a1f",
     "index": "none",
     "allergens": "icons",
-    "art": false,
     "demo": "sushi",
     "venue": {
       "name": "Sakura Neon",
@@ -273,7 +258,7 @@ export const REMAKE_THEMES = {
   },
   "mdc-016": {
     "label": "Aura",
-    "family": "ristorante moderno con i piatti disegnati",
+    "family": "ristorante moderno",
     "css": "r-aura.css",
     "fonts": [
       "/assets/fonts/fraunces-63f1654d.woff2"
@@ -282,7 +267,6 @@ export const REMAKE_THEMES = {
     "bg": "#ecdfc8",
     "index": "num",
     "allergens": "icons",
-    "art": true,
     "demo": "ristorante",
     "venue": {
       "name": "Aura",
@@ -291,7 +275,7 @@ export const REMAKE_THEMES = {
   },
   "mdc-017": {
     "label": "Il Focolare",
-    "family": "trattoria rustica con i piatti disegnati",
+    "family": "trattoria rustica",
     "css": "r-il-focolare.css",
     "fonts": [
       "/assets/fonts/lora-6e1ec539.woff2"
@@ -300,7 +284,6 @@ export const REMAKE_THEMES = {
     "bg": "#f6ecd6",
     "index": "num",
     "allergens": "text",
-    "art": true,
     "demo": "osteria",
     "venue": {
       "name": "Il Focolare",
@@ -309,7 +292,7 @@ export const REMAKE_THEMES = {
   },
   "mdc-018": {
     "label": "Vesuvio",
-    "family": "pizzeria napoletana con i piatti disegnati",
+    "family": "pizzeria napoletana, tovaglia a quadri",
     "css": "r-vesuvio.css",
     "fonts": [
       "/assets/fonts/bowlbyone-8fce5fc7.woff2"
@@ -318,7 +301,6 @@ export const REMAKE_THEMES = {
     "bg": "#fff4e0",
     "index": "num",
     "allergens": "icons",
-    "art": true,
     "demo": "pizzeria",
     "venue": {
       "name": "Vesuvio",
@@ -327,7 +309,7 @@ export const REMAKE_THEMES = {
   },
   "mdc-019": {
     "label": "La Piadaia",
-    "family": "piadineria con i piatti disegnati",
+    "family": "piadineria con le carte",
     "css": "r-la-piadaia.css",
     "fonts": [
       "/assets/fonts/fredoka-849e3a33.woff2"
@@ -336,7 +318,6 @@ export const REMAKE_THEMES = {
     "bg": "#fbf3e3",
     "index": "num",
     "allergens": "icons",
-    "art": true,
     "demo": "piadina",
     "venue": {
       "name": "La Piadaia",
@@ -345,7 +326,7 @@ export const REMAKE_THEMES = {
   },
   "mdc-020": {
     "label": "Zucchero Velo",
-    "family": "bar pasticceria con i dolci disegnati",
+    "family": "bar pasticceria",
     "css": "r-zucchero-velo.css",
     "fonts": [
       "/assets/fonts/dmserifdisplay-f5a25084.woff2"
@@ -354,7 +335,6 @@ export const REMAKE_THEMES = {
     "bg": "#fff8f0",
     "index": "none",
     "allergens": "icons",
-    "art": true,
     "demo": "pasticceria",
     "venue": {
       "name": "Zucchero Velo",
@@ -363,7 +343,7 @@ export const REMAKE_THEMES = {
   },
   "mdc-021": {
     "label": "The Copper Fox",
-    "family": "pub con le birre disegnate",
+    "family": "pub con insegna al neon",
     "css": "r-copper-fox.css",
     "fonts": [
       "/assets/fonts/bigshouldersdisplay-48e1b4bf.woff2"
@@ -372,7 +352,6 @@ export const REMAKE_THEMES = {
     "bg": "#14100c",
     "index": "num",
     "allergens": "icons",
-    "art": true,
     "demo": "pub",
     "venue": {
       "name": "The Copper Fox",

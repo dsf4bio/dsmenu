@@ -40,8 +40,6 @@ body{background:var(--bg) radial-gradient(120% 60% at 50% -10%,rgba(209,173,99,.
 .mast-rule::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;transform:translate(-50%,-50%) rotate(45deg);background:var(--accent)}
 .mast-tag{max-width:34ch;margin:var(--s-4) auto 0;font:italic 400 clamp(1.2rem,4vw,1.6rem)/1.35 var(--f-text);color:var(--ink);text-wrap:balance}
 .mast-meta{margin-top:var(--s-3);font:400 .72rem/1.6 var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-2)}
-.mast-cover{margin:var(--s-6) auto 0;max-width:720px}
-.mast-cover img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:999px 999px 0 0;filter:saturate(.85) brightness(.85)}
 @media (prefers-reduced-motion:no-preference){
   .mast-name .w{animation:glow 1.6s ease both;animation-delay:calc(var(--i) * 160ms + 100ms)}
   .mast-rule{animation:spread 1.2s var(--ease) .6s both}
@@ -79,7 +77,6 @@ body{background:var(--bg) radial-gradient(120% 60% at 50% -10%,rgba(209,173,99,.
 .dish{position:relative}
 .dish+.dish::before{content:"";display:block;width:60px;height:1px;margin:0 auto;background:var(--line-2)}
 .dish-in{display:flex;flex-direction:column;align-items:center;padding:var(--s-5) 0;text-align:center}
-.dish-ph{order:-1;width:110px;aspect-ratio:1;margin-bottom:var(--s-3);border-radius:50%;overflow:hidden;border:1px solid var(--line-2)}
 .dish-head{display:flex;flex-direction:column;align-items:center;gap:var(--s-2)}
 .dish-lead{display:none}
 .dish-n{font:500 clamp(1.35rem,5vw,1.6rem)/1.1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}

@@ -28,11 +28,11 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
   - Traduzioni dei piatti (le prepara Robert quando legge il PDF, si correggono dal gestionale): `sezione.i18n.<lingua>.{title, subtitle}`,
     `piatto.i18n.<lingua>.{name, description, labels}`, `info.i18n.<lingua>.{tagline, kicker, hours}`, `extras.i18n.<lingua>.note`,
     `extras.tasting.i18n.<lingua>.{title, note, items}`. Se una traduzione manca si vede il testo originale, segnato con la sua lingua.
-  - **Stessi campi per tutti i modelli** (personalizzazione «prima la tipografia»: ogni modello è completo anche senza foto):
-    nome del locale composto dal modello, slogan, frase sopra il nome, **colore del locale** (`info.color`, `engine/color.js`:
-    scurito o schiarito finché il contrasto è almeno 4,5:1 sullo sfondo del modello, testo sopra bianco o nero), logo piccolo
-    accanto al nome, copertina facoltativa in fondo alla testata, foto dei piatti facoltative, icone social monocromatiche.
-    Niente emoji: nei modelli con i disegni (`art` in `engine/themes.js`) il disegno si sceglie dal nome del piatto (`assets/piatti.js`).
+  - **Stessi campi per tutti i modelli**, personalizzazione «prima la tipografia»: nome del locale composto dal modello,
+    slogan, frase sopra il nome, **colore del locale** (`info.color`, `engine/color.js`: almeno 5:1 sullo sfondo del modello,
+    testo sopra bianco o nero a 4,5:1; nei modelli `accentFill` il colore fa da fondo e resta vivo), logo piccolo accanto al nome,
+    icone social monocromatiche. **I piatti sono solo testo**: nome, descrizione, prezzo, allergeni (più le piccole etichette
+    di testo: vegetariano, piccante, novità…). Niente foto dei piatti, disegni, emoji né copertina: se nei dati ci sono ancora, non si vedono.
   - `engine/themes.js` – elenco dei modelli: i sei nuovi scritti a mano (CSS in `assets/v2/themes/mdc-10X-*.css`) e i 21 storici
     da `engine/themes-remake.js` (generato). Ogni modello è un CSS sopra `assets/v2/base.css`.
     Il database accetta già qualsiasi `mdc-NNN` (migrazione 026): nessuna migrazione per aggiungerne.
@@ -44,9 +44,7 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
     traduzioni del sito ed elenchi del gestionale (rilanciarlo è sicuro); miniature 390×808 da `/<codice>?anteprima`;
     infine in dsfabio `python3 tools/i18n.py build`.
   - Anteprima senza database: `node tools/v2-anteprima.mjs mdc-101 8123` → http://localhost:8123/ (`?lang=fr`; con
-    `SUPABASE_URL=http://localhost:8123` e `/?foto=1` prova anche le foto).
-- `assets/piatti.js` – piatti illustrati dei modelli con i disegni e scheda del piatto: il disegno si sceglie dal nome
-  del piatto (pizza, pasta, birra, cornetto…); con la foto del piatto si vede la foto; se il nome non dice nulla, niente disegno.
+    `SUPABASE_URL=http://localhost:8123` e `/?logo=1` prova anche il logo).
 - `assets/fonts`, `favicon.svg` – caratteri e icona usati dai modelli.
 
 Stati di una pagina:
