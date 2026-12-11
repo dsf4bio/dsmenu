@@ -28,9 +28,9 @@ test('14 allergeni con nome in ogni lingua e icona', () => {
   for (const a of ALLERGEN_KEYS) assert.match(ALLERGEN_ICONS[a], /^<svg/);
 });
 
-test('i codici dei modelli rispettano il vincolo del database (mdc-NNN); ci sono tutti i 27', () => {
+test('i codici dei modelli rispettano il vincolo del database (mdc-NNN); ci sono tutti i 20', () => {
   for (const t of THEMES) assert.match(t, /^mdc-(0(0[1-9]|1\d|2[01])|1\d\d)$/);
-  assert.equal(THEMES.length, 27);
+  assert.equal(THEMES.length, 20);
 });
 
 // ---------- pagina ----------
@@ -209,9 +209,9 @@ test('colore del locale: accento regolato sul contrasto dello sfondo', () => {
 test('anteprima nel gestionale: ?tema= cambia modello, ?colore= prova il colore del locale (no = quello del modello)', async () => {
   reply = () => ({ ...clone(), state: 'preview', info: { ...clone().info, color: '#1d5a34' } });
   const tok = 'c'.repeat(36);
-  let r = await get(`/api/menu?preview=${tok}&tema=mdc-014&colore=1e4fa8`);
+  let r = await get(`/api/menu?preview=${tok}&tema=mdc-102&colore=1e4fa8`);
   assert.equal(r.statusCode, 200);
-  assert.match(r.body, /data-theme="mdc-014"/);
+  assert.match(r.body, /data-theme="mdc-102"/);
   assert.match(r.body, /<style>:root\{--accent:#[0-9a-f]{6};--on-accent:#(ffffff|111111)\}<\/style>/);
   assert.doesNotMatch(r.body, /--accent:#1d5a34/);
   r = await get(`/api/menu?preview=${tok}&colore=no`);
@@ -250,4 +250,13 @@ test('piatti solo testo e niente copertina: foto, disegni ed emoji salvati nei d
     assert.equal((h.match(new RegExp(ph.replace(/[.?/]/g, '\\$&'), 'g')) || []).length, 1, `${theme}: solo il logo`);
     assert.match(h, /class="mast-logo"/);
   }
+});
+
+test('modelli tolti: i menu che li usavano si vedono con il modello più vicino', async () => {
+  const { themeFor, TOLTI, isV2 } = await import('../engine/themes.js');
+  for (const [old, nuovo] of Object.entries(TOLTI)) { assert.equal(isV2(old), false, old); assert.equal(isV2(nuovo), true, nuovo); assert.equal(themeFor(old), nuovo); }
+  assert.equal(themeFor('mdc-999'), 'mdc-101');
+  reply = () => ({ ...clone(), theme: 'mdc-008', state: 'ok' });
+  const r = await get('/api/menu?slug=osteria-di-prova');
+  assert.match(r.body, /data-theme="mdc-102"/);
 });

@@ -19,23 +19,6 @@ export const REMAKE_THEMES = {
       "city": "Milano"
     }
   },
-  "mdc-002": {
-    "label": "Bella Napoli",
-    "family": "pizzeria con le maioliche",
-    "css": "r-bella-napoli.css",
-    "fonts": [
-      "/assets/fonts/fredoka-849e3a33.woff2"
-    ],
-    "color": "#fffaf0",
-    "bg": "#fffaf0",
-    "index": "num",
-    "allergens": "icons",
-    "demo": "pizzeria",
-    "venue": {
-      "name": "Bella Napoli",
-      "city": "Napoli"
-    }
-  },
   "mdc-003": {
     "label": "Verde & Arancio",
     "family": "bistrot fresco",
@@ -87,27 +70,10 @@ export const REMAKE_THEMES = {
       "city": "Bergamo"
     }
   },
-  "mdc-008": {
-    "label": "Forno Rosso",
-    "family": "pizzeria con forno a legna",
-    "css": "r-forno-rosso.css",
-    "fonts": [
-      "/assets/fonts/archivoblack-1536a216.woff2"
-    ],
-    "color": "#0c0706",
-    "bg": "#0c0706",
-    "index": "none",
-    "allergens": "icons",
-    "demo": "pizzeria",
-    "venue": {
-      "name": "Forno Rosso",
-      "city": "Napoli"
-    }
-  },
   "mdc-009": {
-    "label": "Ice Lounge",
-    "family": "cocktail bar elegante",
-    "css": "r-ice-lounge.css",
+    "label": "Laguna",
+    "family": "ristorante di pesce elegante",
+    "css": "r-laguna.css",
     "fonts": [
       "/assets/fonts/cormorantgaramond-39cad610.woff2"
     ],
@@ -115,10 +81,10 @@ export const REMAKE_THEMES = {
     "bg": "#0b1020",
     "index": "none",
     "allergens": "text",
-    "demo": "cocktail",
+    "demo": "pesce-fine",
     "venue": {
-      "name": "Ice Lounge",
-      "city": "Milano"
+      "name": "Laguna",
+      "city": "Venezia"
     }
   },
   "mdc-010": {
@@ -170,6 +136,23 @@ export const REMAKE_THEMES = {
     "venue": {
       "name": "Al Testo",
       "city": "Rimini"
+    }
+  },
+  "mdc-020": {
+    "label": "Zucchero Velo",
+    "family": "bar pasticceria",
+    "css": "r-zucchero-velo.css",
+    "fonts": [
+      "/assets/fonts/dmserifdisplay-f5a25084.woff2"
+    ],
+    "color": "#fff8f0",
+    "bg": "#fff8f0",
+    "index": "none",
+    "allergens": "icons",
+    "demo": "pasticceria",
+    "venue": {
+      "name": "Zucchero Velo",
+      "city": "Torino"
     }
   }
 };

@@ -16,9 +16,9 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
 - `/anteprima/<token>?tema=mdc-XXX&colore=rrggbb` – la stessa anteprima con un altro modello e un altro colore
   (anteprima dal vivo nei «Dati del locale» del gestionale; `colore=no` = colore del modello).
 - Test: `node --test tests/*.test.mjs`.
-- **Tutti i 27 modelli usano lo stesso motore** (`engine/`): i 21 modelli storici `mdc-001` … `mdc-021` sono stati rifatti
-  sul motore (stessi codici, i menu dei clienti non cambiano indirizzo) e si aggiungono ai sei nuovi `mdc-101` … `mdc-106`.
-  Un codice sconosciuto mostra `mdc-101` Carta.
+- **20 modelli, tutti sullo stesso motore** (`engine/`): 14 storici rifatti (stessi codici) e i sei nuovi `mdc-101` … `mdc-106`.
+  Tolti a dicembre 2026: `mdc-002`, `008`, `014`, `016`, `018`, `019`, `021`; i menu che li usavano si vedono con il modello
+  più vicino (`TOLTI` e `themeFor` in `engine/themes.js`). Un codice sconosciuto mostra `mdc-101` Carta.
   - `engine/render.js` genera tutta la pagina sul server (si legge subito, anche senza JavaScript, ed è quella che vede Google);
     `assets/v2/menu.js` aggiunge indice attivo, ricerca, esigenze alimentari, scheda del piatto e "la mia scelta" (nessuna libreria);
     `assets/v2/fit-title.js` rimpicciolisce il nome del locale se non sta nello schermo.
@@ -36,10 +36,10 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
   - `engine/themes.js` – elenco dei modelli: i sei nuovi scritti a mano (CSS in `assets/v2/themes/mdc-10X-*.css`) e i 21 storici
     da `engine/themes-remake.js` (generato). Ogni modello è un CSS sopra `assets/v2/base.css`.
     Il database accetta già qualsiasi `mdc-NNN` (migrazione 026): nessuna migrazione per aggiungerne.
-  - Undici storici ridisegnati da capo (dicembre 2026, `mdc-004` Linea, `mdc-006` Onda Blu, `mdc-013` Bosforo Kebab, `mdc-015` Sakura, `mdc-014` Fuoco & Brace, `mdc-016` Aura, `mdc-017` Il Focolare,
-    `mdc-018` Vesuvio, `mdc-019` La Piadaia, `mdc-020` Zucchero Velo, `mdc-021` The Copper Fox): `python3 tools/v2-nuovi/genera.py`
-    → `assets/v2/themes/n-*.css`, voci in `engine/themes.js`, ognuno con il suo menu di fantasia in `tools/v2-demo/`.
-  - Gli altri 10 storici: `python3 tools/v2-remake/genera.py` (scheda per modello in `SPECS`: colori, caratteri, testata, sezioni, piatti)
+  - Cinque storici ridisegnati da capo (dicembre 2026: `mdc-004` Linea, `mdc-006` Onda Blu, `mdc-013` Bosforo Kebab,
+    `mdc-015` Sakura, `mdc-017` Il Focolare): `python3 tools/v2-nuovi/genera.py` → `assets/v2/themes/n-*.css`, voci in
+    `engine/themes.js`, ognuno con il suo menu di fantasia in `tools/v2-demo/`.
+  - Gli altri 9 storici (tra cui `mdc-009` Laguna, ristorante di pesce): `python3 tools/v2-remake/genera.py` (scheda per modello in `SPECS`: colori, caratteri, testata, sezioni, piatti)
     scrive `assets/v2/themes/r-<nome>.css` e `engine/themes-remake.js`.
   - Un modello nuovo: CSS in `assets/v2/themes/`, voce in `engine/themes.js`, menu di fantasia in `tools/v2-demo/`
     (`python3 tools/v2-demo/genera.py`), testi di vetrina in 6 lingue in `tools/v2-catalog.mjs` (storici: `tools/v2-catalog-storici.json`); poi

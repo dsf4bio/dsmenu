@@ -32,7 +32,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('aggiornato', path.relative(path.dirname(root), f)); } };
 const CODES = Object.keys(V2_THEMES).filter((c) => CATALOG[c]);
 const SITE_LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
-const THUMB_V = '20261211d';   // da cambiare quando si rifanno le miniature
+const THUMB_V = '20261211e';   // da cambiare quando si rifanno le miniature
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escJ = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -146,20 +146,61 @@ const card = (code, k) => {
   write(f, s);
 }
 const WORD = {
-  it: (n) => ({ 22: 'Ventidue', 23: 'Ventitré', 24: 'Ventiquattro', 25: 'Venticinque', 26: 'Ventisei', 27: 'Ventisette', 28: 'Ventotto', 29: 'Ventinove', 30: 'Trenta', 31: 'Trentuno', 32: 'Trentadue', 33: 'Trentatré' })[n],
-  en: (n) => ({ 22: 'Twenty-two', 23: 'Twenty-three', 24: 'Twenty-four', 25: 'Twenty-five', 26: 'Twenty-six', 27: 'Twenty-seven', 28: 'Twenty-eight', 29: 'Twenty-nine', 30: 'Thirty', 31: 'Thirty-one', 32: 'Thirty-two', 33: 'Thirty-three' })[n],
-  es: (n) => ({ 22: 'Veintidós', 23: 'Veintitrés', 24: 'Veinticuatro', 25: 'Veinticinco', 26: 'Veintiséis', 27: 'Veintisiete', 28: 'Veintiocho', 29: 'Veintinueve', 30: 'Treinta', 31: 'Treinta y un', 32: 'Treinta y dos', 33: 'Treinta y tres' })[n],
-  pt: (n) => ({ 22: 'Vinte e dois', 23: 'Vinte e três', 24: 'Vinte e quatro', 25: 'Vinte e cinco', 26: 'Vinte e seis', 27: 'Vinte e sete', 28: 'Vinte e oito', 29: 'Vinte e nove', 30: 'Trinta', 31: 'Trinta e um', 32: 'Trinta e dois', 33: 'Trinta e três' })[n],
-  de: (n) => ({ 22: 'Zweiundzwanzig', 23: 'Dreiundzwanzig', 24: 'Vierundzwanzig', 25: 'Fünfundzwanzig', 26: 'Sechsundzwanzig', 27: 'Siebenundzwanzig', 28: 'Achtundzwanzig', 29: 'Neunundzwanzig', 30: 'Dreißig', 31: 'Einunddreißig', 32: 'Zweiunddreißig', 33: 'Dreiunddreißig' })[n],
-  fr: (n) => ({ 22: 'Vingt-deux', 23: 'Vingt-trois', 24: 'Vingt-quatre', 25: 'Vingt-cinq', 26: 'Vingt-six', 27: 'Vingt-sept', 28: 'Vingt-huit', 29: 'Vingt-neuf', 30: 'Trente', 31: 'Trente et un', 32: 'Trente-deux', 33: 'Trente-trois' })[n],
+  it: (n) => ({ 20: 'Venti', 21: 'Ventuno', 22: 'Ventidue', 23: 'Ventitré', 24: 'Ventiquattro', 25: 'Venticinque', 26: 'Ventisei', 27: 'Ventisette', 28: 'Ventotto', 29: 'Ventinove', 30: 'Trenta', 31: 'Trentuno', 32: 'Trentadue', 33: 'Trentatré' })[n],
+  en: (n) => ({ 20: 'Twenty', 21: 'Twenty-one', 22: 'Twenty-two', 23: 'Twenty-three', 24: 'Twenty-four', 25: 'Twenty-five', 26: 'Twenty-six', 27: 'Twenty-seven', 28: 'Twenty-eight', 29: 'Twenty-nine', 30: 'Thirty', 31: 'Thirty-one', 32: 'Thirty-two', 33: 'Thirty-three' })[n],
+  es: (n) => ({ 20: 'Veinte', 21: 'Veintiún', 22: 'Veintidós', 23: 'Veintitrés', 24: 'Veinticuatro', 25: 'Veinticinco', 26: 'Veintiséis', 27: 'Veintisiete', 28: 'Veintiocho', 29: 'Veintinueve', 30: 'Treinta', 31: 'Treinta y un', 32: 'Treinta y dos', 33: 'Treinta y tres' })[n],
+  pt: (n) => ({ 20: 'Vinte', 21: 'Vinte e um', 22: 'Vinte e dois', 23: 'Vinte e três', 24: 'Vinte e quatro', 25: 'Vinte e cinco', 26: 'Vinte e seis', 27: 'Vinte e sete', 28: 'Vinte e oito', 29: 'Vinte e nove', 30: 'Trinta', 31: 'Trinta e um', 32: 'Trinta e dois', 33: 'Trinta e três' })[n],
+  de: (n) => ({ 20: 'Zwanzig', 21: 'Einundzwanzig', 22: 'Zweiundzwanzig', 23: 'Dreiundzwanzig', 24: 'Vierundzwanzig', 25: 'Fünfundzwanzig', 26: 'Sechsundzwanzig', 27: 'Siebenundzwanzig', 28: 'Achtundzwanzig', 29: 'Neunundzwanzig', 30: 'Dreißig', 31: 'Einunddreißig', 32: 'Zweiunddreißig', 33: 'Dreiunddreißig' })[n],
+  fr: (n) => ({ 20: 'Vingt', 21: 'Vingt et un', 22: 'Vingt-deux', 23: 'Vingt-trois', 24: 'Vingt-quatre', 25: 'Vingt-cinq', 26: 'Vingt-six', 27: 'Vingt-sept', 28: 'Vingt-huit', 29: 'Vingt-neuf', 30: 'Trente', 31: 'Trente et un', 32: 'Trente-deux', 33: 'Trente-trois' })[n],
 };
-const IT_WORDS = 'Ventuno|Ventidue|Ventitré|Ventiquattro|Venticinque|Ventisei|Ventisette|Ventotto|Ventinove|Trenta|Trentuno|Trentadue|Trentatré';
+const IT_WORDS = 'Ventuno|Ventidue|Ventitré|Ventiquattro|Venticinque|Ventisei|Ventisette|Ventotto|Ventinove|Trenta|Trentuno|Trentadue|Trentatré|Venti';
 {
   const f = path.join(fab, 'index.html');
   let s = read(f);
   s = s.replace(/Vedi tutti i \d+ modelli/, `Vedi tutti i ${TOTAL} modelli`).replace(new RegExp(`(${IT_WORDS}) stili diversi`), `${WORD.it(TOTAL)} stili diversi`);
   write(f, s);
 }
+
+// ---------------------------------------------------------------- modelli tolti: pagine e miniature via
+for (const dir of ['', ...SITE_LANGS.filter((l) => l !== 'it').map((l) => `${l}/`)]) {
+  for (const f of fs.existsSync(path.join(fab, dir)) ? fs.readdirSync(path.join(fab, dir)) : []) {
+    const m = f.match(/^(mdc-\d{3})\.html$/);
+    if (m && !CODES.includes(m[1])) { fs.rmSync(path.join(fab, dir, f)); console.log('tolto', `dsfabio/${dir}${f}`); }
+  }
+}
+for (const dir of [path.join(fab, 'assets/anteprime'), path.join(gest, 'assets/anteprime')]) {
+  for (const f of fs.existsSync(dir) ? fs.readdirSync(dir) : []) {
+    const m = f.match(/^(mdc-\d{3})\.jpg$/);
+    if (m && !CODES.includes(m[1])) { fs.rmSync(path.join(dir, f)); console.log('tolta', path.relative(path.dirname(fab), path.join(dir, f))); }
+  }
+}
+
+// modelli mostrati in ogni pagina «menu digitale per …», nell'ordine
+const SECTOR = {
+  ristorante: ['mdc-101', 'mdc-001', 'mdc-017', 'mdc-005'],
+  pizzeria: ['mdc-102', 'mdc-101', 'mdc-003'],
+  bar: ['mdc-004', 'mdc-103', 'mdc-106', 'mdc-020', 'mdc-007'],
+  hamburgeria: ['mdc-105', 'mdc-010', 'mdc-011', 'mdc-007'],
+  'kebab-piadineria': ['mdc-013', 'mdc-012'],
+  sushi: ['mdc-015', 'mdc-104', 'mdc-009', 'mdc-006'],
+};
+const sectorCard = (code) => {
+  const t = V2_THEMES[code], c = CATALOG[code];
+  return `
+      <article class="card model rv" data-g="${c.group}">
+        <div class="m-prev" style="background:${c.bg}"><span class="phone" aria-hidden="true"><span class="ph-ph">${c.emoji}</span><img class="ph-img" loading="lazy" src="assets/anteprime/${code}.jpg?v=${THUMB_V}" alt="" width="390" height="808" decoding="async"></span><a class="m-hit" href="${code}" aria-label="Apri l'anteprima del modello ${escA(t.label)}"></a></div>
+        <div class="m-body">
+          <span class="m-group">${GROUP_LABEL[c.group]}</span>
+          <h2>${escA(t.label)}</h2>
+          <p>${escA(c.desc.it)}</p>
+          <div class="tagline">${c.tags.it.map((x) => `<span>${escA(x)}</span>`).join('')}</div>
+          <div class="m-actions">
+            <a class="btn btn-ghost sm" href="${code}">👀 Anteprima</a>
+            <a class="btn btn-main sm" href="attiva" data-open data-model="${escA(t.label)}">Lo voglio</a>
+          </div>
+        </div>
+      </article>`;
+};
 
 // ---------------------------------------------------------------- schede dei modelli nelle altre pagine
 // pagine per tipo di locale (menu-digitale-*.html) e home: le schede scritte a mano restano dove sono,
@@ -182,6 +223,12 @@ const IT_WORDS = 'Ventuno|Ventidue|Ventitré|Ventiquattro|Venticinque|Ventisei|V
         .replace(/(data-model=")[^"]*"/, `$1${escA(t.label)}"`)
         .replace(/(assets\/anteprime\/mdc-\d{3}\.jpg)(\?v=\w+)?/, `$1?v=${THUMB_V}`);
     };
+    // pagine per tipo di locale: l'elenco dei modelli si riscrive da SECTOR (i modelli tolti spariscono)
+    const key = (f.match(/^menu-digitale-(.+)\.html$/) || [])[1];
+    if (key && SECTOR[key]) {
+      const grid = SECTOR[key].map((code) => sectorCard(code)).join('');
+      s = s.replace(/(<div class="grid-m">)[\s\S]*?(\n    <\/div>\n  <\/div>\n<\/section>)/, (m, a, b) => `${a}${grid}${b}`);
+    }
     s = s.replace(/<article class="card model[^>]*>[\s\S]*?<\/article>/g, (card) => { const m = card.match(/href="(mdc-\d{3})"/); return m ? fix(card, m[1]) : card; });
     s = s.replace(/<a class="card demo[^>]*href="(mdc-\d{3})"[^>]*>[\s\S]*?<\/a>\n/g, (card, code) => fix(card, code));
     write(file, s);
@@ -210,12 +257,12 @@ for (const l of SITE_LANGS.filter((x) => x !== 'it')) {
   for (const [k, v] of Object.entries(d)) {
     let nk = k, nv = v;
     const m1 = k.match(/^<1>Vedi tutti i (\d+) modelli →<\/1>$/), m2 = k.match(/^<1>(\d+) modelli pronti<\/1>/);
-    if ((m1 || m2) && +(m1 || m2)[1] >= 21) { const old = (m1 || m2)[1]; nk = k.replace(old, String(TOTAL)); nv = v.replace(old, String(TOTAL)); }
+    if ((m1 || m2) && +(m1 || m2)[1] >= 20) { const old = (m1 || m2)[1]; nk = k.replace(old, String(TOTAL)); nv = v.replace(old, String(TOTAL)); }
     const m3 = k.match(new RegExp(`^(${IT_WORDS}) stili diversi`));
     if (m3) {
       nk = k.replace(m3[1], WORD.it(TOTAL));
       // la parola tradotta all'inizio della frase (21 era il numero di partenza)
-      const words = [{ en: 'Twenty-one', es: 'Veintiún', pt: 'Vinte e um', de: 'Einundzwanzig', fr: 'Vingt et un' }[l], ...Array.from({ length: 12 }, (_, i) => WORD[l](22 + i))];
+      const words = [{ en: 'Twenty-one', es: 'Veintiún', pt: 'Vinte e um', de: 'Einundzwanzig', fr: 'Vingt et un' }[l], ...Array.from({ length: 14 }, (_, i) => WORD[l](20 + i))];
       const old = words.filter((w) => w && v.startsWith(w)).sort((a, b) => b.length - a.length)[0];
       if (old) nv = WORD[l](TOTAL) + v.slice(old.length);
     }
