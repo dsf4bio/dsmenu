@@ -83,7 +83,7 @@ export const V2_THEMES = {
   },
   // i 21 modelli storici rifatti sul motore v2 (tools/v2-remake/genera.py)
   ...REMAKE_THEMES,
-  // 11 modelli storici ridisegnati da capo (tools/v2-nuovi/genera.py): stessi codici, stile tutto nuovo
+  // 5 modelli storici ridisegnati da capo (tools/v2-nuovi/genera.py): stessi codici, stile tutto nuovo
   'mdc-006': {
     bg: '#e9f1f2',
     label: 'Onda Blu',
@@ -110,7 +110,7 @@ export const V2_THEMES = {
     bg: '#fff7f9',
     label: 'Sakura',
     family: 'sushi · izakaya',
-    css: 'n-manga.css',
+    css: 'n-sakura.css',
     fonts: [],
     color: '#fff7f9',
     index: 'num',
@@ -128,28 +128,6 @@ export const V2_THEMES = {
     allergens: 'icons',
     demo: 'caffe',
   },
-  'mdc-014': {
-    bg: '#171311',
-    label: 'Fuoco & Brace',
-    family: 'carne alla brace · steakhouse',
-    css: 'n-brace.css',
-    fonts: [],
-    color: '#171311',
-    index: 'num',
-    allergens: 'icons',
-    demo: 'griglia',
-  },
-  'mdc-016': {
-    bg: '#f4f1ea',
-    label: 'Aura',
-    family: 'cucina contemporanea',
-    css: 'n-aura.css',
-    fonts: [],
-    color: '#f4f1ea',
-    index: 'num',
-    allergens: 'text',
-    demo: 'contemporaneo',
-  },
   'mdc-017': {
     bg: '#fdfaf0',
     label: 'Il Focolare',
@@ -161,50 +139,16 @@ export const V2_THEMES = {
     allergens: 'text',
     demo: 'trattoria',
   },
-  'mdc-018': {
-    bg: '#f2ecdf',
-    label: 'Vesuvio',
-    family: 'pizza fritta · friggitoria',
-    css: 'n-cartolina.css',
-    fonts: [],
-    color: '#f2ecdf',
-    index: 'num',
-    allergens: 'icons',
-    demo: 'friggitoria',
-  },
-  'mdc-019': {
-    bg: '#fbf3df',
-    label: 'La Piadaia',
-    family: 'chiosco di piadine in riviera',
-    css: 'n-riviera.css',
-    fonts: [],
-    color: '#fbf3df',
-    index: 'num',
-    allergens: 'icons',
-    demo: 'chiosco',
-  },
-  'mdc-020': {
-    bg: '#f3ead6',
-    label: 'Zucchero Velo',
-    family: 'caffè storico · pasticceria',
-    css: 'n-liberty.css',
-    fonts: [],
-    color: '#f3ead6',
-    index: 'none',
-    allergens: 'text',
-    demo: 'caffe-storico',
-  },
-  'mdc-021': {
-    bg: '#11252a',
-    label: 'The Copper Fox',
-    family: 'birrificio artigianale',
-    css: 'n-etichetta.css',
-    fonts: [],
-    color: '#11252a',
-    index: 'num',
-    allergens: 'icons',
-    demo: 'birrificio',
-  },
 };
 
 export const isV2 = (name) => Object.prototype.hasOwnProperty.call(V2_THEMES, name);
+
+// Modelli tolti (dicembre 2026): i menu che li usavano si vedono con il modello più vicino.
+export const TOLTI = {
+  'mdc-002': 'mdc-102', 'mdc-008': 'mdc-102', 'mdc-018': 'mdc-102',   // pizzerie → Fornace
+  'mdc-014': 'mdc-001', 'mdc-016': 'mdc-001',                         // ristoranti → Gusto 360°
+  'mdc-019': 'mdc-012',                                               // piadineria → Al Testo
+  'mdc-021': 'mdc-007',                                               // pub → Hop House
+};
+/** Il modello con cui mostrare un menu: il suo, quello che ha preso il posto di un modello tolto, oppure Carta. */
+export const themeFor = (name) => (isV2(name) ? name : TOLTI[name] || 'mdc-101');

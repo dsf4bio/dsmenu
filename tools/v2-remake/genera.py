@@ -237,8 +237,8 @@ DISH = {
 """,
 }
 
-# ridisegnati da capo in tools/v2-nuovi/genera.py (dicembre 2026)
-SOSTITUITI = {'mdc-006', 'mdc-013', 'mdc-015', 'mdc-004', 'mdc-014', 'mdc-016', 'mdc-017', 'mdc-018', 'mdc-019', 'mdc-020', 'mdc-021'}
+# ridisegnati da capo in tools/v2-nuovi/genera.py (dicembre 2026); mdc-002, 008, 014, 016, 018, 019, 021 tolti
+SOSTITUITI = {'mdc-004', 'mdc-006', 'mdc-013', 'mdc-015', 'mdc-017'}
 
 def css(spec):
     v = dict(DEFAULTS); v.update(spec)
@@ -284,21 +284,12 @@ SPECS = [
   dnfont='600 1.3rem/1.2 var(--f-display)', dpfont='600 1.2rem/1 var(--f-num)', idxfont='600 .78rem/1 var(--f-ui)', idxls='.14em', idxtt='uppercase',
   extra='.idx a[aria-current]{background:none;color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}\n.dish-d{font-style:italic}'),
 
- dict(code='mdc-002', label='Bella Napoli', slug='bella-napoli', about='pizzeria con le maioliche', demo='pizzeria', venue=('Bella Napoli', 'Napoli'),
-  fonts=['fredoka-nunito.css'], fdisplay=F('Fredoka', SANS), ftext=F('Nunito', SANS), fui=F('Nunito', SANS), fnum=F('Fredoka', SANS),
-  bg='#fffaf0', bg2='#eef3fb', card='#fff', ink='#1b2a4a', ink2='#4f5f80', line='#d9e3f3', line2='#9fb3d6', accent='#1d4e9e', acc2='#c0381f', mastink='#fff',
-  mastbg='radial-gradient(circle at 50% 50%,#f6c343 0 7%,transparent 7.5%),radial-gradient(circle at 0 0,#fff 0 19%,transparent 19.5%),radial-gradient(circle at 100% 0,#fff 0 19%,transparent 19.5%),radial-gradient(circle at 0 100%,#fff 0 19%,transparent 19.5%),radial-gradient(circle at 100% 100%,#fff 0 19%,transparent 19.5%),conic-gradient(from 45deg,#1d4e9e 0 25%,#2c63bd 0 50%,#1d4e9e 0 75%,#2c63bd 0) 0 0/56px 56px #1d4e9e',
-  mast='banner', sec='pill', dish='cards', cardr='22px', r2='14px', kickcolor='#fff', logobg='#fff', logor='50%',
-  namefont='700 clamp(3.2rem,15vw,7.4rem)/.92 var(--f-display)', nameshadow='0 4px 0 #143a7a', tagfont='700 clamp(1.05rem,3.6vw,1.3rem)/1.4 var(--f-text)',
-  h2font='700 clamp(2rem,8vw,3rem)/1 var(--f-display)', dnfont='700 1.2rem/1.2 var(--f-display)', dpfont='700 1rem/1 var(--f-num)', dpink='#1b2a4a',
-  extra='.mast{--mast-r:34px}\n.mast>*{padding:14px 18px;border-radius:22px;background:rgba(20,58,122,.78)}\n.mast-top{padding:8px 12px!important}\n.mast-rule{background:none!important;padding:0!important}\n.dish-p{padding:6px 10px;border-radius:999px;background:#f6c343}\n.f-consigliato{background:#c0381f;color:#fff}'),
-
  dict(code='mdc-003', label='Verde & Arancio', slug='verde-arancio', about='bistrot fresco', demo='bistrot', venue=('Verde & Arancio', 'Torino'),
   fonts=['dmserifdisplay-dmsans.css'], fdisplay=F('DM Serif Display', SERIF), ftext=F('DM Sans', SANS), fui=F('DM Sans', SANS), fnum=F('DM Sans', SANS),
-  bg='#fbf7ef', bg2='#f1eadb', card='#fff', ink='#1e2a22', ink2='#55635a', line='#e7e0d1', line2='#c9bfaa', accent='#1f6b45', acc2='#f08a24', onacc2='#1e2a22',
-  mast='left', sec='pill', dish='cards', cardr='20px', r2='12px',
+  bg='#fbf7ef', bg2='#f1eadb', card='#fff', ink='#1e2a22', ink2='#55635a', line='#e7e0d1', line2='#c9bfaa', accent='#1f6b45', acc2='#f08a24', onacc2='#1e2a22', mastbg='repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#1f6b45', mastink='#fffaf0', kickcolor='#ffd7a8', logobg='#fff',
+  mast='banner', sec='pill', dish='cards', cardr='20px', r2='12px',
   namefont='400 clamp(3.2rem,14vw,7rem)/.95 var(--f-display)', h2font='400 clamp(2.2rem,8.5vw,3.4rem)/1 var(--f-display)', dnfont='700 1.08rem/1.3 var(--f-text)', dpfont='700 1.05rem/1 var(--f-num)',
-  extra='.mast-name .w:nth-child(2){color:#f08a24}\n.mast::after{content:"";position:absolute;right:-70px;top:56px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,#f08a24 0 38%,#1f6b45 39% 62%,transparent 63%);opacity:.9}\n.mast>*{z-index:1}\n.dish{border:1px solid var(--line);box-shadow:none}\n.tag-veg{color:#1f6b45}'),
+  extra='.mast{--mast-bg-solid:#1f6b45;padding-bottom:clamp(96px,26vw,150px);border-bottom:10px solid #f08a24}\n.mast-name{color:#fffaf0}\n.mast-name .w:nth-child(2){color:#ffb366;font-style:italic}\n.mast-tag{color:#e6f0e9}\n.mast-meta{color:#cfe3d6}\n.mast::after{content:"";position:absolute;right:-50px;bottom:-110px;width:240px;height:240px;border-radius:50%;border:12px solid #fff3df;background:repeating-conic-gradient(from 0deg,#f08a24 0 26deg,#fff3df 26deg 30deg);box-shadow:inset 0 0 0 26px #f6a55a}\n.mast::before{content:"";position:absolute;left:-30px;bottom:-70px;width:150px;height:150px;border-radius:50%;border:10px solid #e9f2e3;background:repeating-conic-gradient(from 10deg,#7fb85a 0 26deg,#e9f2e3 26deg 30deg);opacity:.95}\n.mast>*{position:relative;z-index:1}\n.dish{border:1px solid var(--line);box-shadow:none}\n.tag-veg{color:#1f6b45}'),
 
  dict(code='mdc-004', label='Bistrot Urbano', slug='bistrot-urbano', about='bar e caffetteria con gli orari', demo='bistrot', venue=('Bistrot Urbano', 'Torino'),
   fonts=['spacegrotesk-spacemono.css'], fdisplay=F('Space Grotesk', SANS), ftext=F('Space Grotesk', SANS), fui=F('Space Mono', MONO), fnum=F('Space Mono', MONO),
@@ -311,11 +302,11 @@ SPECS = [
  dict(code='mdc-005', label='Osteria del Borgo', slug='osteria-borgo', about='trattoria rustica con la lavagna', demo='osteria', venue=('Osteria del Borgo', 'Brisighella'),
   fonts=['caveat-lora.css'], fdisplay=F('Caveat', 'cursive'), ftext=F('Lora', SERIF), fui=F('Lora', SERIF), fnum=F('Lora', SERIF),
   bg='#f7efe0', bg2='#efe3cc', card='#fffaf0', ink='#3a2a1d', ink2='#6e5a46', line='#dccbb0', line2='#bfa983', accent='#a8382a', acc2='#5b3a24', footbg='#3e2717', footink='#f7efe0',
-  mastbg='repeating-linear-gradient(92deg,rgba(0,0,0,.08) 0 2px,transparent 2px 23px),repeating-linear-gradient(88deg,rgba(255,255,255,.05) 0 1px,transparent 1px 37px),linear-gradient(180deg,#5b3a24,#3e2717)', mastink='#f7efe0',
-  mast='banner', sec='line', dish='list', cardr='10px', kickcolor='#e9c38d', logobg='#f7efe0',
+  mastbg='radial-gradient(circle at 50% 0,#c2643a 0 16px,transparent 16.5px) 0 0/34px 22px repeat-x,radial-gradient(circle at 50% 0,#9c4126 0 16px,transparent 16.5px) 17px 11px/34px 22px repeat-x,radial-gradient(circle at 50% 0,#b5532f 0 16px,transparent 16.5px) 0 22px/34px 22px repeat-x,radial-gradient(120% 80% at 30% 40%,#fbf3e2,#efe1c6)', mastink='#3a2a1d',
+  mast='banner', sec='line', dish='list', cardr='10px', kickcolor='#a8382a', logobg='#fffaf0',
   namefont='700 clamp(3.6rem,16vw,8rem)/.9 var(--f-display)', tagfont='italic 400 clamp(1.05rem,3.6vw,1.3rem)/1.45 var(--f-text)',
   h2font='700 clamp(2.6rem,10vw,3.8rem)/1 var(--f-display)', nofont='700 1.2rem/1 var(--f-display)', dnfont='600 1.12rem/1.3 var(--f-text)', dpfont='700 1.05rem/1 var(--f-num)',
-  extra='.note p{background:#2b302b;color:#f0eee4;border:8px solid #5b3a24;border-radius:6px;font:700 1.45rem/1.3 var(--f-display)}\n.note b{color:#ffe08a}\n.sec-h{border-bottom-style:dashed}'),
+  extra='.mast{--mast-bg-solid:#fbf3e2;padding-top:72px;text-align:center;border-bottom:6px double #9c4126}\n.mast-top{text-align:left}\n.mast-name{margin-inline:auto;color:#a8382a;transform:rotate(-2deg)}\n.mast-tag{margin-inline:auto;color:#5b4632}\n.mast-meta{color:#6e5a46}\n.mast-rule{display:block;width:180px;height:14px;margin:var(--s-3) auto 0;background:radial-gradient(circle,#a8382a 2px,transparent 2.5px) 0 50%/12px 14px repeat-x}\n.note p{background:#2b302b;color:#f0eee4;border:8px solid #5b3a24;border-radius:6px;font:700 1.45rem/1.3 var(--f-display)}\n.note b{color:#ffe08a}\n.sec-h{border-bottom-style:dashed}'),
 
  dict(code='mdc-006', label='Onda Blu', slug='onda-blu', about='cucina di mare', demo='pesce', venue=('Onda Blu', 'Cesenatico'),
   fonts=['josefinsans-librebaskerville.css'], fdisplay=F('Libre Baskerville', SERIF), ftext=F('Josefin Sans', SANS), fui=F('Josefin Sans', SANS), fnum=F('Josefin Sans', SANS),
@@ -333,33 +324,24 @@ SPECS = [
   dnfont='400 1.6rem/1 var(--f-display)', dnls='.03em', dpfont='400 1.6rem/1 var(--f-num)', vegink='#9bd38a', hotink='#ff8a5c',
   extra='.mast::before{content:"";position:absolute;inset:auto -10% -40% auto;width:70vw;max-width:520px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(245,166,35,.35),transparent 65%)}\n.sec-h{border-bottom-color:var(--accent)}\n.mast-name{color:var(--accent)}'),
 
- dict(code='mdc-008', label='Forno Rosso', slug='forno-rosso', about='pizzeria con forno a legna', demo='pizzeria', venue=('Forno Rosso', 'Napoli'),
-  fonts=['archivoblack-inter.css'], fdisplay=F('Archivo Black', 'Impact,sans-serif'), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Archivo Black', 'Impact,sans-serif'),
-  bg='#0c0706', bg2='#211514', card='#171010', ink='#fbeee6', ink2='#c4a99d', line='rgba(255,200,170,.12)', line2='rgba(255,200,170,.28)', accent='#ff8a1f', onaccent='#0c0706', acc2='#c92a15', onacc2='#fff', footbg='#080404', footink='#fbeee6',
-  scheme='dark', mast='center', sec='center', dish='tiles', cardr='14px', barbg='rgba(12,7,6,.92)',
-  page='radial-gradient(90% 50% at 50% 0,rgba(232,52,28,.28),transparent 70%) no-repeat,#0c0706',
-  namefont='400 clamp(3.2rem,15vw,7.6rem)/.9 var(--f-display)', namett='uppercase', h2font='400 clamp(2rem,9vw,3.4rem)/1 var(--f-display)', h2tt='uppercase',
-  dnfont='700 1.08rem/1.25 var(--f-text)', dpfont='400 1.2rem/1 var(--f-num)', vegink='#8fd18a', hotink='#ffb07a',
-  extra='.mast-name .w:last-child{color:transparent;-webkit-text-stroke:2px var(--accent)}\n.mast-name{text-shadow:0 0 40px rgba(255,138,31,.25)}'),
-
- dict(code='mdc-009', label='Ice Lounge', slug='ice-lounge', about='cocktail bar elegante', demo='cocktail', venue=('Ice Lounge', 'Milano'),
+ dict(code='mdc-009', label='Laguna', slug='laguna', about='ristorante di pesce elegante', demo='pesce-fine', venue=('Laguna', 'Venezia'),
   fonts=['cormorantgaramond-inter.css'], fdisplay=F('Cormorant Garamond', SERIF), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Inter', SANS),
   bg='#0b1020', bg2='#18213f', card='#121a33', ink='#eef2ff', ink2='#a3aecb', line='rgba(159,227,255,.14)', line2='rgba(159,227,255,.3)', accent='#d8b26e', onaccent='#0b1020', acc2='#9fe3ff', onacc2='#0b1020', footbg='#070b17', footink='#eef2ff',
   scheme='dark', mast='center', sec='center', dish='list', barbg='rgba(11,16,32,.9)',
   page='radial-gradient(80% 40% at 50% 0,rgba(159,227,255,.16),transparent 70%) no-repeat,#0b1020',
   namefont='italic 500 clamp(3.2rem,14vw,7rem)/.95 var(--f-display)', kickls='.36em', tagfont='400 .82rem/1.8 var(--f-ui)',
   h2font='italic 500 clamp(2.4rem,9vw,3.4rem)/1 var(--f-display)', dnfont='italic 600 1.35rem/1.15 var(--f-display)', dpfont='600 .95rem/1 var(--f-num)', idxfont='600 .74rem/1 var(--f-ui)', idxls='.18em', idxtt='uppercase',
-  extra='.mast-tag{letter-spacing:.24em;text-transform:uppercase}\n.mast-rule{display:block;width:120px;height:1px;margin:var(--s-4) auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}\n.idx a[aria-current]{background:none;color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}'),
+  extra='.mast-tag{font:italic 500 clamp(1.2rem,4.4vw,1.5rem)/1.4 var(--f-display);letter-spacing:0;text-transform:none;color:var(--ink-2)}\n.mast-rule{display:block;width:120px;height:1px;margin:var(--s-4) auto 0;background:linear-gradient(90deg,transparent,var(--accent),transparent)}\n.idx a[aria-current]{background:none;color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}'),
 
  dict(code='mdc-010', label='Smash Lab', slug='smash-lab', about='hamburgeria street food', demo='burger', venue=('Smash Lab', 'Bologna'),
   fonts=['bowlbyone-inter.css'], fdisplay=F('Bowlby One', 'Impact,sans-serif'), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Bowlby One', 'Impact,sans-serif'),
   bg='#fff8e7', bg2='#ffe9a8', card='#fff', ink='#111', ink2='#3f3f3f', line='#111', line2='#111', accent='#e0251b', acc2='#ffd23f', onacc2='#111',
   page='radial-gradient(rgba(17,17,17,.12) 1.5px,transparent 1.6px) 0 0/16px 16px,#ffd23f',
-  mast='center', sec='pill', dish='cards', cardr='22px', r2='14px', kickcolor='#111',
-  namefont='400 clamp(3.2rem,16vw,8rem)/.9 var(--f-display)', namett='uppercase', nameshadow='4px 4px 0 #fff,8px 8px 0 #e0251b',
+  mast='left', sec='pill', dish='cards', cardr='22px', r2='14px', kickcolor='#111',
+  namefont='400 clamp(3.2rem,16vw,8rem)/.9 var(--f-display)', namett='uppercase', nameshadow='none',
   h2font='400 clamp(2rem,9vw,3.2rem)/1 var(--f-display)', h2tt='uppercase', dnfont='400 1.15rem/1.1 var(--f-display)', dntt='uppercase', dpfont='400 1.05rem/1 var(--f-num)', dpink='#fff',
   cardshadow='5px 5px 0 #111',
-  extra='.dish{border:3px solid #111}\n.dish-p{padding:6px 10px;border-radius:12px;background:#e0251b;transform:rotate(-3deg)}\n.mast-tag{display:inline-block;padding:8px 16px;border-radius:999px;background:#111;color:#ffd23f}\n.bar{background:#fff;border-bottom:3px solid #111}\n.sec{background:none}\n.note p{background:#fff;border:3px solid #111;border-radius:16px}'),
+  extra='.mast{background:linear-gradient(rgba(224,37,27,.16) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(224,37,27,.16) 1px,transparent 1px) 0 0/22px 22px,#fffdf6;border-bottom:4px solid #111;padding-bottom:var(--s-6)}\n.mast-kicker{display:inline-flex;padding:4px 8px;border:2px solid #111;background:#fff;font-family:var(--f-ui)}\n.mast-name{margin-top:clamp(40px,10vw,72px);color:#111;letter-spacing:-.01em}\n.mast-name .w:last-child{color:#e0251b}\n.mast-rule{display:block;position:relative;height:16px;margin-top:var(--s-3);max-width:520px;border-inline:2px solid #111;background:linear-gradient(#111,#111) 0 50%/100% 2px no-repeat}\n.mast-rule::after{content:"100% manzo · 2 × 80 g";position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:0 8px;background:#fffdf6;font:700 .7rem/1.6 var(--f-ui);letter-spacing:.08em;text-transform:uppercase}\n.mast-tag{max-width:30ch;padding-left:var(--s-3);border-left:4px solid #e0251b;color:#111;font:600 1.05rem/1.45 var(--f-text)}\n.mast::after{content:"TESTATO";position:absolute;right:16px;top:74px;display:grid;place-items:center;width:84px;height:84px;border:3px solid #e0251b;border-radius:50%;color:#e0251b;font:400 .9rem/1 var(--f-display);transform:rotate(14deg)}\n.dish{border:3px solid #111}\n.dish-p{padding:6px 10px;border-radius:12px;background:#e0251b;transform:rotate(-3deg)}\n.bar{background:#fff;border-bottom:3px solid #111}\n.sec{background:none}\n.note p{background:#fff;border:3px solid #111;border-radius:16px}'),
 
  dict(code='mdc-011', label='Smoke & Steel', slug='smoke-steel', about='BBQ e smokehouse', demo='burger', venue=('Smoke & Steel', 'Verona'),
   fonts=['bigshouldersdisplay-inter.css'], fdisplay=F('Big Shoulders Display', 'Impact,sans-serif'), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Big Shoulders Display', 'Impact,sans-serif'),
@@ -385,14 +367,6 @@ SPECS = [
   h2font='800 clamp(2rem,8vw,3rem)/1 var(--f-text)', h2tt='uppercase', dnfont='700 1.08rem/1.25 var(--f-text)', dpfont='800 1.1rem/1 var(--f-num)', vegink='#7fe0a0', hotink='#ff8a8a',
   extra='.mast{padding-bottom:calc(clamp(36px,8vw,72px) + 22px)}\n.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(135deg,#1e6fb8 25%,transparent 25%) 0 0/22px 22px,linear-gradient(225deg,#1e6fb8 25%,transparent 25%) 0 0/22px 22px}\n.dish{border-color:rgba(46,196,196,.35)}'),
 
- dict(code='mdc-014', label='Fuoco & Brace', slug='fuoco-brace', about='pizzeria e griglia', demo='pizzeria', venue=('Fuoco & Brace', 'Firenze'),
-  fonts=['fraunces-inter.css'], fdisplay=F('Fraunces', SERIF), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Fraunces', SERIF),
-  bg='#120d0a', bg2='#2a1f17', card='#211812', ink='#f6ece2', ink2='#bfae9b', line='rgba(255,236,220,.1)', line2='rgba(255,236,220,.24)', accent='#ff6a2b', onaccent='#120d0a', acc2='#7bc96f', onacc2='#120d0a', footbg='#0a0705', footink='#f6ece2',
-  scheme='dark', mast='left', sec='line', dish='tiles', cardr='18px', barbg='rgba(18,13,10,.92)',
-  page='radial-gradient(60% 45% at 15% 0,rgba(255,106,43,.25),transparent 70%) no-repeat,radial-gradient(50% 40% at 100% 10%,rgba(255,179,71,.12),transparent 70%) no-repeat,#120d0a',
-  namefont='700 clamp(3.4rem,15vw,7.6rem)/.92 var(--f-display)', h2font='700 clamp(2.2rem,9vw,3.4rem)/1 var(--f-display)', dnfont='600 1.15rem/1.2 var(--f-display)', dpfont='700 1.15rem/1 var(--f-num)', vegink='#9bd38a', hotink='#ffb347',
-  extra='.mast-name .w:nth-child(2){color:var(--accent);font-style:italic}\n.sec-h{border-bottom-color:rgba(255,106,43,.6)}'),
-
  dict(code='mdc-015', label='Sakura Neon', slug='sakura-neon', about='sushi con le luci al neon', demo='sushi', venue=('Sakura Neon', 'Milano'),
   fonts=['syne-manrope.css'], fdisplay=F('Syne', SANS), ftext=F('Manrope', SANS), fui=F('Manrope', SANS), fnum=F('Syne', SANS),
   bg='#0d0a1f', bg2='#1f1840', card='#171233', ink='#f4f1ff', ink2='#b7b0d6', line='rgba(255,255,255,.1)', line2='rgba(255,255,255,.24)', accent='#ff3cac', onaccent='#0d0a1f', acc2='#22d3ee', onacc2='#0d0a1f', footbg='#07051a', footink='#f4f1ff',
@@ -401,14 +375,6 @@ SPECS = [
   namefont='800 clamp(3rem,14vw,7rem)/.95 var(--f-display)', namett='uppercase', nameink='#ffe1f3', nameshadow='0 0 8px #ff3cac,0 0 24px #ff3cac,0 0 48px rgba(255,60,172,.6)',
   h2font='800 clamp(2rem,8vw,3rem)/1 var(--f-display)', h2tt='uppercase', h2ink='#a5f3ff', dnfont='700 1.08rem/1.25 var(--f-text)', dpfont='800 1.05rem/1 var(--f-num)', vegink='#b4ff39', hotink='#ffcf3f',
   extra='.dish{box-shadow:0 0 0 1px rgba(34,211,238,.25),0 0 24px -8px rgba(34,211,238,.4)}\n.sec-h h2{text-shadow:0 0 14px rgba(34,211,238,.6)}\n.sec-h h2::after{background:var(--acc2)!important}'),
-
- dict(code='mdc-016', label='Aura', slug='aura', about='ristorante moderno', demo='ristorante', venue=('Aura', 'Bologna'),
-  fonts=['fraunces-inter.css'], fdisplay=F('Fraunces', SERIF), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Fraunces', SERIF),
-  bg='#ecdfc8', bg2='#f7f0e2', card='#fffbf2', ink='#252c12', ink2='#4b5331', line='rgba(42,50,18,.16)', line2='rgba(42,50,18,.3)', accent='#5b6a2b', acc2='#e9d46f', onacc2='#252c12', footbg='#2a3212', footink='#f7f0e2',
-  mastbg='radial-gradient(60% 70% at 85% 25%,rgba(248,235,169,.18),transparent 70%),linear-gradient(165deg,#647431,#424e1d 70%)', mastink='#fffbf2',
-  mast='banner', sec='pill', dish='cards', cardr='26px', kickcolor='#f8eba9', logobg='#fffbf2', logor='50%',
-  namefont='500 clamp(3.4rem,15vw,7.2rem)/.92 var(--f-display)', h2font='600 clamp(2.2rem,8.5vw,3.2rem)/1 var(--f-display)', dnfont='600 1.2rem/1.2 var(--f-display)', dpfont='600 1.05rem/1 var(--f-num)',
-  extra='.mast{--mast-r:34px}\n.dish{box-shadow:0 1px 0 rgba(42,50,18,.08),0 14px 30px -20px rgba(42,50,18,.6)}'),
 
  dict(code='mdc-017', label='Il Focolare', slug='il-focolare', about='trattoria rustica', demo='osteria', venue=('Il Focolare', 'Arezzo'),
   fonts=['caveat-lora.css'], fdisplay=F('Lora', SERIF), ftext=F('Lora', SERIF), fui=F('Lora', SERIF), fnum=F('Lora', SERIF),
@@ -419,22 +385,6 @@ SPECS = [
   h2font='700 clamp(2.2rem,8.5vw,3.2rem)/1 var(--f-display)', dnfont='700 1.12rem/1.25 var(--f-display)', dpfont='700 1.05rem/1 var(--f-num)',
   extra=".mast-name{display:inline-block;padding:.12em .45em .18em;border-radius:14px;background:#f6ecd6;color:#3a2617;box-shadow:0 6px 0 #3e2717,inset 0 0 0 3px #a8322a}\n.mast .mast-name{max-width:100%}\n.sec-meta{font-family:'Caveat',cursive;font-size:1rem;letter-spacing:0;text-transform:none}"),
 
- dict(code='mdc-018', label='Vesuvio', slug='vesuvio', about='pizzeria napoletana, tovaglia a quadri', demo='pizzeria', venue=('Vesuvio', 'Napoli'),
-  fonts=['bowlbyone-inter.css'], fdisplay=F('Bowlby One', 'Impact,sans-serif'), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Bowlby One', 'Impact,sans-serif'),
-  bg='#fff4e0', bg2='#fbe6c2', card='#fffaf0', ink='#2a1610', ink2='#6c4e40', line='#ecd2a8', line2='#d2ad74', accent='#c8221a', acc2='#237523', footbg='#a91a14', footink='#fff4e0',
-  mastbg='linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25% 75%,rgba(255,255,255,.22) 75%) 0 0/40px 40px,linear-gradient(45deg,rgba(255,255,255,.22) 25%,transparent 25% 75%,rgba(255,255,255,.22) 75%) 20px 20px/40px 40px,#c8221a', mastink='#fff',
-  mast='banner', sec='pill', dish='cards', cardr='22px', kickcolor='#fff', logobg='#fff', logor='50%',
-  namefont='400 clamp(3.2rem,15vw,7.4rem)/.92 var(--f-display)', namett='uppercase', nameshadow='0 5px 0 #7d120d', tagfont='700 clamp(1.05rem,3.6vw,1.25rem)/1.4 var(--f-text)',
-  h2font='400 clamp(2rem,9vw,3.2rem)/1 var(--f-display)', h2tt='uppercase', dnfont='800 1.12rem/1.2 var(--f-text)', dpfont='400 1.05rem/1 var(--f-num)',
-  extra='.mast{--mast-r:28px}\n.dish{border:2px solid #ecd2a8}'),
-
- dict(code='mdc-019', label='La Piadaia', slug='la-piadaia', about='piadineria con le carte', demo='piadina', venue=('La Piadaia', 'Cesena'),
-  fonts=['fredoka-nunito.css'], fdisplay=F('Fredoka', SANS), ftext=F('Nunito', SANS), fui=F('Nunito', SANS), fnum=F('Fredoka', SANS),
-  bg='#fbf3e3', bg2='#f3e5c8', card='#fff', ink='#3a2418', ink2='#6e5444', line='#e6d2ad', line2='#cdb184', accent='#b3471f', acc2='#1f6f6a', footbg='#9a3a1c', footink='#fbf3e3',
-  mast='center', sec='pill', dish='cards', cardr='24px', r2='16px',
-  namefont='700 clamp(3.2rem,15vw,7rem)/.92 var(--f-display)', nameink='#b3471f', h2font='700 clamp(2rem,8vw,3rem)/1 var(--f-display)', dnfont='700 1.15rem/1.2 var(--f-display)', dpfont='700 1.05rem/1 var(--f-num)',
-  extra='.mast::before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:linear-gradient(45deg,#e7a83a 25%,transparent 25% 75%,#e7a83a 75%) 0 0/20px 20px,linear-gradient(45deg,#e7a83a 25%,transparent 25% 75%,#e7a83a 75%) 10px 10px/20px 20px,#9a3a1c}\n.mast{padding-top:calc(var(--s-4) + 20px)}\n.sec-no{background:#1f6f6a!important;color:#fff!important}'),
-
  dict(code='mdc-020', label='Zucchero Velo', slug='zucchero-velo', about='bar pasticceria', demo='pasticceria', venue=('Zucchero Velo', 'Torino'),
   fonts=['dmserifdisplay-dmsans.css'], fdisplay=F('DM Serif Display', SERIF), ftext=F('DM Sans', SANS), fui=F('DM Sans', SANS), fnum=F('DM Sans', SANS),
   bg='#fff8f0', bg2='#ffe3e8', card='#fff', ink='#4a2c2a', ink2='#7e5f5b', line='#f3d5da', line2='#e2b1ba', accent='#c43e5e', acc2='#9fd3ae', onacc2='#4a2c2a', footbg='#4a2c2a', footink='#fff8f0',
@@ -443,14 +393,6 @@ SPECS = [
   namefont='400 clamp(3.2rem,14vw,7rem)/.95 var(--f-display)', h2font='400 clamp(2.2rem,8.5vw,3.4rem)/1 var(--f-display)', dnfont='400 1.3rem/1.15 var(--f-display)', dpfont='700 1rem/1 var(--f-num)', cardshadow='0 18px 36px -24px rgba(74,44,42,.5)',
   extra='.mast-name .w:last-child{font-style:italic;color:var(--accent)}\n.mast-name .w:only-child{font-style:normal;color:var(--ink)}'),
 
- dict(code='mdc-021', label='The Copper Fox', slug='copper-fox', about='pub con insegna al neon', demo='pub', venue=('The Copper Fox', 'Milano'),
-  fonts=['bigshouldersdisplay-inter.css'], fdisplay=F('Big Shoulders Display', 'Impact,sans-serif'), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Big Shoulders Display', 'Impact,sans-serif'),
-  bg='#14100c', bg2='#2a2119', card='#1f1913', ink='#f3e7d6', ink2='#b6a28c', line='rgba(243,231,214,.1)', line2='rgba(243,231,214,.24)', accent='#f2a516', onaccent='#14100c', acc2='#3ff2e0', onacc2='#14100c', footbg='#0b0806', footink='#f3e7d6',
-  scheme='dark', mast='center', sec='line', dish='tiles', cardr='14px', barbg='rgba(20,16,12,.92)',
-  page='linear-gradient(rgba(20,16,12,.86),rgba(20,16,12,.86)),repeating-linear-gradient(0deg,#3a2a1f 0 2px,transparent 2px 28px),repeating-linear-gradient(90deg,#3a2a1f 0 2px,transparent 2px 56px),#14100c',
-  namefont='800 clamp(3rem,14vw,6.8rem)/.95 var(--f-display)', namett='uppercase', nameink='#eafffc', nameshadow='0 0 8px #3ff2e0,0 0 22px rgba(63,242,224,.6)',
-  h2font='800 clamp(2.4rem,10vw,4rem)/.95 var(--f-display)', h2tt='uppercase', h2ink='#f2a516', dnfont='800 1.45rem/1 var(--f-display)', dntt='uppercase', dpfont='800 1.5rem/1 var(--f-num)', vegink='#9bd38a', hotink='#ff8a5c',
-  extra='.mast-name{display:inline-block;padding:.15em .35em;border:3px solid #3ff2e0;border-radius:16px;box-shadow:0 0 14px rgba(63,242,224,.55),inset 0 0 14px rgba(63,242,224,.35)}\n.sec-h{border-bottom-color:#c87533}'),
 ]
 
 def theme_entry(s):

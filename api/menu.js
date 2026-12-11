@@ -12,14 +12,13 @@
 // =====================================================================
 import { qrPng } from './lib/qr-png.js';
 import { renderV2 } from '../engine/render.js';
-import { isV2 } from '../engine/themes.js';
+import { isV2, themeFor } from '../engine/themes.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://xzhbyxvlrxemujrqatbl.supabase.co';
 // chiave pubblica (publishable): può stare qui, i dati sono protetti dal database
 const SUPABASE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_sfam2xLCQig0550kvfkUdg_yGaU0IA_';
 // stesso indirizzo della home, della sitemap e del materiale (dsmenu.it/nomelocale): un solo dominio per Google
 const SITE = 'https://dsmenu.it';
-const DEFAULT_THEME = 'mdc-101';
 
 // ---------- utilità ----------
 const esc = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -92,7 +91,7 @@ function structuredData(r, url) {
 
 // ---------- pagina del menu: motore v2 per tutti i modelli ----------
 function render(r, { preview = false, lia = null, lang = null, basePath = null } = {}) {
-  const theme = isV2(r.theme) ? r.theme : DEFAULT_THEME;
+  const theme = themeFor(r.theme);
   let v = renderV2({ ...r, theme }, { theme, lang, preview: preview || !!lia, band: preview && !lia, basePath: basePath || `/${r.slug}` });
   if (!preview && !lia) v = v.replace('</head>', () => `${structuredData(r, `${SITE}/${r.slug}`)}</head>`).replace(/<\/body>/i, () => `${viewBeacon(r.slug)}</body>`);
   if (lia) v = v.replace('</head>', () => `${LIA_CSS}\n</head>`).replace(/<\/body>/i, () => `${liaScript(r, lia)}</body>`);

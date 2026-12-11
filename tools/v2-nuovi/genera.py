@@ -1,8 +1,6 @@
 # =====================================================================
 # Modelli ridisegnati a dicembre 2026 (al posto dei rifacimenti più deboli):
-#   mdc-004 Linea · mdc-014 Brace · mdc-016 Aura · mdc-017 Il Focolare
-#   mdc-018 Vesuvio · mdc-019 La Piadaia · mdc-020 Zucchero Velo · mdc-021 The Copper Fox
-#   mdc-006 Onda Blu · mdc-013 Bosforo Kebab · mdc-015 Sakura
+#   mdc-004 Linea · mdc-006 Onda Blu · mdc-013 Bosforo Kebab · mdc-015 Sakura · mdc-017 Il Focolare
 # Ogni modello: una base comune (struttura, tutta a variabili) + il suo stile.
 # python3 tools/v2-nuovi/genera.py  →  assets/v2/themes/n-<nome>.css
 # =====================================================================
@@ -152,93 +150,6 @@ body{font-stretch:100%}
 .act{border-radius:4px}
 """)
 
-# ------------------------------------------------------------------ mdc-014 · Brace (griglia, cartellini della macelleria)
-THEMES['n-brace'] = dict(code='mdc-014', label='Fuoco & Brace', about='carne alla brace con i cartellini della macelleria',
-fonts=[fontfaces('alfaslabone-nunito.css')],
-css=r"""
-:root{--bg:#171311;--bg-2:#2a2320;--card:#efe3cc;--ink:#f3eadb;--ink-2:#c9b9a3;--line:rgba(243,234,219,.14);--line-2:rgba(243,234,219,.3);
-  --accent:#e2552a;--on-accent:#1a0f0a;--veg:#9ccc7a;--hot:#ff8a5c;--paper-ink:#2b1d16;--paper-ink-2:#5a4436;--stamp:#a8261c;
-  --f-display:"Alfa Slab One",Georgia,serif;--f-text:"Nunito",system-ui,sans-serif;--f-ui:"Nunito",system-ui,sans-serif;--f-num:"Alfa Slab One",Georgia,serif;
-  --bar-bg:rgba(23,19,17,.94);--foot-bg:#0f0c0a;--foot-ink:#f3eadb;--sheet-bg:#211b18;--r-2:6px;--r-sheet:16px;color-scheme:dark}
-body{background:radial-gradient(120% 60% at 50% 0,#3a1d12 0,transparent 60%),var(--bg)}
-/* testata: le braci */
-.mast{padding-bottom:var(--s-7)}
-.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:radial-gradient(circle at 10% 100%,rgba(255,110,40,.55),transparent 40%),radial-gradient(circle at 40% 100%,rgba(255,150,60,.45),transparent 35%),radial-gradient(circle at 75% 100%,rgba(255,90,30,.5),transparent 40%);filter:blur(6px);pointer-events:none}
-.mast-kicker{display:inline-flex;padding:6px 10px;border:2px solid var(--accent);color:var(--accent);transform:rotate(-2deg)}
-.mast-name{margin-top:clamp(36px,9vw,72px);font:400 clamp(3rem,15vw,7.6rem)/.92 var(--f-display);color:var(--ink);text-shadow:0 0 30px rgba(226,85,42,.35)}
-.mast-name .w:nth-child(2){color:var(--accent)}
-.mast-tag{font:500 clamp(1.05rem,3.8vw,1.3rem)/1.45 var(--f-text);color:var(--ink-2)}
-.mast-rule{display:none}
-.idx a[aria-current]{background:var(--accent);color:var(--on-accent);border-radius:4px}
-.idx a{border-radius:4px}
-.note p{padding:var(--s-3) var(--s-4);border-left:4px solid var(--accent);background:var(--bg-2);color:var(--ink)}
-/* sezione: il timbro */
-.sec-h{text-align:left}
-.sec-no{display:inline-grid;place-items:center;width:54px;height:54px;margin-bottom:var(--s-3);border:3px double var(--accent);border-radius:50%;color:var(--accent);font:400 1.1rem/1 var(--f-num);transform:rotate(-8deg)}
-.sec-h h2{font:400 clamp(2rem,9vw,3rem)/1 var(--f-display)}
-.sec-sub{font:600 .95rem/1.4 var(--f-text)}
-/* piatti: i cartellini di carta da macelleria */
-.dishes{display:grid;gap:var(--s-4)}
-@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
-.dish{position:relative;background:var(--card);color:var(--paper-ink);border-radius:4px 18px 18px 4px;padding:var(--s-4) var(--s-4) var(--s-4) calc(var(--s-4) + 22px);box-shadow:0 14px 26px -16px rgba(0,0,0,.8)}
-.dish:nth-child(odd){transform:rotate(-.6deg)}.dish:nth-child(even){transform:rotate(.5deg)}
-.dish::before{content:"";position:absolute;left:12px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px #b9a789}
-.dish::after{content:"";position:absolute;left:34px;top:10px;bottom:10px;border-left:2px dashed rgba(43,29,22,.25)}
-.dish-in{padding-left:var(--s-3)}
-.dish-n{font:400 1.25rem/1.15 var(--f-display);color:var(--paper-ink)}
-.dish-p{font:400 1.25rem/1 var(--f-num);color:var(--stamp)}
-.dish-d{font:600 .93rem/1.45 var(--f-text);color:var(--paper-ink-2)}
-.dish .al,.dish .tag-lb{color:var(--paper-ink-2)}
-.dish .tag-veg{color:#2f6b25}.dish .tag-hot{color:var(--stamp)}
-.dish .flag:not(.f-consigliato){background:rgba(43,29,22,.1);color:var(--paper-ink)}
-.dish .f-consigliato{background:var(--stamp);color:#fff;transform:rotate(-3deg)}
-.dish .dish-add.dish-add.dish-add{color:var(--paper-ink-2)}
-.dish .dish-add.dish-add.dish-add[aria-pressed=true]{color:#c4122f}
-.tasting{background:var(--card);color:var(--paper-ink);border-radius:6px}
-.foot-name{font:400 clamp(2.2rem,10vw,4rem)/1 var(--f-display);color:var(--accent)}
-""")
-
-# ------------------------------------------------------------------ mdc-016 · Aura (cucina contemporanea a blocchi di colore)
-THEMES['n-aura'] = dict(code='mdc-016', label='Aura', about='cucina contemporanea a blocchi di colore',
-fonts=[fontfaces('syne-manrope.css')],
-css=r"""
-:root{--bg:#f4f1ea;--bg-2:#e7e2d6;--card:#fbf9f4;--ink:#1c1c1a;--ink-2:#4f4d47;--line:rgba(28,28,26,.14);--line-2:rgba(28,28,26,.35);
-  --accent:#3f5a3a;--on-accent:#fff;--veg:#3f5a3a;--hot:#a3361f;
-  --f-display:"Syne",system-ui,sans-serif;--f-text:"Manrope",system-ui,sans-serif;--f-ui:"Manrope",system-ui,sans-serif;--f-num:"Manrope",system-ui,sans-serif;
-  --bar-bg:rgba(244,241,234,.94);--foot-bg:#1c1c1a;--foot-ink:#f4f1ea;--sheet-bg:#f4f1ea;--r-2:0;--r-sheet:0;--r-pill:0}
-/* testata: il nome enorme in minuscolo, un quadrato pieno accanto */
-.mast-kicker{color:var(--ink-2)}
-.mast-name{margin-top:clamp(40px,10vw,96px);font:800 clamp(3.6rem,19vw,10rem)/.85 var(--f-display);letter-spacing:-.05em;text-transform:lowercase}
-.mast-name::after{content:"";display:inline-block;width:.22em;height:.22em;margin-left:.06em;background:var(--accent);vertical-align:baseline}
-.mast-rule{display:none}
-.mast-tag{font:500 clamp(1.1rem,4vw,1.45rem)/1.4 var(--f-text)}
-.idx a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
-.idx .n{opacity:1;color:var(--ink-2)}
-.note p{font:600 1rem/1.5 var(--f-text);border-top:2px solid var(--ink);padding-top:var(--s-3)}
-/* sezioni: ogni sezione è un blocco di colore a tutta larghezza */
-.sec{max-width:none;margin-top:0;padding:clamp(48px,10vw,88px) var(--gutter);background:var(--block,#dfe5d2)}
-.sec:nth-of-type(3n+2){--block:#ecc9b2}.sec:nth-of-type(3n){--block:#e8dcc0}
-.sec>*{max-width:var(--wrap);margin-inline:auto}
-main>.sec:first-of-type{margin-top:clamp(40px,8vw,72px)}
-.sec-h{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-4);align-items:end;margin-bottom:var(--s-5)}
-.sec-h>:not(.sec-no){grid-column:2}
-.sec-no{grid-row:1/span 3;font:800 clamp(4rem,20vw,7rem)/.8 var(--f-display);color:transparent;-webkit-text-stroke:2px var(--ink);letter-spacing:-.04em}
-.sec-h h2{font:800 clamp(2rem,9vw,3.2rem)/.95 var(--f-display);letter-spacing:-.03em;text-transform:lowercase}
-.sec-sub{font:600 .95rem/1.4 var(--f-text);color:var(--ink)}
-.sec-meta{color:var(--ink)}
-.dishes{border-top:2px solid var(--ink)}
-.dish{border-bottom:1px solid var(--line-2);padding:var(--s-4) 0}
-.dish-n{font:700 1.15rem/1.25 var(--f-text)}
-.dish-p{font:700 1.05rem/1 var(--f-num)}
-.dish-d{font:500 .95rem/1.5 var(--f-text);color:#3a3934}
-.al,.tag-lb{color:#3a3934}
-.flag:not(.f-consigliato){background:rgba(28,28,26,.1)}
-@media (min-width:900px){.dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-7)}}
-.tasting{background:var(--ink);color:var(--bg)}.tasting .tasting-k{color:#c9d6b4}.tasting-n{color:#d8d3c7}
-.foot{margin-top:0}
-.foot-name{font:800 clamp(2.6rem,12vw,5rem)/.9 var(--f-display);letter-spacing:-.04em;text-transform:lowercase}
-""")
-
 # ------------------------------------------------------------------ mdc-017 · Il Focolare (il quaderno della nonna)
 THEMES['n-quaderno'] = dict(code='mdc-017', label='Il Focolare', about='trattoria di famiglia, il quaderno delle ricette',
 fonts=[fontfaces('caveat-lora.css')],
@@ -277,178 +188,6 @@ body{background:linear-gradient(90deg,transparent 0 calc(var(--gutter) - 10px),r
 .tasting{background:#fff6c4;transform:rotate(1deg)}
 .foot-name{font:700 clamp(2.8rem,12vw,4.6rem)/1 var(--f-display)}
 .foot-info dd,.foot-al{font-style:italic}
-""")
-
-# ------------------------------------------------------------------ mdc-018 · Vesuvio (cartolina e francobolli di Napoli)
-THEMES['n-cartolina'] = dict(code='mdc-018', label='Vesuvio', about='pizza fritta, cartolina e francobolli di Napoli',
-fonts=[fontfaces('bowlbyone-inter.css')],
-css=r"""
-:root{--bg:#f2ecdf;--bg-2:#e4dcc9;--card:#fffdf7;--ink:#1b2a5e;--ink-2:#47527a;--line:rgba(27,42,94,.16);--line-2:rgba(27,42,94,.35);
-  --accent:#c8202f;--on-accent:#fff;--veg:#2b6a3a;--hot:#c8202f;--sun:#f2b441;
-  --f-display:"Bowlby One",Impact,sans-serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Bowlby One",Impact,sans-serif;
-  --bar-bg:rgba(242,236,223,.95);--foot-bg:#1b2a5e;--foot-ink:#f2ecdf;--sheet-bg:#fffdf7;--r-2:8px;--r-sheet:18px}
-/* testata: la cartolina, con il francobollo e il timbro */
-.mast{margin-top:var(--s-3);background:var(--card);border-radius:4px;box-shadow:0 18px 40px -24px rgba(27,42,94,.5);margin-inline:var(--gutter);padding:var(--s-4) var(--s-4) var(--s-6)}
-@media (min-width:1280px){.mast{margin-inline:auto}}
-.mast::before{content:"";position:absolute;right:18px;top:60px;width:58px;height:70px;background:radial-gradient(circle at 50% 120%,var(--sun) 0 30%,transparent 31%),linear-gradient(var(--accent),var(--accent));border:4px solid var(--card);outline:2px dashed var(--ink-2);transform:rotate(4deg)}
-.mast::after{content:"NAPOLI";position:absolute;right:66px;top:78px;display:grid;place-items:center;width:64px;height:64px;border:2px solid rgba(27,42,94,.4);border-radius:50%;font:700 .52rem/1 var(--f-ui);letter-spacing:.2em;color:rgba(27,42,94,.55);transform:rotate(-14deg)}
-.mast-kicker{color:var(--accent)}
-.mast-name{position:relative;z-index:1;margin-top:clamp(96px,26vw,120px);font:400 clamp(3rem,15vw,7rem)/.92 var(--f-display);color:var(--ink)}
-.mast-rule{height:10px;margin-top:var(--s-4);background:repeating-linear-gradient(90deg,var(--accent) 0 14px,var(--card) 14px 20px,var(--ink) 20px 34px,var(--card) 34px 40px)}
-.mast-tag{font:600 1.05rem/1.45 var(--f-text);color:var(--ink-2)}
-.idx a{border-radius:999px;color:var(--ink)}
-.idx a[aria-current]{background:var(--ink);color:#fff}
-.note p{padding:var(--s-3) var(--s-4);background:var(--sun);color:var(--ink);border-radius:8px;font-weight:600}
-/* sezione: un francobollo */
-.sec-h{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-items:center}
-.sec-h>:not(.sec-no){grid-column:2}
-.sec-no{grid-row:1/span 3;display:grid;place-items:center;width:54px;height:62px;background:var(--accent);color:#fff;font:400 1.2rem/1 var(--f-display);outline:2px dashed var(--accent);outline-offset:3px;transform:rotate(-3deg)}
-.sec-h h2{font:400 clamp(1.9rem,8vw,2.8rem)/1 var(--f-display);color:var(--ink)}
-.sec-sub{font:600 .95rem/1.4 var(--f-text)}
-/* piatti: il retro della cartolina, con le righe dell'indirizzo */
-.dishes{background:var(--card);border-radius:6px;padding:var(--s-2) var(--s-4);box-shadow:0 14px 30px -22px rgba(27,42,94,.55)}
-.dish{padding:var(--s-4) 0;border-bottom:1.5px dashed var(--line-2)}.dish:last-child{border-bottom:0}
-.dish-n{font:400 1.2rem/1.15 var(--f-display);color:var(--ink)}
-.dish-p{display:grid;place-items:center;min-width:62px;height:30px;padding:0 8px;border-radius:999px;background:var(--accent);color:#fff;font:400 .95rem/1 var(--f-num)}
-.dish-d{font:500 .94rem/1.45 var(--f-text)}
-@media (min-width:900px){.dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-7)}.dish:nth-last-child(2){border-bottom:0}}
-.flag{border-radius:999px}
-.tasting{border-radius:6px}
-.foot-name{font:400 clamp(2.4rem,11vw,4.2rem)/1 var(--f-display)}
-.foot::before{content:"";display:block;height:12px;margin:calc(-1 * clamp(48px,9vw,88px)) 0 clamp(40px,8vw,72px);background:repeating-linear-gradient(90deg,var(--accent) 0 14px,var(--foot-bg) 14px 20px,#f2ecdf 20px 34px,var(--foot-bg) 34px 40px)}
-""")
-
-# ------------------------------------------------------------------ mdc-019 · La Piadaia (chiosco in riviera, ombrelloni a righe)
-THEMES['n-riviera'] = dict(code='mdc-019', label='La Piadaia', about='chiosco di piadine in riviera, ombrelloni a righe',
-fonts=[fontfaces('fredoka-nunito.css')],
-css=r"""
-:root{--bg:#fbf3df;--bg-2:#f1e4c2;--card:#fff;--ink:#0f3550;--ink-2:#3d5a70;--line:rgba(15,53,80,.14);--line-2:rgba(15,53,80,.32);
-  --accent:#1666a3;--on-accent:#fff;--veg:#2a7a43;--hot:#d1431f;--sun:#ffc93c;--coral:#d4492a;
-  --f-display:"Fredoka",system-ui,sans-serif;--f-text:"Nunito",system-ui,sans-serif;--f-ui:"Nunito",system-ui,sans-serif;--f-num:"Fredoka",system-ui,sans-serif;
-  --bar-bg:rgba(251,243,223,.95);--foot-bg:#0f3550;--foot-ink:#fbf3df;--sheet-bg:#fffdf7;--r-2:16px;--r-sheet:24px}
-/* testata: la tenda a righe dell'ombrellone, con il bordo a festoni */
-.mast{padding-top:0;text-align:center}
-.mast::before{content:"";display:block;height:84px;margin:0 calc(-1 * var(--gutter)) var(--s-4);background:repeating-linear-gradient(90deg,var(--accent) 0 34px,#fff 34px 68px);-webkit-mask:radial-gradient(18px at 17px 100%,#0000 97%,#000) 0 0/34px 100%;mask:radial-gradient(18px at 17px 100%,#0000 97%,#000) 0 0/34px 100%}
-.mast-top{text-align:left}
-.mast-kicker{color:var(--accent)}
-.mast-name{margin-top:clamp(24px,7vw,56px);font:600 clamp(3.2rem,15vw,7rem)/.95 var(--f-display);color:var(--ink)}
-.mast-name .w:last-child{color:var(--coral)}.mast-name .w:only-child{color:var(--ink)}
-.mast-rule{width:96px;height:12px;margin:var(--s-4) auto 0;background:radial-gradient(circle at 6px 6px,var(--sun) 5px,transparent 5.5px) 0 0/24px 12px repeat-x}
-.mast-tag{margin-inline:auto;font:700 clamp(1.05rem,3.8vw,1.3rem)/1.45 var(--f-text);color:var(--ink-2)}
-.idx a{border-radius:999px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.idx a[aria-current]{background:var(--accent);color:#fff;box-shadow:none}
-.note p{margin-inline:auto;padding:var(--s-3) var(--s-4);border-radius:18px;background:var(--sun);color:var(--ink);font-weight:700;text-align:center}
-/* sezione: il titolo sull'onda */
-.sec-h{text-align:center}
-.sec-no{display:inline-grid;place-items:center;width:48px;height:48px;margin-bottom:var(--s-2);border-radius:50%;background:var(--sun);color:var(--ink);font:600 1.1rem/1 var(--f-display)}
-.sec-h h2{font:600 clamp(2.1rem,9vw,3.2rem)/1 var(--f-display);color:var(--accent)}
-.sec-h h2::after{content:"";display:block;width:120px;height:10px;margin:var(--s-2) auto 0;background:radial-gradient(10px at 50% -2px,#0000 90%,var(--coral)) 0 0/20px 10px;-webkit-mask:radial-gradient(10px at 50% 12px,#000 90%,#0000) 10px 0/20px 10px;mask:radial-gradient(10px at 50% 12px,#000 90%,#0000) 10px 0/20px 10px}
-.sec-sub{font:700 .95rem/1.4 var(--f-text)}
-.sec-meta{justify-content:center}
-/* piatti: schede bianche, prezzo sull'adesivo giallo */
-.dishes{display:grid;gap:var(--s-4)}
-@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
-.dish{background:var(--card);border-radius:22px;padding:var(--s-4) var(--s-4) var(--s-4) var(--s-5);box-shadow:0 2px 0 var(--line),0 16px 28px -20px rgba(15,53,80,.5)}
-.dish-n{font:600 1.3rem/1.1 var(--f-display);color:var(--ink)}
-.dish-p{display:grid;place-items:center;width:62px;height:62px;margin:-28px -6px 0 0;border-radius:50%;background:var(--sun);color:var(--ink);font:600 1rem/1 var(--f-num);transform:rotate(-10deg);box-shadow:0 6px 12px -6px rgba(0,0,0,.3)}
-.dish-head{align-items:start}
-.dish-d{font:600 .95rem/1.45 var(--f-text)}
-.flag{border-radius:999px}
-.tasting{border-radius:24px}
-.foot{border-radius:40px 40px 0 0}
-.foot-name{font:600 clamp(2.4rem,11vw,4.2rem)/1 var(--f-display);color:var(--sun)}
-.act{border-radius:999px}
-""")
-
-# ------------------------------------------------------------------ mdc-020 · Zucchero Velo (caffè storico liberty)
-THEMES['n-liberty'] = dict(code='mdc-020', label='Zucchero Velo', about='caffè storico liberty, verde bottiglia e oro',
-fonts=[fontfaces('josefinsans-librebaskerville.css')],
-css=r"""
-:root{--bg:#f3ead6;--bg-2:#e7dcc1;--card:#faf5e8;--ink:#173b30;--ink-2:#41594f;--line:rgba(23,59,48,.18);--line-2:rgba(23,59,48,.4);
-  --accent:#7a5c14;--on-accent:#fff;--gold:#b8923d;--veg:#2f6b3f;--hot:#9c2f1f;
-  --f-display:"Libre Baskerville",Georgia,serif;--f-text:"Libre Baskerville",Georgia,serif;--f-ui:"Josefin Sans",system-ui,sans-serif;--f-num:"Josefin Sans",system-ui,sans-serif;
-  --bar-bg:rgba(243,234,214,.95);--foot-bg:#173b30;--foot-ink:#f3ead6;--sheet-bg:#faf5e8;--r-2:2px;--r-sheet:6px}
-/* testata: la cornice dello specchio, con gli angoli */
-.mast{text-align:center}
-.mast-top{text-align:left}
-.mast-kicker{font:600 .78rem/1.3 var(--f-ui);letter-spacing:.24em;color:var(--accent)}
-.mast-name{position:relative;margin:clamp(40px,10vw,72px) auto 0;padding:var(--s-5) var(--s-4);max-width:560px;border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px;font:400 clamp(2.6rem,12vw,5.4rem)/1.02 var(--f-display);color:var(--ink)}
-.mast-name .w:last-child{font-style:italic}.mast-name .w:only-child{font-style:normal}
-.mast-name::before,.mast-name::after{content:"❧";position:absolute;font:400 1.3rem/1 var(--f-display);color:var(--gold);background:var(--bg);padding:0 8px}
-.mast-name::before{top:-.75em;left:50%;transform:translateX(-50%)}
-.mast-name::after{bottom:-.75em;left:50%;transform:translateX(-50%) rotate(180deg)}
-.mast-rule{display:none}
-.mast-tag{margin:var(--s-5) auto 0;font:italic 400 clamp(1.05rem,3.8vw,1.3rem)/1.5 var(--f-text);color:var(--ink-2)}
-.mast-meta{font-family:var(--f-ui);letter-spacing:.2em}
-.idx a{font:600 .82rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.idx .n{display:none}
-.idx a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gold)}
-.note p{margin-inline:auto;text-align:center;font:italic 400 1rem/1.6 var(--f-text);border-block:1px solid var(--gold);padding:var(--s-3) 0}
-.note{text-align:center}
-/* sezioni: titolo centrato con il fregio */
-.sec-h{text-align:center}
-.sec-no{display:none}
-.sec-h h2{font:400 clamp(2rem,8.5vw,3rem)/1.05 var(--f-display);color:var(--ink)}
-.sec-h h2::after{content:"✦";display:block;margin-top:var(--s-2);font-size:1rem;color:var(--gold)}
-.sec-sub{font:italic 400 1rem/1.4 var(--f-text)}
-.sec-meta{justify-content:center;font-family:var(--f-ui);letter-spacing:.18em}
-/* piatti: la carta del caffè, con i puntini fino al prezzo */
-.dishes{max-width:720px;margin-inline:auto}
-.dish{padding:var(--s-4) 0;border-bottom:1px solid var(--line)}
-.dish-head{grid-template-columns:minmax(0,auto) minmax(18px,1fr) auto}
-.dish-lead{display:block;align-self:end;margin-bottom:.4em;border-bottom:2px dotted var(--line-2)}
-.dish-n{font:400 1.18rem/1.3 var(--f-display);color:var(--ink)}
-.dish-p{font:600 1.05rem/1 var(--f-num);color:var(--accent);letter-spacing:.04em}
-.dish-d{font:italic 400 .93rem/1.55 var(--f-text)}
-.flag{border-radius:0;font-family:var(--f-ui);letter-spacing:.14em}
-.f-consigliato{background:var(--ink);color:var(--bg)}
-.tasting{border:2px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px;background:var(--card)}
-.foot{text-align:center}
-.foot-name{font:italic 400 clamp(2.2rem,10vw,3.8rem)/1.05 var(--f-display);color:#e5cf96}
-.foot-act,.foot-soc{justify-content:center}
-.foot-info dt{justify-content:center}
-""")
-
-# ------------------------------------------------------------------ mdc-021 · The Copper Fox (birrificio, etichette delle birre)
-THEMES['n-etichetta'] = dict(code='mdc-021', label='The Copper Fox', about='birrificio artigianale, le etichette delle birre',
-fonts=[fontfaces('bigshouldersdisplay-inter.css')],
-css=r"""
-:root{--bg:#11252a;--bg-2:#1b343a;--card:#f1e6d0;--ink:#f1e6d0;--ink-2:#b9c6c2;--line:rgba(241,230,208,.14);--line-2:rgba(241,230,208,.32);
-  --accent:#d07a3a;--on-accent:#1b120b;--veg:#9fd08a;--hot:#ff9a6a;--label-ink:#1f2a2b;--label-ink-2:#4c5552;--copper:#b5622b;
-  --f-display:"Big Shoulders Display",Impact,sans-serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Big Shoulders Display",Impact,sans-serif;
-  --bar-bg:rgba(17,37,42,.94);--foot-bg:#0b191c;--foot-ink:#f1e6d0;--sheet-bg:#162e33;--r-2:2px;--r-sheet:12px;color-scheme:dark}
-/* testata: lo stemma del birrificio */
-.mast{text-align:center}
-.mast-top{text-align:left}
-.mast-kicker{color:var(--accent)}
-.mast-name{margin:clamp(40px,10vw,72px) auto 0;padding:var(--s-5) var(--s-5) var(--s-4);max-width:640px;background:var(--accent);color:var(--on-accent);font:900 clamp(3rem,15vw,7.4rem)/.86 var(--f-display);text-transform:uppercase;letter-spacing:.01em;clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% calc(100% - 18px),calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px),0 18px)}
-.mast-rule{width:min(640px,100%);height:14px;margin:0 auto;background:linear-gradient(90deg,transparent 0 18px,var(--copper) 18px calc(100% - 18px),transparent 0);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 100%,18px 100%)}
-.mast-tag{margin:var(--s-4) auto 0;font:500 clamp(1.05rem,3.8vw,1.25rem)/1.45 var(--f-text);color:var(--ink-2)}
-.idx a{font:800 1.05rem/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.idx a[aria-current]{background:var(--accent);color:var(--on-accent);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
-.note p{padding:var(--s-3) var(--s-4);border:2px solid var(--accent);color:var(--ink)}
-.sec-h{text-align:center}
-.sec-no{display:inline-block;margin-bottom:var(--s-2);padding:4px 10px;border:2px solid var(--accent);color:var(--accent);font:800 .95rem/1 var(--f-display);letter-spacing:.14em}
-.sec-h h2{font:900 clamp(2.4rem,11vw,3.8rem)/.9 var(--f-display);text-transform:uppercase;letter-spacing:.02em}
-.sec-sub{font:500 .95rem/1.4 var(--f-text)}
-.sec-meta{justify-content:center}
-/* piatti: un'etichetta per birra, con gli angoli tagliati */
-.dishes{display:grid;gap:var(--s-4)}
-@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
-.dish{background:var(--card);color:var(--label-ink);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-5);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px var(--copper)}
-.dish-n{font:900 1.6rem/.95 var(--f-display);text-transform:uppercase;color:var(--label-ink);letter-spacing:.02em}
-.dish-p{font:900 1.5rem/1 var(--f-num);color:var(--copper)}
-.dish-d{font:600 .9rem/1.45 var(--f-text);color:var(--label-ink-2)}
-.dish .al,.dish .tag-lb{color:var(--label-ink-2)}
-.dish .tag-veg{color:#2c6b33}.dish .tag-hot{color:#a3381c}
-.dish .flag:not(.f-consigliato){background:rgba(31,42,43,.1);color:var(--label-ink)}
-.dish .f-consigliato{background:var(--label-ink);color:var(--card)}
-.dish .dish-add.dish-add.dish-add{color:var(--label-ink-2)}
-.dish .dish-add.dish-add.dish-add[aria-pressed=true]{color:#c4122f}
-.tasting{background:var(--card);color:var(--label-ink)}
-.foot{text-align:center}
-.foot-name{font:900 clamp(2.6rem,12vw,4.8rem)/.9 var(--f-display);text-transform:uppercase;color:var(--accent)}
-.foot-act,.foot-soc{justify-content:center}.foot-info dt{justify-content:center}
 """)
 
 # ------------------------------------------------------------------ mdc-006 · Onda Blu (pesce, la carta nautica)
@@ -537,51 +276,57 @@ css=r"""
 .foot-name{font:800 clamp(2rem,9vw,3.6rem)/1 var(--f-display)}
 """)
 
-# ------------------------------------------------------------------ mdc-015 · Sakura (sushi e izakaya, manifesto manga a retino)
-THEMES['n-manga'] = dict(code='mdc-015', label='Sakura', about='sushi e izakaya, manifesto manga con il retino rosa',
-fonts=[fontfaces('bebasneue-inter.css')],
+# ------------------------------------------------------------------ mdc-015 · Sakura (sushi elegante: prugna, oro e petali)
+THEMES['n-sakura'] = dict(code='mdc-015', label='Sakura', about='sushi elegante, prugna e oro con i petali di ciliegio',
+fonts=[fontfaces('cormorantgaramond-inter.css')],
 css=r"""
-:root{--bg:#fff7f9;--bg-2:#ffe3ec;--card:#fff;--ink:#121212;--ink-2:#404040;--line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.4);
-  --accent:#e0245e;--on-accent:#fff;--veg:#1d6b3a;--hot:#c4121f;--dots:radial-gradient(circle,rgba(224,36,94,.35) 1.6px,transparent 2px) 0 0/9px 9px;
-  --f-display:"Bebas Neue",Impact,sans-serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Bebas Neue",Impact,sans-serif;
-  --bar-bg:rgba(255,247,249,.95);--foot-bg:#121212;--foot-ink:#fff7f9;--sheet-bg:#fff;--r-2:0;--r-sheet:0}
-/* testata: la vignetta col retino e il sole rosso */
-.mast{margin:var(--s-3) var(--gutter) 0;padding:var(--s-4);border:4px solid var(--ink);background:var(--dots),var(--bg);overflow:hidden}
-@media (min-width:1280px){.mast{margin-inline:auto}}
-.mast::before{content:"";position:absolute;right:-40px;top:40px;width:190px;height:190px;border-radius:50%;background:var(--accent)}
-.mast::after{content:"寿司";position:absolute;right:14px;top:64px;writing-mode:vertical-rl;font:900 2.6rem/1 var(--f-text);color:#fff;letter-spacing:.1em}
-.mast-top,.mast-name,.mast-rule,.mast-tag,.mast-meta{position:relative;z-index:1}
-.mast-top{margin:calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0;padding:6px 8px 6px 12px;background:var(--ink);color:#fff}
-.mast-kicker{color:#fff}
-.langs a[aria-current]{background:#fff;color:var(--ink)}
-.mast-name{margin-top:clamp(72px,20vw,110px);max-width:7.5ch;font:400 clamp(4.4rem,22vw,10rem)/.82 var(--f-display);color:var(--ink);letter-spacing:.01em;text-shadow:4px 4px 0 #fff,6px 6px 0 var(--ink)}
-.mast-rule{display:none}
-.mast-tag{display:inline-block;max-width:28ch;margin-top:var(--s-4);padding:var(--s-2) var(--s-3);background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 0;font:700 1rem/1.35 var(--f-text)}
-.mast-meta{color:var(--ink)}
-.idx a{font:400 1.25rem/1 var(--f-display);letter-spacing:.04em;color:var(--ink)}
+:root{--bg:#f7eef0;--bg-2:#efdfe3;--card:#fffafb;--ink:#3b1f2b;--ink-2:#6a4a57;--line:rgba(59,31,43,.14);--line-2:rgba(59,31,43,.32);
+  --accent:#9c3554;--on-accent:#fff;--gold:#b0894a;--veg:#3b6b44;--hot:#9c3554;
+  --f-display:"Cormorant Garamond",Georgia,serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Inter",system-ui,sans-serif;
+  --bar-bg:rgba(247,238,240,.95);--foot-bg:#3b1f2b;--foot-ink:#f7eef0;--sheet-bg:#fffafb;--r-2:2px;--r-sheet:4px}
+/* petali che cadono, appena accennati */
+body{background:radial-gradient(6px 4px at 12% 18%,rgba(214,120,150,.35),transparent 70%),radial-gradient(5px 3px at 78% 9%,rgba(214,120,150,.3),transparent 70%),radial-gradient(6px 4px at 64% 31%,rgba(214,120,150,.28),transparent 70%),radial-gradient(4px 3px at 30% 44%,rgba(214,120,150,.25),transparent 70%),var(--bg);background-size:100% 900px,100% 900px,100% 900px,100% 900px,auto}
+/* testata: il nome in corsivo, il petalo sul filo d'oro, l'ideogramma del ciliegio */
+.mast{text-align:center;padding-bottom:var(--s-7)}
+.mast-top{text-align:left}
+.mast-kicker{font:500 .76rem/1.3 var(--f-ui);letter-spacing:.3em;color:var(--accent)}
+.mast::after{content:"桜";position:absolute;right:var(--gutter);top:64px;font:400 4.6rem/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:rgba(156,53,84,.14);pointer-events:none}
+.mast-name{position:relative;margin:clamp(56px,14vw,96px) auto 0;font:italic 500 clamp(3.6rem,17vw,8rem)/.95 var(--f-display);color:var(--ink);letter-spacing:-.01em}
+.mast-rule{position:relative;width:min(280px,70%);height:1px;margin:var(--s-5) auto 0;background:var(--gold)}
+.mast-rule::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50% 0;background:#d98aa1;transform:rotate(45deg)}
+.mast-tag{margin:var(--s-4) auto 0;font:italic 400 clamp(1.2rem,4.4vw,1.55rem)/1.4 var(--f-display);color:var(--ink-2)}
+.mast-meta{font:500 .7rem/1.6 var(--f-ui);letter-spacing:.24em}
+.idx a{font:500 .78rem/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
 .idx .n{display:none}
-.idx a[aria-current]{background:var(--ink);color:#fff;transform:skewX(-8deg)}
-.bar{box-shadow:0 3px 0 var(--ink)}
-.note p{padding:var(--s-3) var(--s-4);border:3px solid var(--ink);background:#fff;font-weight:600;box-shadow:5px 5px 0 var(--accent)}
-/* sezione: il titolo sulla striscia inclinata */
-.sec-h{position:relative}
-.sec-no{display:inline-block;padding:2px 10px;background:var(--accent);color:#fff;font:400 1.3rem/1.2 var(--f-display);transform:skewX(-10deg)}
-.sec-h h2{margin-top:var(--s-1);font:400 clamp(3rem,15vw,5rem)/.85 var(--f-display);letter-spacing:.01em}
-.sec-sub{font:600 .95rem/1.4 var(--f-text)}
-/* piatti: vignette con il bordo nero, il prezzo nel fumetto */
-.dishes{display:grid;gap:var(--s-4)}
-@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
-.dish{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
-.dish:nth-child(3n+2){box-shadow:6px 6px 0 var(--accent)}
-.dish-in{padding:var(--s-4)}
-.dish-n{font:400 1.7rem/.95 var(--f-display);letter-spacing:.02em}
-.dish-p{position:relative;padding:5px 10px;background:var(--ink);color:#fff;border-radius:14px 14px 14px 0;font:400 1.2rem/1 var(--f-num);letter-spacing:.04em}
-.dish-d{font:500 .93rem/1.45 var(--f-text)}
-.flag{border-radius:0;transform:skewX(-8deg)}
-.tasting{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--accent)}
-.foot{background:var(--dots),var(--foot-bg);background-size:9px 9px,auto}
-.foot-name{font:400 clamp(3rem,15vw,5.4rem)/.85 var(--f-display);color:#fff}
-.act{border-radius:0}
+.idx a[aria-current]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--gold),inset 0 -3px 0 var(--bg),inset 0 -4px 0 var(--gold)}
+.bar{box-shadow:0 1px 0 var(--line)}
+.note{text-align:center}
+.note p{display:inline-block;padding:var(--s-3) var(--s-5);border-block:1px solid var(--gold);font:italic 400 1.15rem/1.5 var(--f-display);color:var(--ink)}
+/* sezioni: titolo in corsivo tra due fili d'oro */
+.sec-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:var(--s-4);text-align:center}
+.sec-h>*{grid-column:2}
+.sec-h::before,.sec-h::after{content:"";grid-row:2;height:1px;background:var(--gold)}
+.sec-h::before{grid-column:1}.sec-h::after{grid-column:3}
+.sec-no{grid-row:1;font:500 .72rem/1 var(--f-ui);letter-spacing:.3em;color:var(--accent);margin-bottom:var(--s-2)}
+.sec-h h2{grid-row:2;font:italic 500 clamp(2.4rem,10vw,3.6rem)/1 var(--f-display);color:var(--ink)}
+.sec-sub{font:italic 400 1.1rem/1.4 var(--f-display)}
+.sec-meta{justify-content:center;letter-spacing:.2em}
+/* piatti: elenco con il filo d'oro fino al prezzo */
+.dishes{max-width:760px;margin-inline:auto}
+.dish{padding:var(--s-4) 0}
+.dish+.dish{border-top:1px solid var(--line)}
+.dish-head{grid-template-columns:minmax(0,auto) minmax(18px,1fr) auto}
+.dish-lead{display:block;align-self:end;margin-bottom:.5em;height:1px;background:var(--gold);opacity:.6}
+.dish-n{font:600 1.42rem/1.15 var(--f-display);color:var(--ink)}
+.dish-p{font:500 .98rem/1 var(--f-num);letter-spacing:.06em;color:var(--accent)}
+.dish-d{font:400 .93rem/1.55 var(--f-text)}
+.flag{border-radius:0;font-weight:600;letter-spacing:.16em}
+.f-consigliato{background:var(--ink);color:var(--bg)}
+.tasting{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px}
+.tasting h2{font-style:italic}
+.foot{text-align:center}
+.foot-name{font:italic 500 clamp(2.6rem,12vw,4.6rem)/1 var(--f-display)}
+.foot-act,.foot-soc{justify-content:center}.foot-info dt{justify-content:center}
 """)
 
 for slug, t in THEMES.items():

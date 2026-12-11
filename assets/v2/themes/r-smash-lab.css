@@ -105,7 +105,7 @@ body{background:radial-gradient(rgba(17,17,17,.12) 1.5px,transparent 1.6px) 0 0/
 .langs ul{display:flex;gap:2px;list-style:none}
 .langs a{display:grid;place-items:center;min-width:38px;min-height:38px;border-radius:var(--r-pill);text-decoration:none;opacity:.8}
 .langs a[aria-current]{opacity:1;background:var(--accent);color:var(--on-accent)}
-.mast-name{margin-top:clamp(20px,6vw,44px);font:400 clamp(3.2rem,16vw,8rem)/.9 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;color:inherit;text-shadow:4px 4px 0 #fff,8px 8px 0 #e0251b;text-wrap:balance}
+.mast-name{margin-top:clamp(20px,6vw,44px);font:400 clamp(3.2rem,16vw,8rem)/.9 var(--f-display);letter-spacing:-.01em;text-transform:uppercase;color:inherit;text-shadow:none;text-wrap:balance}
 .mast-name .w{display:inline-block}
 .mast-rule{display:none}
 .mast-tag{max-width:36ch;margin-top:var(--s-4);font:400 clamp(1.05rem,3.4vw,1.3rem)/1.45 var(--f-text);color:inherit;text-wrap:balance}
@@ -226,9 +226,7 @@ body{background:radial-gradient(rgba(17,17,17,.12) 1.5px,transparent 1.6px) 0 0/
 .picks-bar-n{background:var(--on-accent);color:var(--accent)}
 .lang-hint{background:var(--card);color:var(--ink);border-color:var(--line-2);font:600 .82rem/1 var(--f-ui)}
 
-.mast{text-align:center;color:var(--ink)}
-.mast-name,.mast-tag{margin-inline:auto}
-.mast-rule{margin-inline:auto}
+.mast{color:var(--ink)}
 
 .sec-h{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-3);align-items:center}
 .sec-h>:not(.sec-no){grid-column:2}
@@ -246,9 +244,16 @@ body{background:radial-gradient(rgba(17,17,17,.12) 1.5px,transparent 1.6px) 0 0/
 .dish-lead{display:none}
 
 /* ---------- tratti del modello ---------- */
+.mast{background:linear-gradient(rgba(224,37,27,.16) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(224,37,27,.16) 1px,transparent 1px) 0 0/22px 22px,#fffdf6;border-bottom:4px solid #111;padding-bottom:var(--s-6)}
+.mast-kicker{display:inline-flex;padding:4px 8px;border:2px solid #111;background:#fff;font-family:var(--f-ui)}
+.mast-name{margin-top:clamp(40px,10vw,72px);color:#111;letter-spacing:-.01em}
+.mast-name .w:last-child{color:#e0251b}
+.mast-rule{display:block;position:relative;height:16px;margin-top:var(--s-3);max-width:520px;border-inline:2px solid #111;background:linear-gradient(#111,#111) 0 50%/100% 2px no-repeat}
+.mast-rule::after{content:"100% manzo · 2 × 80 g";position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:0 8px;background:#fffdf6;font:700 .7rem/1.6 var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+.mast-tag{max-width:30ch;padding-left:var(--s-3);border-left:4px solid #e0251b;color:#111;font:600 1.05rem/1.45 var(--f-text)}
+.mast::after{content:"TESTATO";position:absolute;right:16px;top:74px;display:grid;place-items:center;width:84px;height:84px;border:3px solid #e0251b;border-radius:50%;color:#e0251b;font:400 .9rem/1 var(--f-display);transform:rotate(14deg)}
 .dish{border:3px solid #111}
 .dish-p{padding:6px 10px;border-radius:12px;background:#e0251b;transform:rotate(-3deg)}
-.mast-tag{display:inline-block;padding:8px 16px;border-radius:999px;background:#111;color:#ffd23f}
 .bar{background:#fff;border-bottom:3px solid #111}
 .sec{background:none}
 .note p{background:#fff;border:3px solid #111;border-radius:16px}

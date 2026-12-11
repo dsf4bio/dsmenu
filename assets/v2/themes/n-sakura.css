@@ -1,112 +1,112 @@
 /* =====================================================================
-   mdc-016 · "Aura" — cucina contemporanea a blocchi di colore
+   mdc-015 · "Sakura" — sushi elegante, prugna e oro con i petali di ciliegio
    Generato da tools/v2-nuovi/genera.py: modificare lì, non qui.
    ===================================================================== */
 @font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 400;
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/manrope-2ee76fc7.woff2) format('woff2');
+  src: url(/assets/fonts/cormorantgaramond-1b90877b.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 400;
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/manrope-f00cccc4.woff2) format('woff2');
+  src: url(/assets/fonts/cormorantgaramond-39cad610.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Cormorant Garamond';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/manrope-2ee76fc7.woff2) format('woff2');
+  src: url(/assets/fonts/cormorantgaramond-21114939.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Cormorant Garamond';
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/manrope-f00cccc4.woff2) format('woff2');
+  src: url(/assets/fonts/cormorantgaramond-e99b45a2.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Cormorant Garamond';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/assets/fonts/manrope-2ee76fc7.woff2) format('woff2');
+  src: url(/assets/fonts/cormorantgaramond-21114939.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Cormorant Garamond';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url(/assets/fonts/manrope-f00cccc4.woff2) format('woff2');
+  src: url(/assets/fonts/cormorantgaramond-e99b45a2.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400;
   font-display: swap;
-  src: url(/assets/fonts/manrope-2ee76fc7.woff2) format('woff2');
+  src: url(/assets/fonts/inter-749a3084.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400;
   font-display: swap;
-  src: url(/assets/fonts/manrope-f00cccc4.woff2) format('woff2');
+  src: url(/assets/fonts/inter-1ab1ad55.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Syne';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/syne-f2eba987.woff2) format('woff2');
+  src: url(/assets/fonts/inter-749a3084.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Syne';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
-  src: url(/assets/fonts/syne-c37e2fa5.woff2) format('woff2');
+  src: url(/assets/fonts/inter-1ab1ad55.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Syne';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 700;
   font-display: swap;
-  src: url(/assets/fonts/syne-f2eba987.woff2) format('woff2');
+  src: url(/assets/fonts/inter-749a3084.woff2) format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Syne';
+  font-family: 'Inter';
   font-style: normal;
-  font-weight: 800;
+  font-weight: 700;
   font-display: swap;
-  src: url(/assets/fonts/syne-c37e2fa5.woff2) format('woff2');
+  src: url(/assets/fonts/inter-1ab1ad55.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 body{font:400 1rem/1.55 var(--f-text)}
@@ -188,38 +188,50 @@ body{font:400 1rem/1.55 var(--f-text)}
 .btn-ghost{border-color:var(--line-2);color:var(--ink)}
 .sd-k0{font:700 .7rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
 .picks-bar{background:var(--ink);color:var(--bg);font:700 .86rem/1 var(--f-ui)}
-:root{--bg:#f4f1ea;--bg-2:#e7e2d6;--card:#fbf9f4;--ink:#1c1c1a;--ink-2:#4f4d47;--line:rgba(28,28,26,.14);--line-2:rgba(28,28,26,.35);
-  --accent:#3f5a3a;--on-accent:#fff;--veg:#3f5a3a;--hot:#a3361f;
-  --f-display:"Syne",system-ui,sans-serif;--f-text:"Manrope",system-ui,sans-serif;--f-ui:"Manrope",system-ui,sans-serif;--f-num:"Manrope",system-ui,sans-serif;
-  --bar-bg:rgba(244,241,234,.94);--foot-bg:#1c1c1a;--foot-ink:#f4f1ea;--sheet-bg:#f4f1ea;--r-2:0;--r-sheet:0;--r-pill:0}
-/* testata: il nome enorme in minuscolo, un quadrato pieno accanto */
-.mast-kicker{color:var(--ink-2)}
-.mast-name{margin-top:clamp(40px,10vw,96px);font:800 clamp(3.6rem,19vw,10rem)/.85 var(--f-display);letter-spacing:-.05em;text-transform:lowercase}
-.mast-name::after{content:"";display:inline-block;width:.22em;height:.22em;margin-left:.06em;background:var(--accent);vertical-align:baseline}
-.mast-rule{display:none}
-.mast-tag{font:500 clamp(1.1rem,4vw,1.45rem)/1.4 var(--f-text)}
-.idx a[aria-current]{color:var(--ink);box-shadow:inset 0 -3px 0 var(--accent)}
-.idx .n{opacity:1;color:var(--ink-2)}
-.note p{font:600 1rem/1.5 var(--f-text);border-top:2px solid var(--ink);padding-top:var(--s-3)}
-/* sezioni: ogni sezione è un blocco di colore a tutta larghezza */
-.sec{max-width:none;margin-top:0;padding:clamp(48px,10vw,88px) var(--gutter);background:var(--block,#dfe5d2)}
-.sec:nth-of-type(3n+2){--block:#ecc9b2}.sec:nth-of-type(3n){--block:#e8dcc0}
-.sec>*{max-width:var(--wrap);margin-inline:auto}
-main>.sec:first-of-type{margin-top:clamp(40px,8vw,72px)}
-.sec-h{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s-4);align-items:end;margin-bottom:var(--s-5)}
-.sec-h>:not(.sec-no){grid-column:2}
-.sec-no{grid-row:1/span 3;font:800 clamp(4rem,20vw,7rem)/.8 var(--f-display);color:transparent;-webkit-text-stroke:2px var(--ink);letter-spacing:-.04em}
-.sec-h h2{font:800 clamp(2rem,9vw,3.2rem)/.95 var(--f-display);letter-spacing:-.03em;text-transform:lowercase}
-.sec-sub{font:600 .95rem/1.4 var(--f-text);color:var(--ink)}
-.sec-meta{color:var(--ink)}
-.dishes{border-top:2px solid var(--ink)}
-.dish{border-bottom:1px solid var(--line-2);padding:var(--s-4) 0}
-.dish-n{font:700 1.15rem/1.25 var(--f-text)}
-.dish-p{font:700 1.05rem/1 var(--f-num)}
-.dish-d{font:500 .95rem/1.5 var(--f-text);color:#3a3934}
-.al,.tag-lb{color:#3a3934}
-.flag:not(.f-consigliato){background:rgba(28,28,26,.1)}
-@media (min-width:900px){.dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-7)}}
-.tasting{background:var(--ink);color:var(--bg)}.tasting .tasting-k{color:#c9d6b4}.tasting-n{color:#d8d3c7}
-.foot{margin-top:0}
-.foot-name{font:800 clamp(2.6rem,12vw,5rem)/.9 var(--f-display);letter-spacing:-.04em;text-transform:lowercase}
+:root{--bg:#f7eef0;--bg-2:#efdfe3;--card:#fffafb;--ink:#3b1f2b;--ink-2:#6a4a57;--line:rgba(59,31,43,.14);--line-2:rgba(59,31,43,.32);
+  --accent:#9c3554;--on-accent:#fff;--gold:#b0894a;--veg:#3b6b44;--hot:#9c3554;
+  --f-display:"Cormorant Garamond",Georgia,serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Inter",system-ui,sans-serif;
+  --bar-bg:rgba(247,238,240,.95);--foot-bg:#3b1f2b;--foot-ink:#f7eef0;--sheet-bg:#fffafb;--r-2:2px;--r-sheet:4px}
+/* petali che cadono, appena accennati */
+body{background:radial-gradient(6px 4px at 12% 18%,rgba(214,120,150,.35),transparent 70%),radial-gradient(5px 3px at 78% 9%,rgba(214,120,150,.3),transparent 70%),radial-gradient(6px 4px at 64% 31%,rgba(214,120,150,.28),transparent 70%),radial-gradient(4px 3px at 30% 44%,rgba(214,120,150,.25),transparent 70%),var(--bg);background-size:100% 900px,100% 900px,100% 900px,100% 900px,auto}
+/* testata: il nome in corsivo, il petalo sul filo d'oro, l'ideogramma del ciliegio */
+.mast{text-align:center;padding-bottom:var(--s-7)}
+.mast-top{text-align:left}
+.mast-kicker{font:500 .76rem/1.3 var(--f-ui);letter-spacing:.3em;color:var(--accent)}
+.mast::after{content:"桜";position:absolute;right:var(--gutter);top:64px;font:400 4.6rem/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color:rgba(156,53,84,.14);pointer-events:none}
+.mast-name{position:relative;margin:clamp(56px,14vw,96px) auto 0;font:italic 500 clamp(3.6rem,17vw,8rem)/.95 var(--f-display);color:var(--ink);letter-spacing:-.01em}
+.mast-rule{position:relative;width:min(280px,70%);height:1px;margin:var(--s-5) auto 0;background:var(--gold)}
+.mast-rule::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50% 0;background:#d98aa1;transform:rotate(45deg)}
+.mast-tag{margin:var(--s-4) auto 0;font:italic 400 clamp(1.2rem,4.4vw,1.55rem)/1.4 var(--f-display);color:var(--ink-2)}
+.mast-meta{font:500 .7rem/1.6 var(--f-ui);letter-spacing:.24em}
+.idx a{font:500 .78rem/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.idx .n{display:none}
+.idx a[aria-current]{color:var(--ink);box-shadow:inset 0 -1px 0 var(--gold),inset 0 -3px 0 var(--bg),inset 0 -4px 0 var(--gold)}
+.bar{box-shadow:0 1px 0 var(--line)}
+.note{text-align:center}
+.note p{display:inline-block;padding:var(--s-3) var(--s-5);border-block:1px solid var(--gold);font:italic 400 1.15rem/1.5 var(--f-display);color:var(--ink)}
+/* sezioni: titolo in corsivo tra due fili d'oro */
+.sec-h{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:var(--s-4);text-align:center}
+.sec-h>*{grid-column:2}
+.sec-h::before,.sec-h::after{content:"";grid-row:2;height:1px;background:var(--gold)}
+.sec-h::before{grid-column:1}.sec-h::after{grid-column:3}
+.sec-no{grid-row:1;font:500 .72rem/1 var(--f-ui);letter-spacing:.3em;color:var(--accent);margin-bottom:var(--s-2)}
+.sec-h h2{grid-row:2;font:italic 500 clamp(2.4rem,10vw,3.6rem)/1 var(--f-display);color:var(--ink)}
+.sec-sub{font:italic 400 1.1rem/1.4 var(--f-display)}
+.sec-meta{justify-content:center;letter-spacing:.2em}
+/* piatti: elenco con il filo d'oro fino al prezzo */
+.dishes{max-width:760px;margin-inline:auto}
+.dish{padding:var(--s-4) 0}
+.dish+.dish{border-top:1px solid var(--line)}
+.dish-head{grid-template-columns:minmax(0,auto) minmax(18px,1fr) auto}
+.dish-lead{display:block;align-self:end;margin-bottom:.5em;height:1px;background:var(--gold);opacity:.6}
+.dish-n{font:600 1.42rem/1.15 var(--f-display);color:var(--ink)}
+.dish-p{font:500 .98rem/1 var(--f-num);letter-spacing:.06em;color:var(--accent)}
+.dish-d{font:400 .93rem/1.55 var(--f-text)}
+.flag{border-radius:0;font-weight:600;letter-spacing:.16em}
+.f-consigliato{background:var(--ink);color:var(--bg)}
+.tasting{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:5px}
+.tasting h2{font-style:italic}
+.foot{text-align:center}
+.foot-name{font:italic 500 clamp(2.6rem,12vw,4.6rem)/1 var(--f-display)}
+.foot-act,.foot-soc{justify-content:center}.foot-info dt{justify-content:center}
