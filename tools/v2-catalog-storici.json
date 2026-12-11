@@ -286,57 +286,57 @@
  },
  "mdc-006": {
   "group": "sushi",
-  "emoji": "🐟",
-  "bg": "linear-gradient(160deg,#0b4f7c,#4fb3d9 60%,#f6efe2)",
+  "emoji": "⚓",
+  "bg": "linear-gradient(160deg,#e9f1f2,#d6e5e8 55%,#0d2f4f)",
   "qr": [
-   "#0b2f4a",
-   "#1e88c7"
+   "#0d2f4f",
+   "#c2412b"
   ],
   "short": {
-   "it": "pesce, onde, menu in 4 lingue",
-   "en": "seafood, waves, menu in 4 languages",
-   "es": "pescado, olas, menú en 4 idiomas",
-   "pt": "peixe, ondas, menu em 4 línguas",
-   "de": "Fisch, Wellen, Karte in 4 Sprachen",
-   "fr": "poisson, vagues, menu en 4 langues"
+   "it": "cucina di mare, carta nautica, menu in 4 lingue",
+   "en": "seafood, nautical chart, menu in 4 languages",
+   "es": "cocina de mar, carta náutica, menú en 4 idiomas",
+   "pt": "cozinha de mar, carta náutica, menu em 4 línguas",
+   "de": "Fischküche, Seekarte, Karte in 4 Sprachen",
+   "fr": "cuisine de la mer, carte marine, menu en 4 langues"
   },
   "desc": {
-   "it": "Cucina di mare: blu profondo con l’onda in testata, schede bianche e piatti di pesce in evidenza.",
-   "en": "Seafood restaurant: deep blue with a wave in the header, white cards and fish dishes in the spotlight.",
-   "es": "Cocina de mar: azul profundo con la ola en la cabecera, fichas blancas y platos de pescado destacados.",
-   "pt": "Cozinha do mar: azul profundo com a onda no cabeçalho, cartões brancos e pratos de peixe em destaque.",
-   "de": "Fischküche: tiefes Blau mit der Welle im Kopf, weiße Karten und Fischgerichte im Mittelpunkt.",
-   "fr": "Cuisine de la mer : bleu profond avec la vague en en-tête, fiches blanches et plats de poisson en vedette."
+   "it": "Cucina di mare sulla carta nautica: reticolo e linee di profondità, rosa dei venti in testata e una boa rossa per ogni piatto.",
+   "en": "Seafood on a nautical chart: grid and depth lines, a compass rose in the header and a red buoy for every dish.",
+   "es": "Cocina de mar sobre una carta náutica: cuadrícula y líneas de profundidad, rosa de los vientos en la cabecera y una boya roja por plato.",
+   "pt": "Cozinha de mar numa carta náutica: quadrícula e linhas de profundidade, rosa dos ventos no cabeçalho e uma boia vermelha por prato.",
+   "de": "Fischküche auf der Seekarte: Raster und Tiefenlinien, eine Windrose im Kopf und eine rote Boje für jedes Gericht.",
+   "fr": "Cuisine de la mer sur une carte marine : quadrillage et lignes de profondeur, rose des vents en en-tête et une bouée rouge pour chaque plat."
   },
   "tags": {
    "it": [
     "Pesce",
-    "Mare",
+    "Carta nautica",
     "4 lingue"
    ],
    "en": [
     "Seafood",
-    "Sea",
+    "Nautical chart",
     "4 languages"
    ],
    "es": [
     "Pescado",
-    "Mar",
+    "Carta náutica",
     "4 idiomas"
    ],
    "pt": [
     "Peixe",
-    "Mar",
+    "Carta náutica",
     "4 línguas"
    ],
    "de": [
     "Fisch",
-    "Meer",
+    "Seekarte",
     "4 Sprachen"
    ],
    "fr": [
     "Poisson",
-    "Mer",
+    "Carte marine",
     "4 langues"
    ]
   }
@@ -686,56 +686,56 @@
  "mdc-013": {
   "group": "street",
   "emoji": "🥙",
-  "bg": "linear-gradient(160deg,#0b1730,#12224a 55%,#e63946)",
+  "bg": "linear-gradient(160deg,#1c3f94,#138a83 55%,#c8442f)",
   "qr": [
-   "#13284a",
-   "#d62839"
+   "#14244f",
+   "#1c3f94"
   ],
   "short": {
-   "it": "kebab e street food, menu in 4 lingue",
-   "en": "kebab and street food, menu in 4 languages",
-   "es": "kebab y street food, menú en 4 idiomas",
-   "pt": "kebab e street food, menu em 4 línguas",
-   "de": "Kebab und Streetfood, Karte in 4 Sprachen",
-   "fr": "kebab et street food, menu en 4 langues"
+   "it": "kebab e street food, piastrelle di Iznik, menu in 4 lingue",
+   "en": "kebab and street food, Iznik tiles, menu in 4 languages",
+   "es": "kebab y street food, azulejos de Iznik, menú en 4 idiomas",
+   "pt": "kebab e street food, azulejos de Iznik, menu em 4 línguas",
+   "de": "Kebab und Street Food, Iznik-Fliesen, Karte in 4 Sprachen",
+   "fr": "kebab et street food, carreaux d’Iznik, menu en 4 langues"
   },
   "desc": {
-   "it": "Kebab e street food: notte blu, insegna al neon rossa e una fascia di piastrelle sotto la testata.",
-   "en": "Kebab and street food: blue night, a red neon sign and a band of tiles under the header.",
-   "es": "Kebab y street food: noche azul, rótulo de neón rojo y una franja de azulejos bajo la cabecera.",
-   "pt": "Kebab e street food: noite azul, letreiro de néon vermelho e uma faixa de azulejos sob o cabeçalho.",
-   "de": "Kebab und Streetfood: blaue Nacht, rote Neonschrift und ein Fliesenband unter dem Kopf.",
-   "fr": "Kebab et street food : nuit bleue, enseigne néon rouge et une frise de carreaux sous l’en-tête."
+   "it": "Kebab e street food: la testata è un pannello di piastrelle di Iznik blu, turchese e corallo, con il nome sotto un arco.",
+   "en": "Kebab and street food: the header is a panel of blue, turquoise and coral Iznik tiles, with the name under an arch.",
+   "es": "Kebab y street food: la cabecera es un panel de azulejos de Iznik azul, turquesa y coral, con el nombre bajo un arco.",
+   "pt": "Kebab e street food: o cabeçalho é um painel de azulejos de Iznik azul, turquesa e coral, com o nome sob um arco.",
+   "de": "Kebab und Street Food: der Kopf ist eine Wand aus blauen, türkisen und korallenroten Iznik-Fliesen, der Name unter einem Bogen.",
+   "fr": "Kebab et street food : l’en-tête est un panneau de carreaux d’Iznik bleu, turquoise et corail, avec le nom sous une arche."
   },
   "tags": {
    "it": [
     "Kebab",
-    "Neon",
+    "Iznik",
     "4 lingue"
    ],
    "en": [
     "Kebab",
-    "Neon",
+    "Iznik",
     "4 languages"
    ],
    "es": [
     "Kebab",
-    "Neón",
+    "Iznik",
     "4 idiomas"
    ],
    "pt": [
     "Kebab",
-    "Néon",
+    "Iznik",
     "4 línguas"
    ],
    "de": [
     "Kebab",
-    "Neon",
+    "Iznik",
     "4 Sprachen"
    ],
    "fr": [
     "Kebab",
-    "Néon",
+    "Iznik",
     "4 langues"
    ]
   }
@@ -800,56 +800,56 @@
  "mdc-015": {
   "group": "sushi",
   "emoji": "🍣",
-  "bg": "linear-gradient(160deg,#0d0a1f,#7b5cff 55%,#ff3cac)",
+  "bg": "radial-gradient(circle,rgba(224,36,94,.45) 2px,transparent 2.5px) 0 0/10px 10px,linear-gradient(160deg,#fff7f9,#e0245e)",
   "qr": [
-   "#24104a",
-   "#d63fbf"
+   "#121212",
+   "#e0245e"
   ],
   "short": {
-   "it": "sushi, neon, menu in 4 lingue",
-   "en": "sushi, neon, menu in 4 languages",
-   "es": "sushi, neón, menú en 4 idiomas",
-   "pt": "sushi, néon, menu em 4 línguas",
-   "de": "Sushi, Neon, Karte in 4 Sprachen",
-   "fr": "sushi, néon, menu en 4 langues"
+   "it": "sushi e izakaya, manifesto manga, menu in 4 lingue",
+   "en": "sushi and izakaya, manga poster, menu in 4 languages",
+   "es": "sushi e izakaya, cartel manga, menú en 4 idiomas",
+   "pt": "sushi e izakaya, cartaz manga, menu em 4 línguas",
+   "de": "Sushi und Izakaya, Manga-Plakat, Karte in 4 Sprachen",
+   "fr": "sushi et izakaya, affiche manga, menu en 4 langues"
   },
   "desc": {
-   "it": "Sushi al neon: viola notte, insegna rosa luminosa, titoli azzurri e schede con il bordo che si accende.",
-   "en": "Neon sushi: night purple, a glowing pink sign, light-blue headings and cards with glowing edges.",
-   "es": "Sushi de neón: violeta noche, rótulo rosa luminoso, títulos celestes y fichas con el borde encendido.",
-   "pt": "Sushi de néon: violeta noite, letreiro rosa luminoso, títulos azul-claro e cartões com a borda acesa.",
-   "de": "Neon-Sushi: nachtlila, leuchtend rosa Schrift, hellblaue Titel und Karten mit leuchtendem Rand.",
-   "fr": "Sushi néon : violet nuit, enseigne rose lumineuse, titres bleu clair et fiches au bord lumineux."
+   "it": "Sushi e izakaya come un manifesto manga: retino rosa, sole rosso, vignette con il bordo nero e i prezzi nei fumetti.",
+   "en": "Sushi and izakaya like a manga poster: pink halftone, red sun, black-bordered panels and prices in speech bubbles.",
+   "es": "Sushi e izakaya como un cartel manga: trama rosa, sol rojo, viñetas con borde negro y precios en bocadillos.",
+   "pt": "Sushi e izakaya como um cartaz manga: retícula rosa, sol vermelho, vinhetas com contorno preto e preços em balões.",
+   "de": "Sushi und Izakaya wie ein Manga-Plakat: rosa Raster, rote Sonne, schwarz umrandete Panels und Preise in Sprechblasen.",
+   "fr": "Sushi et izakaya comme une affiche manga : trame rose, soleil rouge, cases bordées de noir et prix dans des bulles."
   },
   "tags": {
    "it": [
     "Sushi",
-    "Neon",
+    "Manga",
     "4 lingue"
    ],
    "en": [
     "Sushi",
-    "Neon",
+    "Manga",
     "4 languages"
    ],
    "es": [
     "Sushi",
-    "Neón",
+    "Manga",
     "4 idiomas"
    ],
    "pt": [
     "Sushi",
-    "Néon",
+    "Manga",
     "4 línguas"
    ],
    "de": [
     "Sushi",
-    "Neon",
+    "Manga",
     "4 Sprachen"
    ],
    "fr": [
     "Sushi",
-    "Néon",
+    "Manga",
     "4 langues"
    ]
   }

@@ -238,7 +238,7 @@ DISH = {
 }
 
 # ridisegnati da capo in tools/v2-nuovi/genera.py (dicembre 2026)
-SOSTITUITI = {'mdc-004', 'mdc-014', 'mdc-016', 'mdc-017', 'mdc-018', 'mdc-019', 'mdc-020', 'mdc-021'}
+SOSTITUITI = {'mdc-006', 'mdc-013', 'mdc-015', 'mdc-004', 'mdc-014', 'mdc-016', 'mdc-017', 'mdc-018', 'mdc-019', 'mdc-020', 'mdc-021'}
 
 def css(spec):
     v = dict(DEFAULTS); v.update(spec)
@@ -479,8 +479,8 @@ if __name__ == '__main__':
         v = dict(DEFAULTS); v.update(s)
         open(os.path.join(OUT, f"r-{v['slug']}.css"), 'w', encoding='utf-8').write(css(s))
         entries[s['code']] = theme_entry(s)
-    js = ('// Generato da tools/v2-remake/genera.py: 13 dei 21 modelli storici rifatti sul motore v2\n'
-          '// (gli altri 8 sono in engine/themes.js, da tools/v2-nuovi/genera.py).\n'
+    js = ('// Generato da tools/v2-remake/genera.py: 10 dei 21 modelli storici rifatti sul motore v2\n'
+          '// (gli altri 11 sono in engine/themes.js, da tools/v2-nuovi/genera.py).\n'
           '// Stessi codici di sempre (mdc-001 … mdc-021): i menu esistenti cambiano solo d\'aspetto.\n'
           f'export const REMAKE_THEMES = {json.dumps(entries, ensure_ascii=False, indent=2)};\n')
     open(os.path.join(ROOT, 'engine', 'themes-remake.js'), 'w', encoding='utf-8').write(js)

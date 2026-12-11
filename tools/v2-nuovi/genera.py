@@ -2,6 +2,7 @@
 # Modelli ridisegnati a dicembre 2026 (al posto dei rifacimenti più deboli):
 #   mdc-004 Linea · mdc-014 Brace · mdc-016 Aura · mdc-017 Il Focolare
 #   mdc-018 Vesuvio · mdc-019 La Piadaia · mdc-020 Zucchero Velo · mdc-021 The Copper Fox
+#   mdc-006 Onda Blu · mdc-013 Bosforo Kebab · mdc-015 Sakura
 # Ogni modello: una base comune (struttura, tutta a variabili) + il suo stile.
 # python3 tools/v2-nuovi/genera.py  →  assets/v2/themes/n-<nome>.css
 # =====================================================================
@@ -448,6 +449,139 @@ css=r"""
 .foot{text-align:center}
 .foot-name{font:900 clamp(2.6rem,12vw,4.8rem)/.9 var(--f-display);text-transform:uppercase;color:var(--accent)}
 .foot-act,.foot-soc{justify-content:center}.foot-info dt{justify-content:center}
+""")
+
+# ------------------------------------------------------------------ mdc-006 · Onda Blu (pesce, la carta nautica)
+THEMES['n-nautica'] = dict(code='mdc-006', label='Onda Blu', about='cucina di mare sulla carta nautica',
+fonts=[fontfaces('dmserifdisplay-dmsans.css')],
+css=r"""
+:root{--bg:#e9f1f2;--bg-2:#d6e5e8;--card:#f7fbfb;--ink:#0d2f4f;--ink-2:#3c5a72;--line:rgba(13,47,79,.16);--line-2:rgba(13,47,79,.38);
+  --accent:#c2412b;--on-accent:#fff;--veg:#2a6b45;--hot:#b3361f;--depth:rgba(13,47,79,.09);
+  --f-display:"DM Serif Display",Georgia,serif;--f-text:"DM Sans",system-ui,sans-serif;--f-ui:"DM Sans",system-ui,sans-serif;--f-num:"DM Sans",system-ui,sans-serif;
+  --bar-bg:rgba(233,241,242,.95);--foot-bg:#0d2f4f;--foot-ink:#e9f1f2;--sheet-bg:#f7fbfb;--r-2:2px;--r-sheet:10px}
+/* la carta nautica: linee di profondità e reticolo */
+body{background:radial-gradient(circle at 85% 12%,transparent 0 60px,var(--depth) 61px 62px,transparent 63px 110px,var(--depth) 111px 112px,transparent 113px 170px,var(--depth) 171px 172px,transparent 173px),linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(var(--line) 1px,transparent 1px) 0 0/80px 80px,var(--bg);background-attachment:scroll}
+.mast{padding-bottom:var(--s-7)}
+.mast-kicker{color:var(--accent)}
+/* rosa dei venti */
+.mast::after{content:"";position:absolute;right:var(--gutter);top:70px;width:76px;height:76px;border-radius:50%;border:1.5px solid var(--ink);background:conic-gradient(from 0deg,var(--ink) 0 2deg,transparent 2deg 88deg,var(--ink) 88deg 92deg,transparent 92deg 178deg,var(--ink) 178deg 182deg,transparent 182deg 268deg,var(--ink) 268deg 272deg,transparent 272deg),radial-gradient(circle,var(--accent) 0 5px,transparent 6px);opacity:.85}
+.mast-name{margin-top:clamp(84px,22vw,120px);font:400 clamp(3.2rem,15vw,7.2rem)/.95 var(--f-display);color:var(--ink)}
+.mast-name .w:last-child{font-style:normal;color:var(--accent)}.mast-name .w:only-child{color:var(--ink)}
+.mast-rule{height:10px;margin-top:var(--s-4);background:linear-gradient(90deg,var(--ink) 0 50%,transparent 50%) 0 0/40px 3px repeat-x,linear-gradient(90deg,transparent 0 50%,var(--ink) 50%) 0 7px/40px 3px repeat-x}
+.mast-tag{font:400 clamp(1.15rem,4vw,1.45rem)/1.4 var(--f-display);font-style:italic}
+.mast-meta{font-variant-numeric:tabular-nums}
+.idx a{border-radius:2px;color:var(--ink)}
+.idx a[aria-current]{background:var(--ink);color:#fff}
+.note p{padding:var(--s-3) var(--s-4);background:var(--card);border-left:4px solid var(--accent);box-shadow:0 1px 0 var(--line)}
+/* sezione: l'etichetta della carta con le coordinate */
+.sec-h{display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:var(--s-3);padding-bottom:var(--s-3);border-bottom:2px solid var(--ink)}
+.sec-h>*{grid-column:1}
+.sec-no{grid-column:2;grid-row:1/span 3;align-self:start;font:700 .72rem/1.3 var(--f-num);letter-spacing:.12em;color:var(--ink-2);text-align:right}
+.sec-no::before{content:"N 44°";display:block}
+.sec-h h2{font:400 clamp(2.2rem,9vw,3.2rem)/1 var(--f-display)}
+.sec-sub{font:italic 400 1.05rem/1.4 var(--f-display)}
+/* piatti: segnati come le profondità, con la boa rossa */
+.dish{padding:var(--s-4) 0;border-bottom:1px dashed var(--line-2)}
+.dish-head{grid-template-columns:minmax(0,auto) minmax(18px,1fr) auto}
+.dish-lead{display:block;align-self:end;margin-bottom:.45em;height:1px;background:repeating-linear-gradient(90deg,var(--line-2) 0 3px,transparent 3px 7px)}
+.dish-n{font:400 1.3rem/1.15 var(--f-display)}
+.dish-n::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:.15em}
+.dish-p{font:700 1.02rem/1 var(--f-num)}
+.dish-d{font:400 .95rem/1.5 var(--f-text)}
+.flag{border-radius:2px}
+@media (min-width:900px){.dishes{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s-7)}}
+.tasting{border:2px solid var(--ink)}
+.foot-name{font:400 clamp(2.4rem,11vw,4.4rem)/1 var(--f-display)}
+""")
+
+# ------------------------------------------------------------------ mdc-013 · Bosforo Kebab (le piastrelle di Iznik)
+THEMES['n-iznik'] = dict(code='mdc-013', label='Bosforo Kebab', about='kebab e street food con le piastrelle di Iznik',
+fonts=[fontfaces('unbounded-inter.css')],
+css=r"""
+:root{--bg:#fbf8f1;--bg-2:#efe8da;--card:#fff;--ink:#14244f;--ink-2:#44507a;--line:rgba(20,36,79,.14);--line-2:rgba(20,36,79,.32);
+  --accent:#1c3f94;--on-accent:#fff;--tq:#138a83;--coral:#c8442f;--veg:#1d6b47;--hot:#c8442f;
+  --tile:radial-gradient(circle at 50% 50%,var(--coral) 0 5px,transparent 5.5px),radial-gradient(circle at 0 0,var(--tq) 0 11px,transparent 11.5px),radial-gradient(circle at 100% 0,var(--tq) 0 11px,transparent 11.5px),radial-gradient(circle at 0 100%,var(--tq) 0 11px,transparent 11.5px),radial-gradient(circle at 100% 100%,var(--tq) 0 11px,transparent 11.5px),conic-gradient(from 45deg,#1c3f94 0 25%,#fff 0 50%,#1c3f94 0 75%,#fff 0) 0 0/36px 36px;
+  --f-display:"Unbounded",system-ui,sans-serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Unbounded",system-ui,sans-serif;
+  --bar-bg:rgba(251,248,241,.95);--foot-bg:#14244f;--foot-ink:#fbf8f1;--sheet-bg:#fff;--r-2:10px;--r-sheet:20px}
+/* testata: il pannello di piastrelle con l'arco */
+.mast{padding-top:0}
+.mast::before{content:"";display:block;height:190px;margin:0 calc(-1 * var(--gutter)) 0;background:var(--tile);background-size:36px 36px}
+.mast-top{position:absolute;left:var(--gutter);right:var(--gutter);top:14px;padding:6px 6px 6px 12px;border-radius:999px;background:var(--bg)}
+.mast-kicker{color:var(--accent)}
+.mast-name{position:relative;margin:-84px auto 0;max-width:min(620px,88%);padding:var(--s-5) var(--s-4) var(--s-4);border-radius:999px 999px 0 0;background:var(--bg);text-align:center;font:800 clamp(2.4rem,11vw,5.4rem)/1 var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.mast-name .w:last-child{color:var(--coral)}.mast-name .w:only-child{color:var(--ink)}
+.mast-rule{width:140px;height:8px;margin:var(--s-2) auto 0;background:radial-gradient(circle,var(--tq) 3px,transparent 3.5px) 0 50%/14px 8px repeat-x}
+.mast-tag{margin:var(--s-3) auto 0;text-align:center;font:500 clamp(1.05rem,3.8vw,1.3rem)/1.45 var(--f-text);color:var(--ink-2)}
+.mast-meta{text-align:center}
+.idx a{border-radius:999px;color:var(--ink);font-weight:700}
+.idx a[aria-current]{background:var(--accent);color:#fff}
+.note p{padding:var(--s-3) var(--s-4);border-radius:14px;background:#e3f1ef;color:var(--ink);font-weight:600}
+/* sezione: titolo tra due piastrelle */
+.sec-h{text-align:center}
+.sec-no{display:block;width:44px;height:44px;margin:0 auto var(--s-3);border-radius:8px;background:var(--tile);background-size:44px 44px;color:transparent;font-size:0;transform:rotate(45deg)}
+.sec-h h2{font:800 clamp(1.8rem,8vw,2.8rem)/1.05 var(--f-display);color:var(--accent);letter-spacing:-.01em}
+.sec-sub{font:500 .98rem/1.4 var(--f-text)}
+.sec-meta{justify-content:center}
+/* piatti: schede con il bordo di piastrelle in alto */
+.dishes{display:grid;gap:var(--s-4)}
+@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
+.dish{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 14px 28px -20px rgba(20,36,79,.5)}
+.dish::before{content:"";display:block;height:10px;background:var(--tile);background-size:20px 20px}
+.dish-in{padding:var(--s-4)}
+.dish-n{font:800 1.05rem/1.25 var(--f-display);letter-spacing:-.01em}
+.dish-p{font:800 1rem/1 var(--f-num);color:var(--coral)}
+.dish-d{font:400 .95rem/1.5 var(--f-text)}
+.flag{border-radius:999px}
+.tasting{border-radius:20px}
+.foot::before{content:"";display:block;height:28px;margin:calc(-1 * clamp(48px,9vw,88px)) 0 clamp(40px,8vw,72px);background:var(--tile);background-size:28px 28px}
+.foot-name{font:800 clamp(2rem,9vw,3.6rem)/1 var(--f-display)}
+""")
+
+# ------------------------------------------------------------------ mdc-015 · Sakura (sushi e izakaya, manifesto manga a retino)
+THEMES['n-manga'] = dict(code='mdc-015', label='Sakura', about='sushi e izakaya, manifesto manga con il retino rosa',
+fonts=[fontfaces('bebasneue-inter.css')],
+css=r"""
+:root{--bg:#fff7f9;--bg-2:#ffe3ec;--card:#fff;--ink:#121212;--ink-2:#404040;--line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.4);
+  --accent:#e0245e;--on-accent:#fff;--veg:#1d6b3a;--hot:#c4121f;--dots:radial-gradient(circle,rgba(224,36,94,.35) 1.6px,transparent 2px) 0 0/9px 9px;
+  --f-display:"Bebas Neue",Impact,sans-serif;--f-text:"Inter",system-ui,sans-serif;--f-ui:"Inter",system-ui,sans-serif;--f-num:"Bebas Neue",Impact,sans-serif;
+  --bar-bg:rgba(255,247,249,.95);--foot-bg:#121212;--foot-ink:#fff7f9;--sheet-bg:#fff;--r-2:0;--r-sheet:0}
+/* testata: la vignetta col retino e il sole rosso */
+.mast{margin:var(--s-3) var(--gutter) 0;padding:var(--s-4);border:4px solid var(--ink);background:var(--dots),var(--bg);overflow:hidden}
+@media (min-width:1280px){.mast{margin-inline:auto}}
+.mast::before{content:"";position:absolute;right:-40px;top:40px;width:190px;height:190px;border-radius:50%;background:var(--accent)}
+.mast::after{content:"寿司";position:absolute;right:14px;top:64px;writing-mode:vertical-rl;font:900 2.6rem/1 var(--f-text);color:#fff;letter-spacing:.1em}
+.mast-top,.mast-name,.mast-rule,.mast-tag,.mast-meta{position:relative;z-index:1}
+.mast-top{margin:calc(-1 * var(--s-4)) calc(-1 * var(--s-4)) 0;padding:6px 8px 6px 12px;background:var(--ink);color:#fff}
+.mast-kicker{color:#fff}
+.langs a[aria-current]{background:#fff;color:var(--ink)}
+.mast-name{margin-top:clamp(72px,20vw,110px);max-width:7.5ch;font:400 clamp(4.4rem,22vw,10rem)/.82 var(--f-display);color:var(--ink);letter-spacing:.01em;text-shadow:4px 4px 0 #fff,6px 6px 0 var(--ink)}
+.mast-rule{display:none}
+.mast-tag{display:inline-block;max-width:28ch;margin-top:var(--s-4);padding:var(--s-2) var(--s-3);background:#fff;border:3px solid var(--ink);border-radius:18px 18px 18px 0;font:700 1rem/1.35 var(--f-text)}
+.mast-meta{color:var(--ink)}
+.idx a{font:400 1.25rem/1 var(--f-display);letter-spacing:.04em;color:var(--ink)}
+.idx .n{display:none}
+.idx a[aria-current]{background:var(--ink);color:#fff;transform:skewX(-8deg)}
+.bar{box-shadow:0 3px 0 var(--ink)}
+.note p{padding:var(--s-3) var(--s-4);border:3px solid var(--ink);background:#fff;font-weight:600;box-shadow:5px 5px 0 var(--accent)}
+/* sezione: il titolo sulla striscia inclinata */
+.sec-h{position:relative}
+.sec-no{display:inline-block;padding:2px 10px;background:var(--accent);color:#fff;font:400 1.3rem/1.2 var(--f-display);transform:skewX(-10deg)}
+.sec-h h2{margin-top:var(--s-1);font:400 clamp(3rem,15vw,5rem)/.85 var(--f-display);letter-spacing:.01em}
+.sec-sub{font:600 .95rem/1.4 var(--f-text)}
+/* piatti: vignette con il bordo nero, il prezzo nel fumetto */
+.dishes{display:grid;gap:var(--s-4)}
+@media (min-width:760px){.dishes{grid-template-columns:1fr 1fr}}
+.dish{background:var(--card);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.dish:nth-child(3n+2){box-shadow:6px 6px 0 var(--accent)}
+.dish-in{padding:var(--s-4)}
+.dish-n{font:400 1.7rem/.95 var(--f-display);letter-spacing:.02em}
+.dish-p{position:relative;padding:5px 10px;background:var(--ink);color:#fff;border-radius:14px 14px 14px 0;font:400 1.2rem/1 var(--f-num);letter-spacing:.04em}
+.dish-d{font:500 .93rem/1.45 var(--f-text)}
+.flag{border-radius:0;transform:skewX(-8deg)}
+.tasting{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--accent)}
+.foot{background:var(--dots),var(--foot-bg);background-size:9px 9px,auto}
+.foot-name{font:400 clamp(3rem,15vw,5.4rem)/.85 var(--f-display);color:#fff}
+.act{border-radius:0}
 """)
 
 for slug, t in THEMES.items():
