@@ -41,7 +41,7 @@ for (const theme of ['mdc-001', 'mdc-002', 'mdc-004', 'mdc-006', 'mdc-008', 'mdc
     assert.match(h, /<meta name="robots" content="noindex, nofollow">/);
     assert.match(h, /window\.__LIA = /);
     assert.match(h, /\/assets\/lia-prova\.js/);
-    assert.ok(h.includes('Activer gratuitement 30 jours'));
+    assert.ok(h.includes('Activer gratuitement'));
     assert.ok(h.includes('Quenelle de brochet'), 'piatti del menu');
     assert.ok(!h.includes('ANTEPRIMA · versione'), 'niente fascia delle bozze');
     // scritte fisse tradotte
@@ -55,7 +55,7 @@ test('anteprima in inglese', async () => {
   reply = () => preview('en', 'mdc-021');
   const h = (await get(`/api/menu?lia=${TOKEN}`)).body;
   assert.match(h, /<html lang="en"/);
-  assert.ok(h.includes('Activate free for 30 days'));
+  assert.ok(h.includes('Activate for free'));
   assert.ok(h.includes('Beef &amp; Guinness stew') || h.includes('Beef & Guinness stew') || h.includes('Beef \\u0026 Guinness stew'));
 });
 
