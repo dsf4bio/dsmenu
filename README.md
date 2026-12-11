@@ -28,6 +28,8 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo i temi
   - `engine/themes.js` – elenco dei modelli; ognuno è solo un CSS in `assets/v2/themes/` sopra `assets/v2/base.css`.
     Il database accetta già qualsiasi `mdc-NNN` (migrazione 026): nessuna migrazione per aggiungerne.
   - `mdc-101` **Carta** – osteria/trattoria: la carta stampata composta come un giornale (Fraunces + IBM Plex Mono, caratteri in `assets/fonts/v2-*`, licenza OFL).
+  - Pagine dimostrative su dsfabio.com (pagina Modelli, anteprima nel modulo Attiva, miniatura): `node tools/v2-demo-dsfabio.mjs ../dsfabio`
+    scrive `<codice>.html` nelle 6 lingue del sito (menu in it/fr/en/es; sulle pagine de e pt in inglese) con dati di fantasia tradotti.
   - Anteprima senza database: `node tools/v2-anteprima.mjs mdc-101 8123` → http://localhost:8123/ (`?lang=fr`; con
     `SUPABASE_URL=http://localhost:8123` e `/?foto=1` prova anche le foto). Test: `node --test tests/*.test.mjs`.
 - `themes/mdc-XXX.html` – i temi (gli stessi modelli di dsfabio.com). Dei modelli si usano

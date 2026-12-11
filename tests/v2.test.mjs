@@ -125,6 +125,16 @@ test('anteprima: non indicizzata, senza canonical, con fascia; senza fascia se r
   assert.doesNotMatch(page(renderV2(clone(), { theme: THEMES[0], preview: true, band: false })), /preview-band/);
 });
 
+test('etichette tradotte se ci sono; segno "new" dell\'editor = Novità', () => {
+  const r = clone();
+  r.data.sections[0].items[0].i18n.en.labels = ['To share'];
+  r.data.sections[1].items[0].new = true;
+  const h = renderV2(r, { theme: THEMES[0], lang: 'en' });
+  assert.match(h, /<span class="tag tag-lb">To share<\/span>/);
+  assert.match(h.match(/id="d-s-primi-p1"[\s\S]*?<\/li>/)[0], /f-novita">New</);
+  assert.match(renderV2(clone(), { theme: THEMES[0], lang: 'fr' }), /<span class="tag tag-lb" lang="it">Da dividere<\/span>/);
+});
+
 test('menu minimo (solo nome e un piatto senza dati facoltativi)', () => {
   const h = renderV2({ slug: 'x', name: 'Bar', lang: 'it', data: { sections: [{ title: 'Caffè', items: [{ name: 'Espresso' }] }] } }, { theme: THEMES[0] });
   assert.match(h, /Espresso/);

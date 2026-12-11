@@ -262,7 +262,9 @@
   /* ---------- suggerimento di lingua (mai un cambio automatico) ---------- */
   var hint = $('[data-lang-hint]');
   var url = new URL(location.href);
-  if (hint && !url.searchParams.has('lang') && !store.get('dsm2-lang-no')) {
+  // mai dentro un'anteprima (iframe del sito o ?anteprima): coprirebbe i pulsanti intorno
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (hint && !framed && !url.searchParams.has('anteprima') && !url.searchParams.has('lang') && !store.get('dsm2-lang-no')) {
     var prefs = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
     var want = null;
     for (var i = 0; i < prefs.length; i++) { if (C.langUrls && C.langUrls[prefs[i]]) { want = prefs[i]; break; } }
