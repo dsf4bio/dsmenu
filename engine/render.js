@@ -90,9 +90,8 @@ function masthead(r, ctx) {
   // il nome entra parola per parola (animazione del titolo), ma si legge come una frase sola
   const h1 = words.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
   const logo = photoOk(info.logo) ? `<img class="mast-logo" src="${esc(info.logo)}" alt="" width="64" height="64" decoding="async">` : '';
-  const cover = photoOk(info.cover)
-    ? `<figure class="mast-cover"><img src="${esc(info.cover)}" alt="" fetchpriority="high" decoding="async"></figure>` : '';
-  return `<header class="mast${cover ? ' has-cover' : ''}">
+  // niente copertina: la testata è il nome del locale, composto dal modello
+  return `<header class="mast">
   <div class="mast-top">
     <p class="mast-kicker">${logo}${kicker.html ? withLang(kicker, base) : `<span>${t.menu}</span>`}</p>
     ${langSwitch(lang, ctx.basePath, base)}
@@ -101,7 +100,6 @@ function masthead(r, ctx) {
   <div class="mast-rule" aria-hidden="true"></div>
   ${tagline.html ? `<p class="mast-tag"${tagline.original ? ` lang="${base}"` : ''}>${tagline.html}</p>` : ''}
   ${meta.length ? `<p class="mast-meta">${meta.join('<span aria-hidden="true"> · </span>')}</p>` : ''}
-  ${cover}
 </header>`;
 }
 
@@ -130,14 +128,10 @@ function dish(it, i, sid, ctx) {
   const alNames = al.map((a) => ALLERGEN_NAMES[lang][a]);
   const alList = al.length
     ? `<ul class="al" aria-label="${t.allergens}: ${esc(alNames.join(', '))}">${al.map((a) => `<li title="${ALLERGEN_NAMES[lang][a]}">${ctx.theme.allergens === 'text' ? '' : ALLERGEN_ICONS[a]}<span class="al-t">${ALLERGEN_NAMES[lang][a]}</span></li>`).join('')}</ul>` : '';
-  const ph = photoOk(it.photo)
-    ? `<figure class="dish-ph"><img src="${esc(it.photo)}" alt="" loading="lazy" decoding="async"></figure>`
-    // disegno scelto dal nome originale del piatto (assets/piatti.js); se non ne trova uno, il riquadro sparisce
-    : ctx.theme.art ? `<figure class="dish-ph dish-art" aria-hidden="true" data-art data-n="${esc(clean(it.name))}" data-d="${esc(clean(it.description))}" data-c="${esc(clean(ctx.sectionTitle))}"></figure>` : '';
+  // piatto solo testo: nome, descrizione, prezzo, allergeni (e le piccole etichette di testo)
   const q = fold([name.text, desc.text, it.name, it.description, ...labels, ...alNames].join(' '));
-  const html = `<li class="dish${ph ? ' has-ph' : ''}${so ? ' is-so' : ''}" id="${id}" data-al="${al.join(' ')}"${it.diet === 'vegan' ? ' data-diet="vegan"' : veg ? ' data-diet="veg"' : ''}${it.spicy ? ' data-hot' : ''} data-p="${p}" data-q="${esc(q)}">
+  const html = `<li class="dish${so ? ' is-so' : ''}" id="${id}" data-al="${al.join(' ')}"${it.diet === 'vegan' ? ' data-diet="vegan"' : veg ? ' data-diet="veg"' : ''}${it.spicy ? ' data-hot' : ''} data-p="${p}" data-q="${esc(q)}">
   <article class="dish-in" aria-labelledby="${id}-n">
-    ${ph}
     <div class="dish-head">
       <h3 class="dish-n" id="${id}-n"><button type="button" class="dish-open" aria-haspopup="dialog"${name.original ? ` lang="${base}"` : ''}>${name.html}</button></h3>
       <span class="dish-lead" aria-hidden="true"></span>
@@ -183,7 +177,7 @@ function sections(r, ctx) {
     const sid = `s-${slugId(s.id, si)}`;
     const title = pick(s, 'title', lang, base);
     const sub = pick(s, 'subtitle', lang, base);
-    const items = (Array.isArray(s.items) ? s.items : []).map((it, i) => dish(it, i, sid, { ...ctx, sectionTitle: s.title })).filter((d) => d.html);
+    const items = (Array.isArray(s.items) ? s.items : []).map((it, i) => dish(it, i, sid, ctx)).filter((d) => d.html);
     if (!title.text && !items.length) return;
     const n = String(idx.length + 1).padStart(2, '0');
     const from = num(s.from, 0);
@@ -352,11 +346,11 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(pageUrl)}">
 <meta property="og:locale" content="${{ it: 'it_IT', fr: 'fr_FR', en: 'en_GB', es: 'es_ES' }[lang]}">
-${photoOk(info.cover) ? `<meta property="og:image" content="${esc(info.cover)}">\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
+<meta name="twitter:card" content="summary">
 ${preview ? '' : `<link rel="canonical" href="${esc(pageUrl)}">\n`}${alternates}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 ${theme.fonts.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
-${photoOk(info.cover) ? `<link rel="preload" href="${esc(info.cover)}" as="image" fetchpriority="high">\n` : ''}<style>
+<style>
 ${css(themeName)}
 </style>
 ${brand ? `<style>:root{--accent:${brand.accent};--on-accent:${brand.onAccent}}</style>\n` : ''}
@@ -375,7 +369,7 @@ ${footer(r, ctx)}
 ${filtersDialog(ctx)}
 ${otherDialogs(ctx)}
 <script>window.__DSM=${json(client)};</script>
-${theme.art ? '<script src="/assets/piatti.js"></script>\n' : ''}<script>${asset('fit-title.js')}</script>
+<script>${asset('fit-title.js')}</script>
 <script>${asset('menu.js')}</script>
 </body>
 </html>

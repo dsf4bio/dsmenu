@@ -38,8 +38,6 @@ body{font:400 1rem/1.55 var(--f-text)}
 .mast-rule{width:64px;height:8px;margin:var(--s-5) auto 0;background:radial-gradient(circle,var(--accent) 3px,transparent 3.5px) 0 50%/16px 8px repeat-x}
 .mast-tag{max-width:32ch;margin:var(--s-4) auto 0;font:italic 400 clamp(1.15rem,3.8vw,1.45rem)/1.35 var(--f-display);color:var(--ink-2);text-wrap:balance}
 .mast-meta{margin-top:var(--s-3);font:500 .74rem/1.5 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
-.mast-cover{margin:var(--s-6) auto 0;max-width:560px}
-.mast-cover img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px var(--r-2) var(--r-2)}
 @media (prefers-reduced-motion:no-preference){
   .mast-name .w{animation:float-in .9s var(--ease) both;animation-delay:calc(var(--i) * 140ms + 120ms)}
   .mast-top+.mast-name::before{animation:arch 1s var(--ease) both}
@@ -83,8 +81,6 @@ body{font:400 1rem/1.55 var(--f-text)}
 .dish-head,.dish-d,.dish-meta{grid-column:1}
 .dish-add{grid-column:2;grid-row:1/span 3;align-self:start;margin:-6px -6px 0 0}
 @media (min-width:680px){.dish-in{grid-template-columns:1fr}.dish-add{grid-column:1;grid-row:auto;justify-self:center;margin:var(--s-3) 0 0}}
-.has-ph .dish-in{padding-top:var(--s-4)!important}
-.dish-ph{grid-column:1/-1;width:min(180px,60%);aspect-ratio:1;margin:0 auto var(--s-3);border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px var(--bg-2)}
 .dish-head{grid-template-columns:1fr;row-gap:4px}
 .dish-lead{display:none}
 .dish-n{font:400 1.32rem/1.15 var(--f-display)}
@@ -152,7 +148,6 @@ body{font:400 1rem/1.55 var(--f-text)}
 .btn{background:var(--accent);color:var(--on-accent)}.btn:hover{background:var(--ink)}
 .btn-ghost{border-color:var(--line-2)}
 .sd-k0{font:600 .7rem/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.sd-ph img{border-radius:0 0 50% 50% / 0 0 18% 18%}
 .sd-n{font:400 clamp(2rem,8vw,2.6rem)/1.05 var(--f-display)}
 .sd-p{margin-top:var(--s-2);font:600 1.2rem/1 var(--f-num);color:var(--accent)}
 .sd-d{margin-top:var(--s-3);font:300 1.05rem/1.5 var(--f-text);color:var(--ink-2)}

@@ -32,6 +32,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('aggiornato', path.relative(path.dirname(root), f)); } };
 const CODES = Object.keys(V2_THEMES).filter((c) => CATALOG[c]);
 const SITE_LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
+const THUMB_V = '20261211b';   // da cambiare quando si rifanno le miniature
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escJ = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -113,7 +114,7 @@ const card = (code, k) => {
   const t = V2_THEMES[code], c = CATALOG[code];
   return `
       <article class="card model rv" data-g="${c.group}" style="--d:${k}">
-        <div class="m-prev" style="background:${c.bg}"><span class="phone" aria-hidden="true"><span class="ph-ph">${c.emoji}</span><img class="ph-img" src="assets/anteprime/${code}.jpg" alt="" width="390" height="808" decoding="async"><iframe data-src="${code}" title="Anteprima animata del menu ${escA(t.label)}" tabindex="-1" scrolling="no"></iframe></span><a class="m-hit" href="${code}" aria-label="Apri l'anteprima del modello ${escA(t.label)}"></a><span class="m-code">🆕 Nuovo</span></div>
+        <div class="m-prev" style="background:${c.bg}"><span class="phone" aria-hidden="true"><span class="ph-ph">${c.emoji}</span><img class="ph-img" src="assets/anteprime/${code}.jpg?v=${THUMB_V}" alt="" width="390" height="808" decoding="async"><iframe data-src="${code}" title="Anteprima animata del menu ${escA(t.label)}" tabindex="-1" scrolling="no"></iframe></span><a class="m-hit" href="${code}" aria-label="Apri l'anteprima del modello ${escA(t.label)}"></a>${Number(code.slice(4)) > 100 ? '<span class="m-code">🆕 Nuovo</span>' : ''}</div>
         <div class="m-body">
           <span class="m-group">${GROUP_LABEL[c.group]}</span>
           <h2>${escA(t.label)}</h2>
@@ -160,6 +161,33 @@ const IT_WORDS = 'Ventuno|Ventidue|Ventitré|Ventiquattro|Venticinque|Ventisei|V
   write(f, s);
 }
 
+// ---------------------------------------------------------------- schede dei modelli nelle altre pagine
+// pagine per tipo di locale (menu-digitale-*.html) e home: le schede scritte a mano restano dove sono,
+// ma testo, etichette, colore e miniatura vengono dal catalogo, così corrispondono ai menu veri
+{
+  const pages = fs.readdirSync(fab).filter((f) => /^menu-digitale-.+\.html$/.test(f) || f === 'index.html');
+  for (const f of pages) {
+    const file = path.join(fab, f);
+    let s = read(file);
+    const fix = (card, code) => {
+      const t = V2_THEMES[code], c = CATALOG[code];
+      if (!t || !c) return card;
+      const tags = c.tags.it.map((x) => `<span>${escA(x)}</span>`).join('');
+      return card
+        .replace(/(<div class="m-prev" style="background:)[^"]*"/, `$1${c.bg}"`)
+        .replace(/<span class="ph-ph">[^<]*<\/span>/, `<span class="ph-ph">${c.emoji}</span>`)
+        .replace(/(<(h2|h3)>)[^<]*(<\/\2>)\s*<p>[\s\S]*?<\/p>/, (m, a, tag, b) => `${a}${escA(t.label)}${b}<p>${escA(c.desc.it)}</p>`)
+        .replace(/<div class="tagline">[\s\S]*?<\/div>/, `<div class="tagline">${tags}</div>`)
+        .replace(/(aria-label="Apri l'anteprima del modello )[^"]*"/, `$1${escA(t.label)}"`)
+        .replace(/(data-model=")[^"]*"/, `$1${escA(t.label)}"`)
+        .replace(/(assets\/anteprime\/mdc-\d{3}\.jpg)(\?v=\w+)?/, `$1?v=${THUMB_V}`);
+    };
+    s = s.replace(/<article class="card model[^>]*>[\s\S]*?<\/article>/g, (card) => { const m = card.match(/href="(mdc-\d{3})"/); return m ? fix(card, m[1]) : card; });
+    s = s.replace(/<a class="card demo[^>]*href="(mdc-\d{3})"[^>]*>[\s\S]*?<\/a>\n/g, (card, code) => fix(card, code));
+    write(file, s);
+  }
+}
+
 // ---------------------------------------------------------------- pagina Attiva (sito e copia nel gestionale)
 const themeLines = CODES.map((code) => `\n                ['${code}', '${escJ(V2_THEMES[code].label)}', '${escJ(CATALOG[code].short.it)}', '${code}'],`).join('') + '\n                ';
 for (const f of [path.join(fab, 'attiva.html'), path.join(gest, 'modulo-sito/attiva.html')]) {
@@ -195,7 +223,8 @@ for (const l of SITE_LANGS.filter((x) => x !== 'it')) {
   }
   // nelle pagine «&» è scritto &amp;: le chiavi devono essere uguali al testo della pagina
   const amp = (x) => String(x).replace(/&(?!amp;)/g, '&amp;');
-  const put = (k, v) => { if (amp(k) !== k) delete out[k]; out[amp(k)] = amp(v); };
+  // testo della pagina: &amp;; attributi (aria-label, title): & così com'è → servono tutte e due le chiavi
+  const put = (k, v) => { out[amp(k)] = amp(v); out[String(k).replace(/&amp;/g, '&')] = String(v).replace(/&amp;/g, '&'); };
   for (const code of CODES) {
     const t = V2_THEMES[code], c = CATALOG[code];
     put(t.label, t.label);

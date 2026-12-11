@@ -9,7 +9,6 @@ import { REMAKE_THEMES } from './themes-remake.js';
 //   index      numerazione delle sezioni: 'num' (01, 02…) o 'none'
 //   allergens  'text' (nomi per esteso) o 'icons' (icone con il nome per i lettori di schermo)
 //   bg         colore dello sfondo: serve per regolare il colore del locale (info.color) sul contrasto
-//   art        true: piatti disegnati (assets/piatti.js) dove non c'è la foto
 //   demo       menu di fantasia per le pagine dimostrative (tools/v2-demo/<demo>.json; osteria = tests/fixture-v2-osteria.json)
 // =====================================================================
 

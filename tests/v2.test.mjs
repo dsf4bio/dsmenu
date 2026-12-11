@@ -238,3 +238,16 @@ test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra i
   assert.match(r.body, /data-accent="fill"/);
   assert.match(r.body, /--accent:#ff5a1f;--on-accent:#111111/);   // colore vivo, testo nero sopra
 });
+
+test('piatti solo testo e niente copertina: foto, disegni ed emoji salvati nei dati non compaiono', () => {
+  const d = clone();
+  const ph = 'https://xzhbyxvlrxemujrqatbl.supabase.co/storage/v1/object/public/menu-photos/00000000-0000-0000-0000-000000000000/abcdefgh.jpg';
+  d.info = { ...d.info, cover: ph, logo: ph };
+  d.data.sections[0].items[0] = { ...d.data.sections[0].items[0], photo: ph, emoji: '🍕' };
+  for (const theme of THEMES) {
+    const h = renderV2(structuredClone(d), { theme });
+    assert.doesNotMatch(h, /dish-ph|dish-art|mast-cover|piatti\.js|🍕/, theme);
+    assert.equal((h.match(new RegExp(ph.replace(/[.?/]/g, '\\$&'), 'g')) || []).length, 1, `${theme}: solo il logo`);
+    assert.match(h, /class="mast-logo"/);
+  }
+});
