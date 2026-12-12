@@ -249,7 +249,10 @@ def css(spec):
 """
     fonts = '\n'.join(fontfaces(f) for f in v['fonts'])
     body = BASE.substitute(v) + Template(MAST[v['mast']]).substitute(v) + Template(SEC[v['sec']]).substitute(v) + Template(DISH[v['dish']]).substitute(v)
-    return head + fonts + '\n' + body + '\n/* ---------- tratti del modello ---------- */\n' + v['extra'].strip() + '\n'
+    # testata disegnata a parte (tools/v2-remake/testate/<slug>.css), se c'è
+    t = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'testate', f"{v['slug']}.css")
+    testata = '\n/* ---------- testata ---------- */\n' + open(t, encoding='utf-8').read().strip() + '\n' if os.path.exists(t) else ''
+    return head + fonts + '\n' + body + '\n/* ---------- tratti del modello ---------- */\n' + v['extra'].strip() + '\n' + testata
 
 DEFAULTS = dict(
   bg='#fff', bg2='#f2f2f2', card='#fff', ink='#111', ink2='#555', line='rgba(0,0,0,.12)', line2='rgba(0,0,0,.3)',
@@ -286,10 +289,10 @@ SPECS = [
 
  dict(code='mdc-003', label='Verde & Arancio', slug='verde-arancio', about='bistrot fresco', demo='bistrot', venue=('Verde & Arancio', 'Torino'),
   fonts=['dmserifdisplay-dmsans.css'], fdisplay=F('DM Serif Display', SERIF), ftext=F('DM Sans', SANS), fui=F('DM Sans', SANS), fnum=F('DM Sans', SANS),
-  bg='#fbf7ef', bg2='#f1eadb', card='#fff', ink='#1e2a22', ink2='#55635a', line='#e7e0d1', line2='#c9bfaa', accent='#1f6b45', acc2='#f08a24', onacc2='#1e2a22', mastbg='repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),#1f6b45', mastink='#fffaf0', kickcolor='#ffd7a8', logobg='#fff',
-  mast='banner', sec='pill', dish='cards', cardr='20px', r2='12px',
+  bg='#fbf7ef', bg2='#f1eadb', card='#fff', ink='#1e2a22', ink2='#55635a', line='#e7e0d1', line2='#c9bfaa', accent='#1f6b45', acc2='#f08a24', onacc2='#1e2a22', kickcolor='#1f6b45', logobg='#fff',
+  mast='center', sec='pill', dish='cards', cardr='20px', r2='12px',
   namefont='400 clamp(3.2rem,14vw,7rem)/.95 var(--f-display)', h2font='400 clamp(2.2rem,8.5vw,3.4rem)/1 var(--f-display)', dnfont='700 1.08rem/1.3 var(--f-text)', dpfont='700 1.05rem/1 var(--f-num)',
-  extra='.mast{--mast-bg-solid:#1f6b45;padding-bottom:clamp(96px,26vw,150px);border-bottom:10px solid #f08a24}\n.mast-name{color:#fffaf0}\n.mast-name .w:nth-child(2){color:#ffb366;font-style:italic}\n.mast-tag{color:#e6f0e9}\n.mast-meta{color:#cfe3d6}\n.mast::after{content:"";position:absolute;right:-50px;bottom:-110px;width:240px;height:240px;border-radius:50%;border:12px solid #fff3df;background:repeating-conic-gradient(from 0deg,#f08a24 0 26deg,#fff3df 26deg 30deg);box-shadow:inset 0 0 0 26px #f6a55a}\n.mast::before{content:"";position:absolute;left:-30px;bottom:-70px;width:150px;height:150px;border-radius:50%;border:10px solid #e9f2e3;background:repeating-conic-gradient(from 10deg,#7fb85a 0 26deg,#e9f2e3 26deg 30deg);opacity:.95}\n.mast>*{position:relative;z-index:1}\n.dish{border:1px solid var(--line);box-shadow:none}\n.tag-veg{color:#1f6b45}'),
+  extra='.dish{border:1px solid var(--line);box-shadow:none}\n.tag-veg{color:#1f6b45}'),
 
  dict(code='mdc-004', label='Bistrot Urbano', slug='bistrot-urbano', about='bar e caffetteria con gli orari', demo='bistrot', venue=('Bistrot Urbano', 'Torino'),
   fonts=['spacegrotesk-spacemono.css'], fdisplay=F('Space Grotesk', SANS), ftext=F('Space Grotesk', SANS), fui=F('Space Mono', MONO), fnum=F('Space Mono', MONO),
@@ -341,7 +344,7 @@ SPECS = [
   namefont='400 clamp(3.2rem,16vw,8rem)/.9 var(--f-display)', namett='uppercase', nameshadow='none',
   h2font='400 clamp(2rem,9vw,3.2rem)/1 var(--f-display)', h2tt='uppercase', dnfont='400 1.15rem/1.1 var(--f-display)', dntt='uppercase', dpfont='400 1.05rem/1 var(--f-num)', dpink='#fff',
   cardshadow='5px 5px 0 #111',
-  extra='.mast{background:linear-gradient(rgba(224,37,27,.16) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,rgba(224,37,27,.16) 1px,transparent 1px) 0 0/22px 22px,#fffdf6;border-bottom:4px solid #111;padding-bottom:var(--s-6)}\n.mast-kicker{display:inline-flex;padding:4px 8px;border:2px solid #111;background:#fff;font-family:var(--f-ui)}\n.mast-name{margin-top:clamp(40px,10vw,72px);color:#111;letter-spacing:-.01em}\n.mast-name .w:last-child{color:#e0251b}\n.mast-rule{display:block;position:relative;height:16px;margin-top:var(--s-3);max-width:520px;border-inline:2px solid #111;background:linear-gradient(#111,#111) 0 50%/100% 2px no-repeat}\n.mast-rule::after{content:"100% manzo · 2 × 80 g";position:absolute;left:50%;top:-12px;transform:translateX(-50%);padding:0 8px;background:#fffdf6;font:700 .7rem/1.6 var(--f-ui);letter-spacing:.08em;text-transform:uppercase}\n.mast-tag{max-width:30ch;padding-left:var(--s-3);border-left:4px solid #e0251b;color:#111;font:600 1.05rem/1.45 var(--f-text)}\n.mast::after{content:"TESTATO";position:absolute;right:16px;top:74px;display:grid;place-items:center;width:84px;height:84px;border:3px solid #e0251b;border-radius:50%;color:#e0251b;font:400 .9rem/1 var(--f-display);transform:rotate(14deg)}\n.dish{border:3px solid #111}\n.dish-p{padding:6px 10px;border-radius:12px;background:#e0251b;transform:rotate(-3deg)}\n.bar{background:#fff;border-bottom:3px solid #111}\n.sec{background:none}\n.note p{background:#fff;border:3px solid #111;border-radius:16px}'),
+  extra='.dish{border:3px solid #111}\n.dish-p{padding:6px 10px;border-radius:12px;background:#e0251b;transform:rotate(-3deg)}\n.bar{background:#fff;border-bottom:3px solid #111}\n.sec{background:none}\n.note p{background:#fff;border:3px solid #111;border-radius:16px}'),
 
  dict(code='mdc-011', label='Smoke & Steel', slug='smoke-steel', about='BBQ e smokehouse', demo='burger', venue=('Smoke & Steel', 'Verona'),
   fonts=['bigshouldersdisplay-inter.css'], fdisplay=F('Big Shoulders Display', 'Impact,sans-serif'), ftext=F('Inter', SANS), fui=F('Inter', SANS), fnum=F('Big Shoulders Display', 'Impact,sans-serif'),

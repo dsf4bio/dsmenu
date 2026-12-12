@@ -1,0 +1,21 @@
+/* la tenda del bistrot a righe verdi e arancio, con la balza a smerli; sotto, il nome sulla carta */
+.mast{--tenda:clamp(70px,16vw,104px);--smerlo:18px;padding-top:calc(var(--tenda) + var(--smerlo) + var(--s-4));padding-bottom:var(--s-6);background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line-2)}
+.mast::before{content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:calc(var(--tenda) + var(--smerlo));pointer-events:none;
+  background:
+    linear-gradient(rgba(0,0,0,.22),transparent 38%) 0 0/100% var(--tenda) no-repeat,
+    linear-gradient(#fffaf0,#fffaf0) 0 calc(var(--tenda) - 7px)/100% 3px no-repeat,
+    repeating-linear-gradient(90deg,#1f6b45 0 36px,#f08a24 36px 72px);
+  -webkit-mask:linear-gradient(#000 0 0) 0 0/100% var(--tenda) no-repeat,radial-gradient(18px 18px at 50% 0,#000 98%,transparent 100%) 0 100%/36px var(--smerlo) repeat-x;
+  mask:linear-gradient(#000 0 0) 0 0/100% var(--tenda) no-repeat,radial-gradient(18px 18px at 50% 0,#000 98%,transparent 100%) 0 100%/36px var(--smerlo) repeat-x;
+  filter:drop-shadow(0 6px 4px rgba(30,42,34,.18))}
+.mast>*{z-index:1}
+.mast-top{text-align:left}
+.mast-kicker{color:#1f6b45}
+.mast .langs a[aria-current]{background:#1f6b45;color:#fffaf0}
+.mast-name{margin-top:clamp(28px,8vw,52px);color:#1f6b45}
+.mast-name .w:nth-child(2){color:#b8560c;font-style:italic}
+.mast-rule{display:block;width:120px;height:12px;margin:var(--s-4) auto 0;background:radial-gradient(circle,#f08a24 5px,transparent 5.5px) 50% 50%/12px 12px no-repeat,linear-gradient(#1f6b45,#1f6b45) 0 50%/48px 2px no-repeat,linear-gradient(#1f6b45,#1f6b45) 100% 50%/48px 2px no-repeat}
+.mast-tag{color:var(--ink)}
+.mast-meta{color:var(--ink-2);opacity:1}
+@media (prefers-reduced-motion:no-preference){.mast::before{animation:tenda 1.1s var(--ease) both}}
+@keyframes tenda{from{transform:translateY(-100%)}}
