@@ -12,10 +12,12 @@ export const FOOD_ICON_KEYS = Object.keys(FOOD_ICON_LABELS);
 // qualunque sia la farcitura; un burger il burger; una birra il boccale. Si cerca nel nome e poi nel titolo
 // della sezione ("Piadine classiche" → tutte piadine). Poi gli ingredienti, nell'ordine qui sotto.
 const STRONG = [
+  ['uovo', /\b(eggs? (on|benedict|royale|florentine|and bacon)|scrambled eggs|poached eggs|fried eggs|oeufs? (brouilles|poches?|cocotte|mimosa|meurette|au plat)|huevos (rotos|rancheros|revueltos|fritos))/],
   ['fish-chips', /\bfish ?(and|&|n'|e) ?chips\b/],
   ['nachos', /\b(nachos|tortilla chips)/],
   ['patatine', /\b(patatin|fries|chips|patate fritte|patatas fritas|french fries|papas fritas)|(^ |portion de |cornet de |barquette de |side of )frites/],
   ['croque', /\bcroque[ -]?(monsieur|madame)\b|\bcroques?\b/],
+  ['baguette', /\b(jambon[ -]beurre|baguettes?\b)/],
   ['panino', /\b(panin|toast|tramezz|sandwich|club sandwich|bagel|tost|pulled pork)/],
   ['hotdog', /\b(hot ?dog|chili dog)/],
   ['piadina', /\b(piadin|piada|crescion|cassone|cassoni)/],
@@ -31,13 +33,16 @@ const STRONG = [
   ['torta', /\b(tortin|tort[ae]\b)/],
   ['irish-coffee', /\birish coffee\b/],
   ['stout', /\b(stout|guinness|murphy'?s|beamish|porter)\b/],
-  ['birra', /\b(\b(birr[ae]\b|birrific|beer|boccal|spina|pint)|\b(ipa|apa|neipa|weiss|weizen|lager|pils|ale|blanche|tripel|dubbel|saison|bock|helles|barley wine|radler|analcolica)\b|biere|bieres|cerveza|cervezas|cana\b|canas\b|demi\b(?![ -](bouteille|litre|douzaine|portion))|pression\b|cidre|cider|sidra|bier\b)/],
+  ['birra', /\b(\b(birr[ae]\b|birrific|beer|boccal|spina\b|pint)|\b(ipa|apa|neipa|weiss|weizen|lager|pils|ale|blanche|tripel|dubbel|saison|bock|helles|barley wine|radler|analcolica)\b|biere|bieres|cerveza|cervezas|cana\b|canas\b|demi\b(?![ -](bouteille|litre|douzaine|portion))|pression\b|cidre|cider|sidra|bier\b|beer flight|flight of (beers?|three|four|five|[0-9])|degustazione di birre|degustazione birre|planche de (bieres|degustation))/],
   ['pancake', /\b(pancakes?|hot ?cakes?|french toast|tortitas)\b/],
   ['waffle', /\b(waffles?|gaufres?|gofres?)\b/],
-  ['gelato', /\b(gelat|sorbett|granit|affogato|cono|coppetta|(?<!(the|cafe|chocolat|the vert) )glaces?\b|coupe glacee|sorbets?\b|helados?\b|ice cream)/],
+  ['coppetta', /\b(coupe glacee|coppa gelato|coppetta|sundae|copa de helado|banana split)/],
+  ['gelato', /\b(gelat|sorbett|granit|affogato|cono|coppetta|(?<!(the|cafe|chocolat|the vert) )glaces?\b|sorbets?\b|helados?\b|ice cream)/],
 ];
 // l'ordine conta: le parole più precise prima di quelle generiche
 const RULES = [
+  ['cheesecake', /\b(cheese ?cake|tarta de queso|gateau au fromage)/],
+  ['coppa', /\b(arroz con leche|riz au lait|rice pudding|riso al latte)/],
   ['uovo', /\b(tortilla (espanola|de patatas?|de papas)|oeufs? (mimosa|cocotte|mayo|brouilles|poches?|au plat|meurette)|huevos? (rotos|fritos|estrellados|rancheros|revueltos)|scrambled eggs|eggs benedict|huevos?|oeufs?)/],
   ['cloche', /\b(foie gras|terrin|pat[eé]\b|amuse|rillettes)/],
   ['colazione', /\b(full irish|irish breakfast|english breakfast|full english|fry[ -]?up|colazione (irlandese|inglese))/],
@@ -71,38 +76,39 @@ const RULES = [
   ['baguette', /\b(baguette|jambon[ -]beurre)/],
   ['soda-bread', /\b(soda bread|brown bread|wheaten bread)/],
   ['pie', /\b(shepherd'?s pie|cottage pie|pot pie|pies?\b|hachis parmentier)/],
-  ['cocotte', /\b(stew|stufat|spezzatin|goulash|gulasch|bourguignon|coq\b|blanquette|pot[ -]au[ -]feu|cassoulet|daube|ragout|cocotte|coddle|tajine)/],
+  ['cocotte', /\b(stew|stufat|spezzatin|goulash|gulasch|bourguignon|coq\b|blanquette|pot[ -]au[ -]feu|cassoulet|daube|ragout|cocotte|coddle|tajine|navarin|estouffade|civet|irish stew|guisado|estofado|ragout)/],
   ['zuppa', /\b(zupp(?!a inglese)|minestr|vellutat|miso|brodo|soup|soupe|chowder|ribollita|gazpacho|bisque|veloute|bouillabaisse|potage|sopa|caldo (gallego|de)|consomme|salmorejo|crema de (verduras|calabaza)|chowder)/],
   ['curry', /\b(curry(?!wurst)|tikka|masala|korma|vindaloo|dahl|daal|dal makhani|biryani|madras|rendang|massaman)/],
   ['spiedino', /\b(spiedin|adana|shish|arrosticin|skewer|yakitori|kofte|köfte|brochettes?|pinchos? morunos?|kebabs? de)/],
-  ['pollo', /\b(cosc\w* di pollo|fusi\w* di pollo|sovracosc\w* di pollo|pollo fritto|fried chicken|chicken (drumstick|leg)|drumstick|cuisse de poulet|pilon de poulet|muslo de pollo|pollo frito|poulet|volaille|pintade|caille|coquelet|wings|alitas|pato\b|confit de canard|chicken|hen\b|turkey|pavo)/],
-  ['fritti', /\b(croquet|croquett|churros?|beignets?|bunuelos?|accras|onion rings|fish fingers|calamares a la romana|chicken nuggets|tequenos)/],
+  ['pollo', /\b(cosc\w* di pollo|fusi\w* di pollo|sovracosc\w* di pollo|pollo fritto|fried chicken|chicken (drumstick|leg)|drumstick|cuisse de poulet|pilon de poulet|muslo de pollo|pollo frito)/],
+  ['fritti', /\b(croquet|croquett|churros?|beignets?|bunuelos?|accras|onion rings|fish fingers|calamares a la romana|chicken nuggets|tequenos|olive all'ascolana|ascolan)/],
   ['fritti', /\b(fritt|falafel|polpett|crocch|nugget|olive ascolane|anelli|karaage|katsu|tonkatsu|panelle|mozzarell(a|ine) in carrozza)/],
   ['risotto', /\b(risott|paella|riso|pilaf|arroz|paella|risotto)/],
-  ['spaghetti', /\b(spaghett|linguin|bucatin|tagliolin|tagliatell|fettuccin|pappardell|carbonara|amatriciana|cacio e pepe)/],
+  ['spaghetti', /\b(spaghett|linguin|bucatin|tagliolin|tagliatell|fettuccin|pappardell|carbonara|amatriciana|cacio e pepe|pici\b|fideua|fideos)/],
   ['pasta', /\b(pasta|pennette|penne|rigaton|paccher|orecchiett|fusill|maccheron|cannellon|bigoli|pici|trofie|strozzapret)/],
+  ['salsiccia', /\b(saucisses?|andouillettes?|andouille|boudin|morteau|choucroute|bangers|chorizo|salsicc|bratwurst|merguez|wurstel|w[uü]rstel|butifarra|morcilla|cotechin|luganeg|zampone|sausages?)/],
   ['hummus', /\b(hummus|houmous|humus|baba ganoush|tahin|mezze)/],
   ['funghi', /\b(fungh|porcin|champignon|mushroom|chiodin|finferl|galletti|setas|champinon|cepes|girolles|morilles)/],
   ['carciofo', /\b(carciof|artichaut|artichoke|alcachof)/],
   ['melanzana', /\b(melanzan|aubergine|eggplant|berenjena|caponata|berenjenas)/],
-  ['verdure', /\b(verdur\w* (grigliat|alla griglia|al forno|ripassat|saltat|arrost|alla piastra)|grigliata di verdur|zucchin|peperon|asparag|spinac|broccol|cavolfior|cavolo nero|cime di rapa|friariell|grilled veg|legumes|verduras|ratatouille|haricots|epinards|courgettes?|poivrons?|asperges?|brocolis?|chou[ -]?fleur|choux de bruxelles|petits pois|pimientos|espinacas|calabacin|esparragos|judias|guisantes|vegetables|green beans|roasted veg|tian|pisto)/],
+  ['verdure', /\b(verdur\w* (grigliat|alla griglia|al forno|ripassat|saltat|arrost|alla piastra)|grigliata di verdur|zucchin|peperon|asparag|spinac|broccol|cavolfior|cavolo nero|cime di rapa|friariell|grilled veg|legumes|verduras|ratatouille|haricots|epinards|courgettes?|poivrons?|asperges?|brocolis?|chou[ -]?fleur|choux de bruxelles|petits pois|pimientos|espinacas|calabacin|esparragos|judias|guisantes|vegetables|green beans|roasted veg|tian|pisto|poireaux|leeks?|puerros|porri\b|friggitell)/],
   ['patate', /\b(patat[ae]\b|baked potato|jacket potato|pommes? de terre|pure di|puree|mashed|rosti\b|gratin dauphinois|papas|potato|patatas|pommes (sautees|grenaille|vapeur|dauphines?|duchesse|boulangere)|hash browns?|roast potatoes|aligot|truffade)/],
   ['insalata', /\b(insalat|salad|pok[eé]|caesar|verdur|contorn|tabul|hummus|cous ?cous|wakame|ratatouille|mezze|baba ganoush|ensaladas?|salades?|coleslaw|crudites)/],
   ['fetta', /\b(vitello tonnato|vitel tonne|rosbeef|roast beef|sunday roast|gigot|epaule d'agneau|carre d'agneau|cochinillo|lechazo|roti de)/],   // prima del pesce: il tonno qui è la salsa
   ['salmone', /\b(salmon|saumon|lachs)/],
   ['polpo', /\b(polpo|polpi|polipo|polipi|polipett|moscardin|octop|pulpo|poulpe)/],
-  ['vongole', /\b(vongol|clams?\b|palourdes?|almejas?|tellin|fasolar|cannolicch)/],
+  ['vongole', /\b(vongol|clams?\b|palourdes?|almejas?|tellin|fasolar|cannolicch|saint[- ]jacques|capesant|cappesant|vieiras?|scallops?)/],
   ['aragosta', /\b(aragost|astice|lobster|homard|langosta|bogavante|granchi|granseol|crab|crabe|cangrejo)/],
   ['calamaro', /\b(calamar|seppi|totan|squid|encornet|chipiron|sepia|seiche)/],
   ['gamberi', /\b(gamber|capesant|cappesant|scamp|aragost|astice|crostace|mazzancoll|crudo di mare|plateau (de fruits de mer|royal|de crustaces|de la mer|di crudi)|vongol|frutti di mare|calamar|seppi|gambas|crevettes?|langoustines?|prawns?|shrimps?|camarones|langostinos|cigalas|carabineros|fruits de mer|mariscos|seafood)/],
-  ['pesce', /\b(pesce|caviale|salmon|tonn|branzin|orata|spigol|baccal|merluzz|rombo|ricciola|alici|acciugh|sardin|sarde|trota|pescato|fish|poissons?|(filet|dos|pave) de bar\b|bar (grille|roti|de ligne)|loup de mer|sole (meuniere|grillee|de)|filets? de sole|cabillaud|merlu|dorade|daurade|truite|thon|turbot|saint[- ]pierre|lotte|rouget|maquereau|bacalao|merluza|lubina|dorada|atun|rape\b|rodaballo|pescados?|cod\b|haddock|sea ?bass|hake|tuna|trout|mackerel|halibut|plaice|skrei)/],
+  ['pesce', /\b(pesce|caviale|salmon|tonn|branzin|orata|spigol|baccal|merluzz|rombo|ricciola|alici|acciugh|sardin|sarde|trota|pescato|fish|poissons?|(filet|dos|pave) de bar\b|bar (grille|roti|de ligne)|loup de mer|sole (meuniere|grillee|de)|filets? de sole|cabillaud|merlu|dorade|daurade|truite|thon|turbot|saint[- ]pierre|lotte|rouget|maquereau|bacalao|merluza|lubina|dorada|atun|rape\b|rodaballo|pescados?|cod\b|haddock|sea ?bass|hake|tuna|trout|mackerel|halibut|plaice|skrei|brochet|luccio|pike\b|lucio\b|brandade|boquerones?|sandre|lucioperca|perche\b|omble|anchois|gravlax)/],
   ['petto-pollo', /\b(pett\w* di (pollo|tacchino)|pollo (alla griglia|alla piastra|grigliat\w*|ai ferri)|tagliata di pollo|straccetti di pollo|chicken breast|grilled chicken|blanc de (poulet|volaille)|filet de poulet|supr[eê]me de volaille|poulet grill[eé]|pechuga|pollo a la (plancha|parrilla))/],
-  ['pollo', /\b(canard|magret|duck|poulet|pollo|piccion|quaglia|conigli|chicken|alett|tacchin|anatra|faraona)/],
+  ['pollo', /\b(canard|magret|duck|poulet|pollo|piccion|quaglia|conigli|chicken|alett|tacchin|anatra|faraona|poulet|volaille|pintade|caille|coquelet|wings|alitas|pato\b|confit de canard|chicken|turkey|pavo|grenouille|rane\b|cuisses? de grenouille)/],
   ['costine', /\b(costin|ribs|spare ?ribs|travers|rosticcian|baby back|costillas)/],
   ['fetta', /\b(arrost|tagliat|roast|rosbif|vitello tonnato|vitel tonne|carpaccio|porchetta|brasat|fesa|carne salada|sliced|rosticciana|cappello del prete)/],
-  ['bistecca', /\b(bistecc|fassona|battuta|stinco|filett|manzo|costat|fiorentina|steak|entrec|carne|vitell|maial|agnell|guancia|ossobuc|cotolett|tartare|wagyu|picanha|ribs|costin|pulled|os a moelle|boeuf|beef|veau|agneau|lamb|cordero|porc\b|pork|cerdo|cochon|ternera|chuleton|solomillo|secreto iberico|presa iberica|onglet|bavette|faux[- ]filet|tournedos|chateaubriand|andouillette|tripes|rognons|ris de veau|blanquette|osso buco|chuleta|carrillada|rabo de toro)/],
+  ['bistecca', /\b(bistecc|fassona|battuta|stinco|filett|manzo|costat|fiorentina|steak|entrec|carne|vitell|maial|agnell|guancia|ossobuc|cotolett|tartare|wagyu|picanha|ribs|costin|pulled|os a moelle|boeuf|beef|veau|agneau|lamb|cordero|porc\b|pork|cerdo|cochon|ternera|chuleton|solomillo|secreto iberico|presa iberica|onglet|bavette|faux[- ]filet|tournedos|chateaubriand|tripes|rognons|ris de veau|blanquette|osso buco|chuleta|carrillada|rabo de toro|saltimbocca|rib ?eye|t-bone|porterhouse|striploin|tomahawk|fillet steak|sirloin|rump steak|scaloppin|involtin|braciol|picanha)/],
   ['salsiccia', /\b(salsicc|sausage|bangers|saucisse|luganeg|cotechin|zampone|wurstel|w[uü]rst|bratwurst|currywurst|saucisses?|chorizo|morcilla|butifarra|merguez|toulouse|bratwurst)/],
-  ['salumi', /\b(salum|prosciutt|salam|mortadell|bresaol|speck|culatell|lardo\b|affettat|charcuterie|jambon|nduja|tagliere(?! di formagg)|jamon|lomo embuchado|fuet|sobrasada|saucisson|cecina|coppa\b|planche|board de charcuterie|cold cuts)/],
+  ['salumi', /\b(salum|prosciutt|salam|mortadell|bresaol|speck|culatell|lardo\b|affettat|charcuterie|jambon|nduja|tagliere(?! di formagg)|jamon|lomo embuchado|fuet|sobrasada|saucisson|cecina|coppa\b|planche (de charcuterie|mixte|apero|aperitive|du terroir|de cochonnaille)|board de charcuterie|cold cuts)/],
   ['mozzarella', /\b(mozzarell|caprese|burrat|bufala|fior di latte)/],
   ['formaggi', /\b(formagg|tagliere|cheese\b|fromage|parmigian|pecorin|gorgonzol|fromages?|quesos?|cheese ?board|comte|camembert|brie\b|roquefort|reblochon|chevre|manchego|tetilla|cheddar|stilton)/],
   ['uovo', /\b(uov|eggs?\b|œuf|oeuf|huevo|omelett|frittat|benedict|meurette|cocotte d'?oeuf)/],
@@ -114,11 +120,12 @@ const RULES = [
   ['cheesecake', /\b(cheese ?cake|tarta de queso|gateau au fromage)/],
   ['panna-cotta', /\b(panna ?cotta|budin|rice pudding|flan\b|bonet|bunet)/],
   ['coppa', /\b(panna cotta|mousse|semifredd|coppa|zuppa inglese|parfait|ile flottante|oeufs a la neige|riz au lait|arroz con leche|natillas|creme dessert|tiramisu aux|cuajada|trifle|eton mess|syllabub)/],
-  ['crostata', /\b(crostat|tarte aux|tarte tatin|tartelett|tartlet|linzer|bakewell|frangipane|tart\b)/],
+  ['crostata', /\b(crostat|tarte aux|tarte tatin|tartelett|tartlet|linzer|bakewell|frangipane|tart\b|tarte (au|a la|aux|fine|bourdaloue|normande))/],
   ['torta', /\b(tort|cheesecake|crostat|babà|baba|sacher|strudel|dolce|dessert|pastiera|millefoglie|tarte|brownie|cake|dolci|baklava|kunefe|lokum|fondant|moelleux|financier|clafoutis|far breton|kouign|gateaux?|tarta\b|bizcocho|crumble|carrot cake|banana bread|sponge|fraisier|opera\b|foret noire|black forest|tarta de santiago|bundt|victoria)/],
   ['te-freddo', /\b(te freddo|estathe|ice ?tea|iced tea|the glace)/],
   ['frullato', /\b(frullat|smoothie|milkshake|frapp|batido|lassi|bubble tea)/],
   ['spremuta', /\b(spremut|succo|juice|jus d|zumo|centrifug|estratto di)/],
+  ['matcha', /\bmatcha/],
   ['americano', /\b(americano|caff[eè] lungo|caffe filtro|filter coffee|long black|brewed coffee|coffee|cappuccin|latte macchiato|caff[eè] latte|caffellatte|flat white|cioccolata calda|hot chocolate|chocolat chaud|mocaccino|mochaccino|cafe (creme|allonge|au lait|con leche|americano|filtre|cortado|latte)|grand creme|cafe latte|latte\b|cappuccino|flat white|chai latte|carajillo)/],
   ['cioccolato', /\b(cioccolat|chocolate|chocolat\b|pralin|gianduiott|tartufin)/],
   ['caffe', /\b(caff|espresso|ristretto|macchiat|ginseng|marocchino|cortado|orzo|deca|decaf|cafe\b|cafes\b|cafe solo|noisette|ristretto|lungo|cafe gourmand|expresso)/],
@@ -126,7 +133,7 @@ const RULES = [
   ['te', /^ thes? $/],
   ['te', /\b(\b(t[eè]|tea|tisan|infus|matcha|chai)\b|the (vert|noir|nature|a la menthe|menthe|earl grey|au jasmin|du jour|blanc)|infusions?|tisanes?|verveine|camomille|rooibos|herbal tea|manzanilla|poleo)/],
   ['bollicine', /\b(prosecc|champagne|franciacorta|spumant|bollicin|metodo classico|trentodoc|cava|cremant|cava\b|mousseux|petillant|sparkling wine|espumoso|blanquette de limoux|clairette)/],
-  ['spritz', /\b(spritz|aperol|hugo|americano|sangria|bellini|rossini)/],
+  ['spritz', /\b(spritz|aperol|hugo|americano|bellini|rossini)/],
   ['liquore', /\b(amar[oi]\b|limoncell|limoncin|digestiv|grappa|mirto|sambuca|nocino|genepy|fernet|jagermeister|cognac|brandy|armagnac|calvados|chartreuse|liquor|liqueur|baileys|amaretto|vin santo|passito|pastis|ricard|anis\b|anisette|pacharan|orujo|eau[- ]de[- ]vie|digestifs?|get 27|izarra|marc de|poire williams|licor|chupito|hierbas|baileys)/],
   ['cocktail', /\b(cocktail|negroni|martini|mojito|margarita|daiquiri|old fashioned|manhattan|sour|gin|vodka|rum|tequila|mezcal|amaro|liquor|distillat|grappa|mocktail|kir\b|kir royal|aperitif maison|sangria|tinto de verano|pimms|caipirinha|pina colada|cosmopolitan|long island)/],
   ['whisky', /\b(whiske?y|bourbon|scotch|single malt|jameson|bushmills|redbreast|tullamore)/],
@@ -139,40 +146,54 @@ const RULES = [
   ['frutta-secca', /\b(frutta secca|noccioline|arachid|anacard|mandorle tostate|mixed nuts|nuts\b|cacahuetes|stuzzichin|salatini)/],
   ['olive', /\b(olive\b|olives|aceitunas)/],
   ['frutta', /\b(frutt(?!i di mare)|macedoni|fragol|ananas|melon|anguria|cocomer|fruit(?!s de mer)|fruta|fraises?|berries|mango|papaya)/],
-  ['pane', /\b(pane|pretzel|pan |grissin|coperto|focaccia|pita|pain\b|pains\b|bread|pan con tomate|pan tumaca|tostadas?|croutons|focaccia)/],
+  ['pane', /\b(pane|pretzel|pan |grissin|coperto|focaccia|pita|pain\b|pains\b|bread|pan con tomate|pan tumaca|tostadas?|croutons|focaccia|tartines?)/],
 ];
 
 // "Stinco alla birra", "Babà al rum": l'ingrediente non è il prodotto
-const COOKED_IN = / (alla|al|allo|all'|alle|con la|con il|in pastella alla|nella|nel|au|a la|aux|and) (birra|vino|vin|rum|whisky|whiskey|cognac|porto|marsala|prosecco|champagne|caffe|cola|sake|guinness|stout|beer|biere) /g;
+const COOKED_IN = / (alla|al|allo|all'|alle|con la|con il|in pastella alla|nella|nel|au|a la|aux|and|in|with) (birra|vino|vin|rum|whisky|whiskey|cognac|porto|marsala|prosecco|champagne|caffe|cola|sake|guinness|stout|beer|biere|sidra|cidre|cider|cerveza|cava|calvados) /g;
+// "Merluzzo in pastella alla birra", "Brownie con gelato": la bevanda o il contorno non è il prodotto
+const SIDE = / ((beer|biere|cerveza|guinness)[- ](battered|batter)|(con|with|avec|y|served with|accompagnato da|e) (gelato|ice cream|glace|helado|una pallina di gelato|boule de glace|panna montata|chantilly))(?= )/g;
 const INGREDIENT = new Set(['bistecca', 'pollo', 'pesce', 'gamberi', 'formaggi', 'uovo', 'pane', 'cloche', 'salsiccia', 'salumi', 'mozzarella',
   'salmone', 'vongole', 'aragosta', 'calamaro', 'costine', 'funghi', 'carciofo', 'melanzana', 'olive']);
 const VEG = new Set(['funghi', 'carciofo', 'melanzana', 'olive']);   // in una sezione "Contorni" o "Insalate" vince la verdura del nome
 const HOUSE = new Set(['pizza', 'piadina', 'burger', 'kebab']);
 const TOPPING = new Set(['patatine', 'hotdog']);   // nel nome di una pizza o di una piadina sono il condimento
 const first = (rules, t) => { if (!t.trim()) return ''; for (const [key, re] of rules) if (re.test(t)) return key; return ''; };
-const clean = (v) => ` ${fold(v)} `.replace(COOKED_IN, ' ');
+const clean = (v) => ` ${fold(v)} `.replace(COOKED_IN, ' ').replace(SIDE, ' ');
 const fold = (v) => String(v ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ß/g, 'ss').replace(/\s+/g, ' ');
+
+// dalla descrizione può decidere tutto tranne i contorni: "Quenelle de brochet — Sauce Nantua, riz pilaf" non è un
+// risotto, "Bistecca — con patate al forno" non è una patata; un cocktail "Nebbia — Vodka, sakè, cetriolo" sì
+const SIDE_KEYS = new Set(['risotto', 'patate', 'patatine', 'insalata', 'verdure', 'pane', 'focaccia', 'bruschetta', 'olive']);
+const firstMain = (t) => { if (!t.trim()) return ''; for (const [key, re] of RULES) if (!SIDE_KEYS.has(key) && re.test(t)) return key; return ''; };
+// nomi tradotti (it, en, fr, es): servono quando il nome originale non dice nulla ("Andouillette" → "Salsiccia di trippa")
+const trNames = (it) => (it?.i18n && typeof it.i18n === 'object' ? ['it', 'en', 'fr', 'es'].map((l) => it.i18n[l]?.name).filter((n) => typeof n === 'string' && n.trim()) : []);
 
 /**
  * Illustrazione scelta SOLO dalle regole: la forma del prodotto dal nome o dalla sezione, poi il tipo
  * di piatto, poi (nelle pizzerie, piadinerie, hamburgerie e kebab) il prodotto della casa, infine gli
- * ingredienti dal nome, dalla sezione e dalla descrizione. '' = nessuna regola riconosce il piatto.
+ * ingredienti dal nome, dalla sezione e dalla descrizione. Il nome originale conta sempre per primo; i nomi
+ * tradotti solo se l'originale non dice nulla. '' = nessuna regola riconosce il piatto.
  */
 export function iconRule(it, sectionTitle = '', kind = '') {
   const [name, sec, desc] = [it?.name, sectionTitle, it?.description].map(clean);
+  const trs = trNames(it).map(clean);
+  const byName = (rules) => first(rules, name) || trs.reduce((k, t) => k || first(rules, t), '');
   // 1. la forma del prodotto, dal nome o dalla sezione. "Wurstel e patatine" in una pizzeria è una pizza:
   //    patatine e wurstel nel nome sono il condimento, se la sezione dice pizza, piadina, burger o kebab
-  const kName = first(STRONG, name), kSec = first(STRONG, sec);
+  const kSec = first(STRONG, sec);
+  const kName = first(STRONG, name) || (first(RULES, name) ? '' : trs.reduce((k, t) => k || first(STRONG, t), ''));
   if (kName) return HOUSE.has(kSec) && TOPPING.has(kName) ? kSec : kName;
   if (kSec) return kSec;
   // 2. il tipo di piatto (fritti, insalata, dolce, bevanda…) dal nome o dalla sezione
-  const kn = first(RULES, name), ks = first(RULES, sec);
+  const kn = byName(RULES), ks = first(RULES, sec);
+  if (kn === 'americano' && ['cocktail', 'spritz', 'liquore'].includes(ks)) return ks;   // l'Americano dei cocktail non è un caffè
   if (kn && !INGREDIENT.has(kn)) return kn;
   if (VEG.has(kn) && ks === 'insalata') return kn;
   if (ks && !INGREDIENT.has(ks)) return ks;
   // 3. in una pizzeria, piadineria, hamburgeria o kebab i piatti senza indizi sono il prodotto della casa
   if (kind && HOUSE.has(kind)) return kind;
-  return kn || ks || first(RULES, desc) || '';
+  return kn || ks || firstMain(desc) || '';
 }
 
 /** prodotto della casa: pizza, piadina, burger o kebab, se è la forma di almeno 4 piatti e della metà di quelli riconosciuti */
