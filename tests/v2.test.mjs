@@ -292,7 +292,7 @@ test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei mod
   assert.equal(iconFor({ name: 'Wurstel e patatine' }, 'Pizze rosse'), 'pizza');
   // revisione delle illustrazioni: acqua, vino, caffè, carni, polpo
   for (const [n, k] of [['Acqua naturale 75 cl', 'acqua'], ['Acqua microfiltrata al bicchiere', 'bicchiere-acqua'], ['Tagliata di manzo', 'fetta'],
-    ['Vitello tonnato', 'fetta'], ['Fiorentina', 'bistecca'], ['Polpo alla griglia', 'polpo'], ['Polpette al sugo', 'fritti'], ['Calice di Chianti', 'vino'],
+    ['Vitello tonnato', 'fetta'], ['Fiorentina', 'bistecca'], ['Polpo alla griglia', 'polpo'], ['Polpette al sugo', 'polpette'], ['Calice di Chianti', 'vino'],
     ['Pinot grigio', 'vino-bianco'], ['Espresso', 'caffe'], ['Cappuccino', 'americano'], ['Prosecco', 'bollicine']]) assert.equal(iconFor({ name: n }), k, n);
   assert.ok(foodIcon('spina').startsWith('<svg'), 'chiave tolta ma ancora disegnata nei menu già salvati');
   assert.ok(!FOOD_ICON_KEYS.includes('spina'));
@@ -300,7 +300,7 @@ test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei mod
   assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'birra');   // la birra è il boccale
   assert.equal(iconFor({ name: 'Tonno, pomodoro e cipolla' }, 'Piadine classiche'), 'piadina');           // la forma, non la farcitura
   assert.equal(iconFor({ name: 'Chicken Crunch', description: 'Pollo fritto' }, 'Burger'), 'burger');
-  assert.equal(iconFor({ name: 'Stinco alla birra' }, 'Dalla cucina'), 'bistecca');
+  assert.equal(iconFor({ name: 'Stinco alla birra' }, 'Dalla cucina'), 'carne');
   assert.equal(iconFor({ name: 'Babà al rum' }, 'Dolci'), 'torta');
   const { menuKind } = await import('../engine/icons-food.js');
   const pizze = { title: 'Pizze', items: ['Marinara', 'Margherita', 'Diavola', 'Capricciosa'].map((name) => ({ name })) };
