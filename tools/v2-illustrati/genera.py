@@ -26,7 +26,7 @@ def first_latin(css, family):
     return None
 
 # le illustrazioni, lette dal motore (per i loghi e per i fondi a motivo)
-SRC = open(os.path.join(ROOT, 'engine', 'icons-food.js'), encoding='utf-8').read()
+SRC = open(os.path.join(ROOT, 'tools', 'v2-illustrati', 'icone-linea.js'), encoding='utf-8').read()
 ICON = {m.group(1) or m.group(2): m.group(3) for m in re.finditer(r"\n  (?:'([a-z-]+)'|([a-z]+)): '(.*)',(?=\n)", SRC)}
 
 def icon_svg(key, ink, fills, size=48, x=0, y=0, sw=2):
