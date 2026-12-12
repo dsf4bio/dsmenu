@@ -21,6 +21,7 @@
 // =====================================================================
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { renderV2 } from '../engine/render.js';
 import { V2_THEMES } from '../engine/themes.js';
 import { CATALOG, GROUP_LABEL } from './v2-catalog.mjs';
@@ -252,6 +253,27 @@ const sectorCard = (code) => {
 }
 // illustrazioni dei piatti nel gestionale (editor del menu): stessa copia del motore
 write(path.join(gest, 'assets/js/icons-food.js'), `// Copia di dsmenu/engine/icons-food.js (la scrive dsmenu/tools/v2-sync.mjs): modificare lì, non qui.\n${read(path.join(root, 'engine/icons-food.js'))}`);
+// elenco delle illustrazioni per Lia, Robert e menu-ai: scelgono il disegno di ogni piatto (chiave → nome)
+{
+  const { FOOD_ICON_LABELS } = await import(pathToFileURL(path.join(root, 'engine/icons-food.js')).href);
+  const list = `const FOOD_ICONS = ${JSON.stringify(FOOD_ICON_LABELS)};`;
+  const re = /(\/\/ illustrazioni: inizio[^\n]*\n)[\s\S]*?(\/\/ illustrazioni: fine)/;
+  for (const [rel, exp] of [['tools/lia/rules.mjs', 'export '], ['tools/robert/main.js', ''], ['supabase/functions/menu-ai/index.ts', '']]) {
+    const f = path.join(gest, rel);
+    if (!fs.existsSync(f)) continue;
+    const src = read(f);
+    if (!re.test(src)) { console.log('ATTENZIONE: segnaposto delle illustrazioni mancante in', rel); continue; }
+    write(f, src.replace(re, (m, a, b) => `${a}${exp}${list}\n${b}`));
+  }
+}
+// llms.txt di dsfabio.com (per gli assistenti AI): un esempio per ogni modello
+{
+  const f = path.join(fab, 'llms.txt');
+  if (fs.existsSync(f)) {
+    const lines = CODES.map((c) => `- [Esempio ${V2_THEMES[c].label}](https://dsfabio.com/${c}): ${CATALOG[c].desc.it.split(/(?<=\.) /)[0].replace(/\.$/, '')}.`).join('\n');
+    write(f, read(f).replace(/(<!-- modelli: inizio[^>]*-->\n)[\s\S]*?(<!-- modelli: fine -->)/, (m, a, b) => `${a}${lines}\n${b}`));
+  }
+}
 // ---------------------------------------------------------------- home di dsmenu.it (questa cartella): modelli, telefono e tablet
 // le anteprime della home puntano alle pagine dimostrative e alle miniature di dsfabio.com: stesso elenco dei modelli
 const HOME_FEAT = ['mdc-102', 'mdc-114', 'mdc-111', 'mdc-105', 'mdc-112'];   // i primi cinque: pulsanti del telefono in alto
