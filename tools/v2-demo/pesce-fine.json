@@ -1,31 +1,33 @@
 {
- "slug": "laguna",
+ "slug": "pesce-fine",
  "name": "Laguna",
  "city": "Venezia",
  "lang": "it",
  "info": {
   "kicker": "Ristorante di pesce",
-  "tagline": "Il pescato della laguna, crudo, al vapore o alla griglia.",
+  "tagline": "Il pescato del giorno, crudo, al vapore o alla griglia.",
   "hours": "Mer–Dom 12:30–14:30 · 19:30–22:30",
-  "address": "Fondamenta della Misericordia 12",
+  "address": "Fondamenta delle Zattere 12",
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
     "kicker": "Seafood restaurant",
-    "tagline": "Fish from the lagoon, raw, steamed or grilled.",
+    "tagline": "The day’s catch, raw, steamed or grilled.",
     "hours": "Wed–Sun 12:30–2:30 pm · 7:30–10:30 pm"
    },
    "fr": {
     "kicker": "Restaurant de poisson",
-    "tagline": "Le poisson de la lagune, cru, à la vapeur ou grillé.",
-    "hours": "Mer–dim 12h30–14h30 · 19h30–22h30"
+    "tagline": "La pêche du jour, crue, à la vapeur ou grillée.",
+    "hours": "Mer–Dim 12h30–14h30 · 19h30–22h30"
    },
    "es": {
     "kicker": "Restaurante de pescado",
-    "tagline": "El pescado de la laguna, crudo, al vapor o a la parrilla.",
-    "hours": "Mié–dom 12:30–14:30 · 19:30–22:30"
+    "tagline": "La pesca del día, cruda, al vapor o a la parrilla.",
+    "hours": "Mié–Dom 12:30–14:30 · 19:30–22:30 h"
    }
   }
  },
@@ -34,141 +36,312 @@
    {
     "id": "crudi",
     "title": "Crudi",
-    "subtitle": "Dal banco del pesce",
+    "subtitle": "Il pesce crudo è abbattuto a norma di legge",
     "items": [
      {
       "id": "c1",
-      "name": "Ostriche Fine de Claire",
-      "description": "Tre pezzi, limone e scalogno",
-      "price": 15,
+      "name": "Plateau royal",
+      "description": "Ostriche, scampi, gamberi rossi, tartufi di mare, per due",
+      "price": 95,
       "allergens": [
-       "molluschi"
+       "molluschi",
+       "crostacei"
       ],
       "flags": [
        "consigliato"
       ],
       "i18n": {
        "en": {
-        "name": "Fine de Claire oysters",
-        "description": "Three pieces, lemon and shallot"
+        "name": "Plateau royal",
+        "description": "Oysters, langoustines, red prawns, venus clams, for two"
        },
        "fr": {
-        "name": "Huîtres Fine de Claire",
-        "description": "Trois pièces, citron et échalote"
+        "name": "Plateau royal",
+        "description": "Huîtres, langoustines, crevettes rouges, praires, pour deux"
        },
        "es": {
-        "name": "Ostras Fine de Claire",
-        "description": "Tres piezas, limón y chalota"
+        "name": "Plateau royal",
+        "description": "Ostras, cigalas, gambas rojas, almejas, para dos"
        }
       }
      },
      {
       "id": "c2",
-      "name": "Scampi crudi",
-      "description": "Olio, sale di Cervia, pepe rosa",
-      "price": 18,
+      "name": "Ostriche",
+      "description": "Selezione del giorno, al pezzo",
+      "price": 5,
       "allergens": [
-       "crostacei"
+       "molluschi"
       ],
       "i18n": {
        "en": {
-        "name": "Raw langoustines",
-        "description": "Olive oil, Cervia salt, pink pepper"
+        "name": "Oysters",
+        "description": "Daily selection, each"
        },
        "fr": {
-        "name": "Langoustines crues",
-        "description": "Huile, sel de Cervia, baies roses"
+        "name": "Huîtres",
+        "description": "Sélection du jour, à la pièce"
        },
        "es": {
-        "name": "Cigalas crudas",
-        "description": "Aceite, sal de Cervia, pimienta rosa"
+        "name": "Ostras",
+        "description": "Selección del día, por unidad"
        }
       }
      },
      {
       "id": "c3",
-      "name": "Tartare di ricciola",
-      "description": "Agrumi, finocchio, erba cipollina",
-      "price": 16,
+      "name": "Scampi di Chioggia",
+      "description": "Crudi, olio e lime",
+      "price": 28,
+      "allergens": [
+       "crostacei"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chioggia langoustines",
+        "description": "Raw, olive oil and lime"
+       },
+       "fr": {
+        "name": "Langoustines de Chioggia",
+        "description": "Crues, huile et citron vert"
+       },
+       "es": {
+        "name": "Cigalas de Chioggia",
+        "description": "Crudas, aceite y lima"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Carpaccio di ricciola",
+      "description": "Agrumi, finocchio, pepe rosa",
+      "price": 22,
       "allergens": [
        "pesce"
       ],
       "i18n": {
        "en": {
-        "name": "Amberjack tartare",
-        "description": "Citrus, fennel, chives"
+        "name": "Amberjack carpaccio",
+        "description": "Citrus, fennel, pink pepper"
        },
        "fr": {
-        "name": "Tartare de sériole",
-        "description": "Agrumes, fenouil, ciboulette"
+        "name": "Carpaccio de sériole",
+        "description": "Agrumes, fenouil, baies roses"
        },
        "es": {
-        "name": "Tartar de pez limón",
-        "description": "Cítricos, hinojo, cebollino"
+        "name": "Carpaccio de pez limón",
+        "description": "Cítricos, hinojo, pimienta rosa"
+       }
+      }
+     },
+     {
+      "id": "c5",
+      "name": "Caviale Oscietra",
+      "description": "Trenta grammi, blinis e panna acida",
+      "price": 110,
+      "allergens": [
+       "pesce",
+       "glutine",
+       "latte",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Oscietra caviar",
+        "description": "Thirty grams, blinis and sour cream"
+       },
+       "fr": {
+        "name": "Caviar Oscietra",
+        "description": "Trente grammes, blinis et crème aigre"
+       },
+       "es": {
+        "name": "Caviar Oscietra",
+        "description": "Treinta gramos, blinis y nata agria"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Raw",
-      "subtitle": "From the fish counter"
+      "title": "Raw bar",
+      "subtitle": "Raw fish is blast-frozen as required by law"
      },
      "fr": {
       "title": "Crus",
-      "subtitle": "Du banc à poisson"
+      "subtitle": "Le poisson cru est surgelé selon la loi"
      },
      "es": {
       "title": "Crudos",
-      "subtitle": "Del mostrador de pescado"
+      "subtitle": "El pescado crudo se ultracongela según la ley"
+     }
+    }
+   },
+   {
+    "id": "antipasti",
+    "title": "Antipasti",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "a1",
+      "name": "Sarde in saor",
+      "description": "Cipolla, uvetta, pinoli, polenta bianca",
+      "price": 16,
+      "allergens": [
+       "pesce",
+       "frutta",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sarde in saor",
+        "description": "Onion, raisins, pine nuts, white polenta"
+       },
+       "fr": {
+        "name": "Sardines en saor",
+        "description": "Oignon, raisins secs, pignons, polenta blanche"
+       },
+       "es": {
+        "name": "Sardinas en saor",
+        "description": "Cebolla, pasas, piñones, polenta blanca"
+       }
+      }
+     },
+     {
+      "id": "a2",
+      "name": "Capesante gratinate",
+      "description": "Al burro e prezzemolo",
+      "price": 21,
+      "allergens": [
+       "molluschi",
+       "latte",
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Gratinated scallops",
+        "description": "With butter and parsley"
+       },
+       "fr": {
+        "name": "Saint-Jacques gratinées",
+        "description": "Au beurre et persil"
+       },
+       "es": {
+        "name": "Vieiras gratinadas",
+        "description": "Con mantequilla y perejil"
+       }
+      }
+     },
+     {
+      "id": "a3",
+      "name": "Polpo arrostito",
+      "description": "Crema di patate affumicate, paprika",
+      "price": 19,
+      "allergens": [
+       "molluschi",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Roast octopus",
+        "description": "Smoked potato cream, paprika"
+       },
+       "fr": {
+        "name": "Poulpe rôti",
+        "description": "Crème de pommes de terre fumées, paprika"
+       },
+       "es": {
+        "name": "Pulpo asado",
+        "description": "Crema de patata ahumada, pimentón"
+       }
+      }
+     },
+     {
+      "id": "a4",
+      "name": "Moeche fritte",
+      "description": "Granchi di laguna, solo in stagione",
+      "price": 26,
+      "allergens": [
+       "crostacei",
+       "glutine",
+       "uova"
+      ],
+      "flags": [
+       "stagione"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fried soft-shell crabs",
+        "description": "Lagoon crabs, only in season"
+       },
+       "fr": {
+        "name": "Crabes mous frits",
+        "description": "Crabes de la lagune, en saison"
+       },
+       "es": {
+        "name": "Cangrejos de muda fritos",
+        "description": "Cangrejos de laguna, solo en temporada"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Starters",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Entrées",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Entrantes",
+      "subtitle": ""
      }
     }
    },
    {
     "id": "primi",
     "title": "Primi",
-    "subtitle": "Pasta fresca",
+    "subtitle": "",
     "items": [
      {
       "id": "p1",
-      "name": "Bigoli in salsa",
-      "description": "Cipolla stufata e acciughe",
-      "price": 15,
+      "name": "Spaghetti alle vongole",
+      "description": "Vongole veraci, bottarga di muggine",
+      "price": 26,
       "allergens": [
        "glutine",
+       "molluschi",
        "pesce"
       ],
       "i18n": {
        "en": {
-        "name": "Bigoli in salsa",
-        "description": "Stewed onion and anchovies"
+        "name": "Spaghetti with clams",
+        "description": "Carpet clams, mullet bottarga"
        },
        "fr": {
-        "name": "Bigoli in salsa",
-        "description": "Oignon fondant et anchois"
+        "name": "Spaghetti aux palourdes",
+        "description": "Palourdes, poutargue de mulet"
        },
        "es": {
-        "name": "Bigoli in salsa",
-        "description": "Cebolla pochada y anchoas"
+        "name": "Espaguetis con almejas",
+        "description": "Almejas finas, botarga de mújol"
        }
       }
      },
      {
       "id": "p2",
       "name": "Risotto al nero di seppia",
-      "description": "Seppie della laguna",
-      "price": 20,
+      "description": "Seppie di laguna",
+      "price": 24,
       "allergens": [
        "molluschi",
        "latte",
-       "solfiti"
-      ],
-      "flags": [
-       "consigliato"
+       "sedano"
       ],
       "i18n": {
        "en": {
-        "name": "Cuttlefish ink risotto",
+        "name": "Squid ink risotto",
         "description": "Lagoon cuttlefish"
        },
        "fr": {
@@ -184,25 +357,53 @@
      {
       "id": "p3",
       "name": "Tagliolini all’astice",
-      "description": "Mezzo astice, pomodorini",
-      "price": 28,
+      "description": "Mezzo astice blu, pomodorino",
+      "price": 38,
       "allergens": [
        "glutine",
        "uova",
-       "crostacei"
+       "crostacei",
+       "sedano"
+      ],
+      "flags": [
+       "consigliato"
       ],
       "i18n": {
        "en": {
-        "name": "Tagliolini with lobster",
-        "description": "Half a lobster, cherry tomatoes"
+        "name": "Lobster tagliolini",
+        "description": "Half blue lobster, cherry tomato"
        },
        "fr": {
         "name": "Tagliolini au homard",
-        "description": "Demi-homard, tomates cerises"
+        "description": "Demi-homard bleu, tomate cerise"
        },
        "es": {
         "name": "Tagliolini con bogavante",
-        "description": "Medio bogavante, tomatitos"
+        "description": "Medio bogavante azul, tomate cherry"
+       }
+      }
+     },
+     {
+      "id": "p4",
+      "name": "Bigoli in salsa",
+      "description": "Acciughe e cipolla stufata",
+      "price": 20,
+      "allergens": [
+       "glutine",
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Bigoli in salsa",
+        "description": "Anchovies and stewed onion"
+       },
+       "fr": {
+        "name": "Bigoli in salsa",
+        "description": "Anchois et oignon fondant"
+       },
+       "es": {
+        "name": "Bigoli in salsa",
+        "description": "Anchoas y cebolla pochada"
        }
       }
      }
@@ -210,96 +411,141 @@
     "i18n": {
      "en": {
       "title": "First courses",
-      "subtitle": "Fresh pasta"
+      "subtitle": ""
      },
      "fr": {
-      "title": "Primi",
-      "subtitle": "Pâtes fraîches"
+      "title": "Premiers plats",
+      "subtitle": ""
      },
      "es": {
       "title": "Primeros",
-      "subtitle": "Pasta fresca"
+      "subtitle": ""
      }
     }
    },
    {
     "id": "secondi",
     "title": "Secondi",
-    "subtitle": "Il pescato del giorno",
+    "subtitle": "",
     "items": [
      {
       "id": "s1",
-      "name": "Rombo al forno",
-      "description": "Patate e olive taggiasche, per due",
-      "price": 58,
+      "name": "Branzino al sale",
+      "description": "Per due, verdure dell’orto",
+      "price": 70,
       "allergens": [
        "pesce"
       ],
       "i18n": {
        "en": {
-        "name": "Baked turbot",
-        "description": "Potatoes and Taggiasca olives, for two"
+        "name": "Salt-baked sea bass",
+        "description": "For two, garden vegetables"
        },
        "fr": {
-        "name": "Turbot au four",
-        "description": "Pommes de terre et olives taggiasche, pour deux"
+        "name": "Bar en croûte de sel",
+        "description": "Pour deux, légumes du potager"
        },
        "es": {
-        "name": "Rodaballo al horno",
-        "description": "Patatas y aceitunas taggiasche, para dos"
+        "name": "Lubina a la sal",
+        "description": "Para dos, verduras de la huerta"
        }
       }
      },
      {
       "id": "s2",
-      "name": "Grigliata dell’Adriatico",
-      "description": "Pesce e crostacei alla griglia",
-      "price": 32,
+      "name": "Rombo chiodato",
+      "description": "Al forno con patate e olive taggiasche",
+      "price": 42,
       "allergens": [
-       "pesce",
-       "crostacei",
-       "molluschi"
+       "pesce"
       ],
       "i18n": {
        "en": {
-        "name": "Adriatic mixed grill",
-        "description": "Grilled fish and shellfish"
+        "name": "Turbot",
+        "description": "Baked with potatoes and Taggiasca olives"
        },
        "fr": {
-        "name": "Grillade de l’Adriatique",
-        "description": "Poissons et crustacés grillés"
+        "name": "Turbot",
+        "description": "Au four avec pommes de terre et olives taggiasche"
        },
        "es": {
-        "name": "Parrillada del Adriático",
-        "description": "Pescado y marisco a la parrilla"
+        "name": "Rodaballo",
+        "description": "Al horno con patatas y aceitunas taggiasca"
        }
       }
      },
      {
       "id": "s3",
-      "name": "Moeche fritte",
-      "description": "Granchi di laguna, in stagione",
-      "price": 24,
+      "name": "Fritto della laguna",
+      "description": "Calamari, gamberi, moeche, verdure",
+      "price": 32,
       "allergens": [
-       "crostacei",
        "glutine",
-       "uova"
-      ],
-      "flags": [
-       "stagione"
+       "molluschi",
+       "crostacei",
+       "pesce"
       ],
       "i18n": {
        "en": {
-        "name": "Fried moeche",
-        "description": "Soft-shell lagoon crabs, in season"
+        "name": "Lagoon fry",
+        "description": "Squid, prawns, soft-shell crabs, vegetables"
        },
        "fr": {
-        "name": "Moeche frites",
-        "description": "Crabes mous de la lagune, en saison"
+        "name": "Friture de la lagune",
+        "description": "Calamars, crevettes, crabes mous, légumes"
        },
        "es": {
-        "name": "Moeche fritas",
-        "description": "Cangrejos de muda de la laguna, en temporada"
+        "name": "Fritura de la laguna",
+        "description": "Calamares, gambas, cangrejos, verduras"
+       }
+      }
+     },
+     {
+      "id": "s4",
+      "name": "Catalana di astice",
+      "description": "Astice intero, cipolla di Tropea, sedano",
+      "price": 64,
+      "allergens": [
+       "crostacei",
+       "sedano"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Lobster Catalan salad",
+        "description": "Whole lobster, Tropea onion, celery"
+       },
+       "fr": {
+        "name": "Homard à la catalane",
+        "description": "Homard entier, oignon de Tropea, céleri"
+       },
+       "es": {
+        "name": "Bogavante a la catalana",
+        "description": "Bogavante entero, cebolla de Tropea, apio"
+       }
+      }
+     },
+     {
+      "id": "s5",
+      "name": "Tonno scottato",
+      "description": "Crosta di sesamo, salsa ponzu",
+      "price": 36,
+      "allergens": [
+       "pesce",
+       "sesamo",
+       "soia"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Seared tuna",
+        "description": "Sesame crust, ponzu sauce"
+       },
+       "fr": {
+        "name": "Thon snacké",
+        "description": "Croûte de sésame, sauce ponzu"
+       },
+       "es": {
+        "name": "Atún marcado",
+        "description": "Costra de sésamo, salsa ponzu"
        }
       }
      }
@@ -307,30 +553,234 @@
     "i18n": {
      "en": {
       "title": "Main courses",
-      "subtitle": "Catch of the day"
+      "subtitle": ""
      },
      "fr": {
       "title": "Plats",
-      "subtitle": "La pêche du jour"
+      "subtitle": ""
      },
      "es": {
       "title": "Segundos",
-      "subtitle": "La pesca del día"
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "dolci",
+    "title": "Dolci",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Tiramisù veneziano",
+      "description": "",
+      "price": 12,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Venetian tiramisù",
+        "description": ""
+       },
+       "fr": {
+        "name": "Tiramisù vénitien",
+        "description": ""
+       },
+       "es": {
+        "name": "Tiramisú veneciano",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Sorbetto al limone",
+      "description": "Con vodka alla menta, se volete",
+      "price": 9,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Lemon sorbet",
+        "description": "With mint vodka, if you like"
+       },
+       "fr": {
+        "name": "Sorbet au citron",
+        "description": "Avec vodka à la menthe, si vous le souhaitez"
+       },
+       "es": {
+        "name": "Sorbete de limón",
+        "description": "Con vodka a la menta, si quieres"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Crema fritta e zabaione",
+      "description": "",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fried custard and zabaglione",
+        "description": ""
+       },
+       "fr": {
+        "name": "Crème frite et sabayon",
+        "description": ""
+       },
+       "es": {
+        "name": "Crema frita y zabaglione",
+        "description": ""
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Postres",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "cantina",
+    "title": "Cantina",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "w1",
+      "name": "Prosecco Superiore Cartizze",
+      "description": "Calice",
+      "price": 14,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Prosecco Superiore Cartizze",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Prosecco Superiore Cartizze",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Prosecco Superiore Cartizze",
+        "description": "Copa"
+       }
+      }
+     },
+     {
+      "id": "w2",
+      "name": "Champagne rosé",
+      "description": "Calice",
+      "price": 26,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Rosé champagne",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Champagne rosé",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Champagne rosado",
+        "description": "Copa"
+       }
+      }
+     },
+     {
+      "id": "w3",
+      "name": "Soave Classico",
+      "description": "Bottiglia",
+      "price": 48,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Soave Classico",
+        "description": "Bottle"
+       },
+       "fr": {
+        "name": "Soave Classico",
+        "description": "Bouteille"
+       },
+       "es": {
+        "name": "Soave Classico",
+        "description": "Botella"
+       }
+      }
+     },
+     {
+      "id": "w4",
+      "name": "Acqua minerale",
+      "description": "0,75 l",
+      "price": 5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Mineral water",
+        "description": "0.75 l"
+       },
+       "fr": {
+        "name": "Eau minérale",
+        "description": "0,75 l"
+       },
+       "es": {
+        "name": "Agua mineral",
+        "description": "0,75 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Wine cellar",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Cave",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Bodega",
+      "subtitle": ""
      }
     }
    }
   ],
   "extras": {
-   "note": "Il pesce crudo è **abbattuto** come prevede la legge. Chiedi il pescato del giorno.",
+   "note": "Il pescato cambia ogni giorno: chiedete al cameriere cosa è arrivato stamattina.",
    "i18n": {
     "en": {
-     "note": "Raw fish is **blast-frozen** as the law requires. Ask for the catch of the day."
+     "note": "The catch changes daily: ask your waiter what came in this morning."
     },
     "fr": {
-     "note": "Le poisson cru est **surgelé** comme l’exige la loi. Demandez la pêche du jour."
+     "note": "La pêche change chaque jour : demandez au serveur ce qui est arrivé ce matin."
     },
     "es": {
-     "note": "El pescado crudo se **ultracongela** como exige la ley. Pregunta por la pesca del día."
+     "note": "La pesca cambia cada día: pregunta al camarero qué ha llegado esta mañana."
     }
    }
   }

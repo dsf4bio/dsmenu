@@ -1,29 +1,31 @@
 {
- "slug": "gusto",
+ "slug": "ristorante",
  "name": "Gusto 360°",
  "city": "Milano",
  "lang": "it",
  "info": {
-  "kicker": "Ristorante",
+  "kicker": "Ristorante gastronomico",
   "tagline": "Stagionalità, territorio e un pizzico di fantasia.",
   "hours": "Mar–Sab 19:30–23",
-  "address": "Via Brera 9",
+  "address": "Via Montenapoleone 8",
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
-    "kicker": "Restaurant",
-    "tagline": "Seasonality, local produce and a touch of imagination.",
+    "kicker": "Fine dining",
+    "tagline": "Seasonality, local produce and a pinch of imagination.",
     "hours": "Tue–Sat 7:30–11 pm"
    },
    "fr": {
-    "kicker": "Restaurant",
-    "tagline": "Saisonnalité, terroir et une pincée de fantaisie.",
+    "kicker": "Restaurant gastronomique",
+    "tagline": "Saisonnalité, terroir et une pointe de fantaisie.",
     "hours": "Mar–Sam 19h30–23h"
    },
    "es": {
-    "kicker": "Restaurante",
+    "kicker": "Restaurante gastronómico",
     "tagline": "Temporada, territorio y una pizca de fantasía.",
     "hours": "Mar–Sáb 19:30–23 h"
    }
@@ -32,15 +34,39 @@
  "data": {
   "sections": [
    {
-    "id": "antipasti",
-    "title": "Antipasti",
-    "subtitle": "Per cominciare",
+    "id": "benvenuto",
+    "title": "Per iniziare",
+    "subtitle": "Il pane è fatto da noi ogni giorno con lievito madre",
     "items": [
      {
       "id": "a1",
+      "name": "Ostriche Gillardeau",
+      "description": "Tre pezzi, mignonette allo scalogno",
+      "price": 18,
+      "allergens": [
+       "molluschi",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Gillardeau oysters",
+        "description": "Three pieces, shallot mignonette"
+       },
+       "fr": {
+        "name": "Huîtres Gillardeau",
+        "description": "Trois pièces, mignonnette à l’échalote"
+       },
+       "es": {
+        "name": "Ostras Gillardeau",
+        "description": "Tres piezas, mignonette de chalota"
+       }
+      }
+     },
+     {
+      "id": "a2",
       "name": "Battuta di fassona",
-      "description": "Tuorlo marinato, nocciole tostate, senape antica",
-      "price": 16,
+      "description": "Tuorlo marinato, nocciole del Piemonte",
+      "price": 22,
       "allergens": [
        "uova",
        "frutta",
@@ -52,184 +78,207 @@
       "i18n": {
        "en": {
         "name": "Fassona beef tartare",
-        "description": "Cured yolk, toasted hazelnuts, wholegrain mustard"
+        "description": "Cured yolk, Piedmont hazelnuts"
        },
        "fr": {
         "name": "Tartare de bœuf fassona",
-        "description": "Jaune mariné, noisettes grillées, moutarde à l’ancienne"
+        "description": "Jaune mariné, noisettes du Piémont"
        },
        "es": {
         "name": "Tartar de ternera fassona",
-        "description": "Yema curada, avellanas tostadas, mostaza antigua"
+        "description": "Yema curada, avellanas del Piamonte"
        }
       }
      },
      {
-      "id": "a2",
-      "name": "Capasanta scottata",
-      "description": "Crema di topinambur, nocciole, tartufo nero",
-      "price": 18,
+      "id": "a3",
+      "name": "Uovo morbido e tartufo",
+      "description": "Fonduta di Castelmagno, tartufo bianco",
+      "price": 34,
       "allergens": [
-       "molluschi",
-       "latte",
-       "frutta"
+       "uova",
+       "latte"
       ],
       "flags": [
        "stagione"
       ],
       "i18n": {
        "en": {
-        "name": "Seared scallop",
-        "description": "Jerusalem artichoke cream, hazelnuts, black truffle"
+        "name": "Soft egg and truffle",
+        "description": "Castelmagno fondue, white truffle"
        },
        "fr": {
-        "name": "Saint-Jacques snackée",
-        "description": "Crème de topinambour, noisettes, truffe noire"
+        "name": "Œuf mollet et truffe",
+        "description": "Fondue de Castelmagno, truffe blanche"
        },
        "es": {
-        "name": "Vieira a la plancha",
-        "description": "Crema de aguaturma, avellanas, trufa negra"
+        "name": "Huevo tierno y trufa",
+        "description": "Fondue de Castelmagno, trufa blanca"
        }
       }
      },
      {
-      "id": "a3",
-      "name": "Uovo morbido",
-      "description": "Patate affumicate, spinaci, parmigiano 36 mesi",
-      "price": 14,
+      "id": "a4",
+      "name": "Foie gras",
+      "description": "Torchon, pan brioche, fichi al porto",
+      "price": 28,
       "allergens": [
+       "glutine",
        "uova",
-       "latte"
+       "latte",
+       "solfiti"
       ],
-      "diet": "veg",
       "i18n": {
        "en": {
-        "name": "Soft egg",
-        "description": "Smoked potatoes, spinach, 36-month parmesan"
+        "name": "Foie gras",
+        "description": "Torchon, brioche, port-soaked figs"
        },
        "fr": {
-        "name": "Œuf parfait",
-        "description": "Pommes de terre fumées, épinards, parmesan 36 mois"
+        "name": "Foie gras",
+        "description": "Torchon, brioche, figues au porto"
        },
        "es": {
-        "name": "Huevo a baja temperatura",
-        "description": "Patatas ahumadas, espinacas, parmesano de 36 meses"
+        "name": "Foie gras",
+        "description": "Torchon, pan brioche, higos al oporto"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Starters",
-      "subtitle": "To begin"
+      "title": "To begin",
+      "subtitle": "Our bread is made daily with sourdough"
      },
      "fr": {
-      "title": "Entrées",
-      "subtitle": "Pour commencer"
+      "title": "Pour commencer",
+      "subtitle": "Notre pain est fait chaque jour au levain"
      },
      "es": {
-      "title": "Entrantes",
-      "subtitle": "Para empezar"
+      "title": "Para empezar",
+      "subtitle": "Nuestro pan se hace a diario con masa madre"
      }
     }
    },
    {
     "id": "primi",
     "title": "Primi",
-    "subtitle": "Pasta fresca fatta da noi",
+    "subtitle": "",
     "items": [
      {
       "id": "p1",
       "name": "Risotto allo zafferano",
-      "description": "Midollo arrostito, gremolada",
-      "price": 22,
+      "description": "Midollo arrostito, polvere di liquirizia",
+      "price": 26,
       "allergens": [
        "latte",
        "sedano"
       ],
-      "flags": [
-       "consigliato"
-      ],
       "i18n": {
        "en": {
         "name": "Saffron risotto",
-        "description": "Roasted marrow, gremolata"
+        "description": "Roasted marrow, liquorice dust"
        },
        "fr": {
         "name": "Risotto au safran",
-        "description": "Moelle rôtie, gremolata"
+        "description": "Moelle rôtie, poudre de réglisse"
        },
        "es": {
-        "name": "Risotto al azafrán",
-        "description": "Tuétano asado, gremolata"
+        "name": "Risotto de azafrán",
+        "description": "Tuétano asado, polvo de regaliz"
        }
       }
      },
      {
       "id": "p2",
-      "name": "Tortelli di zucca",
-      "description": "Burro nocciola, salvia, amaretto",
-      "price": 19,
+      "name": "Plin al sugo d’arrosto",
+      "description": "Ravioli piemontesi pizzicati a mano",
+      "price": 24,
       "allergens": [
        "glutine",
        "uova",
        "latte",
-       "frutta"
+       "sedano"
       ],
-      "diet": "veg",
       "i18n": {
        "en": {
-        "name": "Pumpkin tortelli",
-        "description": "Brown butter, sage, amaretto"
+        "name": "Plin with roast jus",
+        "description": "Hand-pinched Piedmont ravioli"
        },
        "fr": {
-        "name": "Tortelli à la courge",
-        "description": "Beurre noisette, sauge, amaretto"
+        "name": "Plin au jus de rôti",
+        "description": "Raviolis piémontais pincés à la main"
        },
        "es": {
-        "name": "Tortelli de calabaza",
-        "description": "Mantequilla avellana, salvia, amaretto"
+        "name": "Plin con jugo de asado",
+        "description": "Raviolis piamonteses pellizcados a mano"
        }
       }
      },
      {
       "id": "p3",
-      "name": "Tagliolini al ragù di cortile",
-      "description": "Ragù bianco di faraona e coniglio",
-      "price": 20,
+      "name": "Tagliolini al tartufo bianco",
+      "description": "40 tuorli, burro di malga",
+      "price": 48,
       "allergens": [
        "glutine",
        "uova",
-       "sedano"
+       "latte"
+      ],
+      "flags": [
+       "stagione"
       ],
       "i18n": {
        "en": {
-        "name": "Tagliolini with farmyard ragù",
-        "description": "White ragù of guinea fowl and rabbit"
+        "name": "White truffle tagliolini",
+        "description": "40 yolks, mountain butter"
        },
        "fr": {
-        "name": "Tagliolini au ragù de basse-cour",
-        "description": "Ragù blanc de pintade et lapin"
+        "name": "Tagliolini à la truffe blanche",
+        "description": "40 jaunes, beurre d’alpage"
        },
        "es": {
-        "name": "Tagliolini con ragú de corral",
-        "description": "Ragú blanco de pintada y conejo"
+        "name": "Tagliolini con trufa blanca",
+        "description": "40 yemas, mantequilla de montaña"
+       }
+      }
+     },
+     {
+      "id": "p4",
+      "name": "Spaghettone al pomodoro",
+      "description": "Tre pomodori, basilico, olio del Garda",
+      "price": 22,
+      "allergens": [
+       "glutine"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Spaghettone with tomato",
+        "description": "Three tomatoes, basil, Garda olive oil"
+       },
+       "fr": {
+        "name": "Spaghettone à la tomate",
+        "description": "Trois tomates, basilic, huile du Garda"
+       },
+       "es": {
+        "name": "Spaghettone con tomate",
+        "description": "Tres tomates, albahaca, aceite del Garda"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Pasta",
-      "subtitle": "Fresh pasta made here"
+      "title": "First courses",
+      "subtitle": ""
      },
      "fr": {
-      "title": "Pâtes",
-      "subtitle": "Pâtes fraîches maison"
+      "title": "Premiers plats",
+      "subtitle": ""
      },
      "es": {
-      "title": "Pastas",
-      "subtitle": "Pasta fresca hecha en casa"
+      "title": "Primeros",
+      "subtitle": ""
      }
     }
    },
@@ -242,11 +291,11 @@
       "id": "s1",
       "name": "Guancia di vitello",
       "description": "Brasata al Barolo, purè di sedano rapa",
-      "price": 28,
+      "price": 34,
       "allergens": [
-       "solfiti",
+       "latte",
        "sedano",
-       "latte"
+       "solfiti"
       ],
       "i18n": {
        "en": {
@@ -265,31 +314,108 @@
      },
      {
       "id": "s2",
-      "name": "Rombo in crosta di sale",
-      "description": "Verdure di stagione, olio al limone",
-      "price": 32,
+      "name": "Filetto di manzo Wagyu",
+      "description": "Cento grammi, salsa al pepe verde",
+      "price": 68,
       "allergens": [
-       "pesce"
+       "latte",
+       "solfiti"
+      ],
+      "flags": [
+       "consigliato"
       ],
       "i18n": {
        "en": {
-        "name": "Turbot in salt crust",
-        "description": "Seasonal vegetables, lemon oil"
+        "name": "Wagyu beef fillet",
+        "description": "One hundred grams, green pepper sauce"
        },
        "fr": {
-        "name": "Turbot en croûte de sel",
-        "description": "Légumes de saison, huile au citron"
+        "name": "Filet de bœuf wagyu",
+        "description": "Cent grammes, sauce au poivre vert"
        },
        "es": {
-        "name": "Rodaballo a la sal",
-        "description": "Verduras de temporada, aceite de limón"
+        "name": "Solomillo de ternera wagyu",
+        "description": "Cien gramos, salsa de pimienta verde"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "name": "Piccione in due cotture",
+      "description": "Petto rosato, coscia confit, frutti rossi",
+      "price": 42,
+      "allergens": [
+       "sedano",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pigeon two ways",
+        "description": "Pink breast, confit leg, red berries"
+       },
+       "fr": {
+        "name": "Pigeon en deux cuissons",
+        "description": "Suprême rosé, cuisse confite, fruits rouges"
+       },
+       "es": {
+        "name": "Pichón en dos cocciones",
+        "description": "Pechuga rosada, muslo confitado, frutos rojos"
+       }
+      }
+     },
+     {
+      "id": "s4",
+      "name": "Rombo al burro nocciola",
+      "description": "Carciofi e limone candito",
+      "price": 44,
+      "allergens": [
+       "pesce",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Turbot in brown butter",
+        "description": "Artichokes and candied lemon"
+       },
+       "fr": {
+        "name": "Turbot au beurre noisette",
+        "description": "Artichauts et citron confit"
+       },
+       "es": {
+        "name": "Rodaballo con mantequilla tostada",
+        "description": "Alcachofas y limón confitado"
+       }
+      }
+     },
+     {
+      "id": "s5",
+      "name": "Sedano rapa al sale",
+      "description": "Nocciole, tartufo nero, jus vegetale",
+      "price": 30,
+      "allergens": [
+       "sedano",
+       "frutta"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Salt-baked celeriac",
+        "description": "Hazelnuts, black truffle, vegetable jus"
+       },
+       "fr": {
+        "name": "Céleri-rave en croûte de sel",
+        "description": "Noisettes, truffe noire, jus végétal"
+       },
+       "es": {
+        "name": "Apionabo a la sal",
+        "description": "Avellanas, trufa negra, jugo vegetal"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Mains",
+      "title": "Main courses",
       "subtitle": ""
      },
      "fr": {
@@ -303,6 +429,52 @@
     }
    },
    {
+    "id": "formaggi",
+    "title": "Formaggi",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "f1",
+      "name": "Carrello dei formaggi",
+      "description": "Cinque affinati scelti per voi, mostarde della casa",
+      "price": 22,
+      "allergens": [
+       "latte",
+       "senape",
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cheese trolley",
+        "description": "Five aged cheeses chosen for you, house mustards"
+       },
+       "fr": {
+        "name": "Chariot de fromages",
+        "description": "Cinq fromages affinés choisis pour vous, moutardes maison"
+       },
+       "es": {
+        "name": "Carro de quesos",
+        "description": "Cinco quesos curados elegidos para ti, mostazas de la casa"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Cheese",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Fromages",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Quesos",
+      "subtitle": ""
+     }
+    }
+   },
+   {
     "id": "dolci",
     "title": "Dolci",
     "subtitle": "",
@@ -310,51 +482,101 @@
      {
       "id": "d1",
       "name": "Tiramisù al cucchiaio",
-      "description": "Savoiardi fatti da noi",
-      "price": 9,
+      "description": "Rivisitato con caffè di specialità",
+      "price": 14,
       "allergens": [
        "glutine",
        "uova",
        "latte"
       ],
-      "diet": "veg",
       "i18n": {
        "en": {
         "name": "Spoon tiramisù",
-        "description": "Homemade ladyfingers"
+        "description": "Reimagined with specialty coffee"
        },
        "fr": {
         "name": "Tiramisù à la cuillère",
-        "description": "Biscuits à la cuillère maison"
+        "description": "Revisité au café de spécialité"
        },
        "es": {
-        "name": "Tiramisú a la cuchara",
-        "description": "Bizcochos hechos en casa"
+        "name": "Tiramisú a cucharadas",
+        "description": "Reinterpretado con café de especialidad"
        }
       }
      },
      {
       "id": "d2",
-      "name": "Cioccolato e lampone",
-      "description": "Cremoso fondente, sorbetto al lampone",
-      "price": 10,
+      "name": "Soufflé al Grand Marnier",
+      "description": "Da ordinare a inizio cena",
+      "price": 16,
       "allergens": [
-       "latte",
-       "uova"
+       "glutine",
+       "uova",
+       "latte"
       ],
-      "diet": "veg",
       "i18n": {
        "en": {
-        "name": "Chocolate and raspberry",
-        "description": "Dark chocolate cream, raspberry sorbet"
+        "name": "Grand Marnier soufflé",
+        "description": "To be ordered at the start"
        },
        "fr": {
-        "name": "Chocolat et framboise",
-        "description": "Crémeux noir, sorbet framboise"
+        "name": "Soufflé au Grand Marnier",
+        "description": "À commander en début de repas"
        },
        "es": {
-        "name": "Chocolate y frambuesa",
-        "description": "Cremoso de chocolate negro, sorbete de frambuesa"
+        "name": "Suflé de Grand Marnier",
+        "description": "Para pedir al inicio de la cena"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Cioccolato in cinque consistenze",
+      "description": "Grand cru 70%, sale di Maldon",
+      "price": 15,
+      "allergens": [
+       "latte",
+       "uova",
+       "soia"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chocolate in five textures",
+        "description": "70% grand cru, Maldon salt"
+       },
+       "fr": {
+        "name": "Chocolat en cinq textures",
+        "description": "Grand cru 70 %, sel de Maldon"
+       },
+       "es": {
+        "name": "Chocolate en cinco texturas",
+        "description": "Grand cru 70 %, sal de Maldon"
+       }
+      }
+     },
+     {
+      "id": "d4",
+      "name": "Piccola pasticceria",
+      "description": "Con il caffè",
+      "price": 8,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Petits fours",
+        "description": "With coffee"
+       },
+       "fr": {
+        "name": "Mignardises",
+        "description": "Avec le café"
+       },
+       "es": {
+        "name": "Petits fours",
+        "description": "Con el café"
        }
       }
      }
@@ -373,50 +595,225 @@
       "subtitle": ""
      }
     }
+   },
+   {
+    "id": "cantina",
+    "title": "Cantina",
+    "subtitle": "Oltre 400 etichette: chiedi al sommelier",
+    "items": [
+     {
+      "id": "w1",
+      "name": "Franciacorta Riserva",
+      "description": "Calice",
+      "price": 18,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Franciacorta Riserva",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Franciacorta Riserva",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Franciacorta Riserva",
+        "description": "Copa"
+       }
+      }
+     },
+     {
+      "id": "w2",
+      "name": "Champagne Blanc de Blancs",
+      "description": "Calice",
+      "price": 24,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Champagne Blanc de Blancs",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Champagne Blanc de Blancs",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Champagne Blanc de Blancs",
+        "description": "Copa"
+       }
+      }
+     },
+     {
+      "id": "w3",
+      "name": "Barolo 2016",
+      "description": "Bottiglia",
+      "price": 140,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Barolo 2016",
+        "description": "Bottle"
+       },
+       "fr": {
+        "name": "Barolo 2016",
+        "description": "Bouteille"
+       },
+       "es": {
+        "name": "Barolo 2016",
+        "description": "Botella"
+       }
+      }
+     },
+     {
+      "id": "w4",
+      "name": "Abbinamento vini",
+      "description": "Cinque calici con il percorso",
+      "price": 75,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Wine pairing",
+        "description": "Five glasses with the tasting menu"
+       },
+       "fr": {
+        "name": "Accord mets-vins",
+        "description": "Cinq verres avec le menu dégustation"
+       },
+       "es": {
+        "name": "Maridaje de vinos",
+        "description": "Cinco copas con el menú degustación"
+       }
+      }
+     },
+     {
+      "id": "w5",
+      "name": "Acqua minerale",
+      "description": "0,75 l",
+      "price": 5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Mineral water",
+        "description": "0.75 l"
+       },
+       "fr": {
+        "name": "Eau minérale",
+        "description": "0,75 l"
+       },
+       "es": {
+        "name": "Agua mineral",
+        "description": "0,75 l"
+       }
+      }
+     },
+     {
+      "id": "w6",
+      "name": "Caffè e piccola pasticceria",
+      "description": "",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Coffee and petits fours",
+        "description": ""
+       },
+       "fr": {
+        "name": "Café et mignardises",
+        "description": ""
+       },
+       "es": {
+        "name": "Café y petits fours",
+        "description": ""
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Wine cellar",
+      "subtitle": "Over 400 labels: ask the sommelier"
+     },
+     "fr": {
+      "title": "Cave",
+      "subtitle": "Plus de 400 références : demandez au sommelier"
+     },
+     "es": {
+      "title": "Bodega",
+      "subtitle": "Más de 400 referencias: pregunta al sumiller"
+     }
+    }
    }
   ],
   "extras": {
+   "note": "Segnalateci allergie e intolleranze: la cucina adatta ogni piatto.",
+   "i18n": {
+    "en": {
+     "note": "Let us know about allergies and intolerances: the kitchen adapts every dish."
+    },
+    "fr": {
+     "note": "Signalez-nous allergies et intolérances : la cuisine adapte chaque plat."
+    },
+    "es": {
+     "note": "Avísanos de alergias e intolerancias: la cocina adapta cada plato."
+    }
+   },
    "tasting": {
     "after": "secondi",
     "title": "Percorso del territorio",
-    "price": 65,
+    "price": 140,
     "items": [
      "Battuta di fassona",
-     "Risotto allo zafferano",
-     "Guancia di vitello",
-     "Tiramisù al cucchiaio"
+     "Uovo morbido e tartufo",
+     "Plin al sugo d’arrosto",
+     "Piccione in due cotture",
+     "Cioccolato in cinque consistenze"
     ],
-    "note": "Per tutto il tavolo. Abbinamento vini +30 €.",
+    "note": "Per tutto il tavolo. Abbinamento vini +75 €.",
     "i18n": {
      "en": {
       "title": "Local tasting menu",
       "items": [
        "Fassona beef tartare",
-       "Saffron risotto",
-       "Veal cheek",
-       "Spoon tiramisù"
+       "Soft egg and truffle",
+       "Plin with roast jus",
+       "Pigeon two ways",
+       "Chocolate in five textures"
       ],
-      "note": "For the whole table. Wine pairing +€30."
+      "note": "For the whole table. Wine pairing +€75."
      },
      "fr": {
       "title": "Parcours du terroir",
       "items": [
        "Tartare de bœuf fassona",
-       "Risotto au safran",
-       "Joue de veau",
-       "Tiramisù à la cuillère"
+       "Œuf mollet et truffe",
+       "Plin au jus de rôti",
+       "Pigeon en deux cuissons",
+       "Chocolat en cinq textures"
       ],
-      "note": "Pour toute la table. Accord mets et vins +30 €."
+      "note": "Pour toute la table. Accord mets-vins +75 €."
      },
      "es": {
-      "title": "Menú del territorio",
+      "title": "Recorrido del territorio",
       "items": [
        "Tartar de ternera fassona",
-       "Risotto al azafrán",
-       "Carrillera de ternera",
-       "Tiramisú a la cuchara"
+       "Huevo tierno y trufa",
+       "Plin con jugo de asado",
+       "Pichón en dos cocciones",
+       "Chocolate en cinco texturas"
       ],
-      "note": "Para toda la mesa. Maridaje +30 €."
+      "note": "Para toda la mesa. Maridaje de vinos +75 €."
      }
     }
    }

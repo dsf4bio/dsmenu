@@ -11,6 +11,8 @@
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
     "kicker": "Seafood restaurant",

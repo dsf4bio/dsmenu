@@ -28,9 +28,9 @@ test('14 allergeni con nome in ogni lingua e icona', () => {
   for (const a of ALLERGEN_KEYS) assert.match(ALLERGEN_ICONS[a], /^<svg/);
 });
 
-test('i codici dei modelli rispettano il vincolo del database (mdc-NNN); ci sono tutti i 20', () => {
+test('i codici dei modelli rispettano il vincolo del database (mdc-NNN); ci sono tutti i 29', () => {
   for (const t of THEMES) assert.match(t, /^mdc-(0(0[1-9]|1\d|2[01])|1\d\d)$/);
-  assert.equal(THEMES.length, 20);
+  assert.equal(THEMES.length, 29);
 });
 
 // ---------- pagina ----------
@@ -221,7 +221,7 @@ test('anteprima nel gestionale: ?tema= cambia modello, ?colore= prova il colore 
   assert.doesNotMatch(r.body, /%3Cscript|<script>alert/);
 });
 
-test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra il colore leggibile; Smash lo usa come fondo', async () => {
+test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra il colore leggibile (anche usato come fondo)', async () => {
   const { brandColors, contrast } = await import('../engine/color.js');
   for (const bg of ['#ffffff', '#f2ece1', '#0e1118', '#1d1915', '#ffd84a']) {
     for (const c of ['#1e4fa8', '#b07a12', '#c8102e', '#ffd84a', '#777777', '#00ff00']) {
@@ -233,10 +233,38 @@ test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra i
     }
   }
   assert.equal(brandColors('rosso', '#fff'), null);
-  reply = () => ({ ...clone(), theme: 'mdc-105', state: 'ok', info: { ...clone().info, color: '#ff5a1f' } });
-  const r = await get('/api/menu?slug=osteria-di-prova');
-  assert.match(r.body, /data-accent="fill"/);
-  assert.match(r.body, /--accent:#ff5a1f;--on-accent:#111111/);   // colore vivo, testo nero sopra
+});
+
+test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei modelli illustrati', async () => {
+  const { iconFor, foodIcon, FOOD_ICON_KEYS } = await import('../engine/icons-food.js');
+  assert.ok(FOOD_ICON_KEYS.length >= 40);
+  assert.equal(iconFor({ name: 'Dürüm pollo' }), 'kebab');
+  assert.equal(iconFor({ name: 'Margherita' }), 'pizza');
+  assert.equal(iconFor({ name: 'Plin al sugo d’arrosto', description: 'Ravioli pizzicati a mano' }), 'pasta');
+  assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'spina');
+  assert.equal(iconFor({ name: 'Qualcosa di nuovo' }, 'Antipasti'), 'cloche');
+  assert.equal(iconFor({ name: 'Margherita', icon: 'gelato' }), 'gelato');
+  assert.equal(iconFor({ name: 'Margherita', icon: 'none' }), '');
+  assert.equal(iconFor({ name: 'Margherita', icon: '<script>' }), 'pizza');
+  assert.equal(foodIcon('inesistente'), '');
+  const d = clone();
+  const withIcons = renderV2(d, { theme: 'mdc-114', lang: 'it' });
+  assert.match(withIcons, /<span class="dish-ic" aria-hidden="true"><svg class="fi"/);
+  assert.match(withIcons, /<p class="sd-ic"|sd-ic/);
+  const without = renderV2(clone(), { theme: 'mdc-101', lang: 'it' });
+  assert.doesNotMatch(without, /class="dish-ic"/);
+});
+
+test('logo d\'esempio solo dalle pagine dimostrative e solo da /assets/loghi; social nell\'ordine Instagram, Facebook, WhatsApp', () => {
+  const d = clone();
+  d.info = { ...d.info, instagram: 'https://instagram.com/x', facebook: 'https://facebook.com/x', whatsapp: '+39 333 1234567' };
+  const h = renderV2(d, { theme: 'mdc-107', lang: 'it', demoLogo: '/assets/loghi/mdc-107.svg' });
+  assert.match(h, /<img class="mast-logo" src="\/assets\/loghi\/mdc-107\.svg"/);
+  assert.doesNotMatch(renderV2(clone(), { theme: 'mdc-107', lang: 'it', demoLogo: 'https://evil.example/x.svg' }), /<img class="mast-logo"/);
+  assert.doesNotMatch(renderV2(clone(), { theme: 'mdc-107', lang: 'it' }), /<img class="mast-logo"/);
+  const soc = h.match(/<nav class="foot-soc"[\s\S]*?<\/nav>/)[0];
+  const order = [...soc.matchAll(/<a [^>]*aria-label="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['Instagram', 'Facebook', 'WhatsApp']);
 });
 
 test('piatti solo testo e niente copertina: foto, disegni ed emoji salvati nei dati non compaiono', () => {

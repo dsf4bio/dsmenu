@@ -16,7 +16,8 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
 - `/anteprima/<token>?tema=mdc-XXX&colore=rrggbb` – la stessa anteprima con un altro modello e un altro colore
   (anteprima dal vivo nei «Dati del locale» del gestionale; `colore=no` = colore del modello).
 - Test: `node --test tests/*.test.mjs`.
-- **20 modelli, tutti sullo stesso motore** (`engine/`): 14 storici rifatti (stessi codici) e i sei nuovi `mdc-101` … `mdc-106`.
+- **29 modelli, tutti sullo stesso motore** (`engine/`): 14 storici rifatti (stessi codici), i nuovi `mdc-101` … `mdc-104` e `mdc-106`
+  e dieci modelli illustrati (`mdc-105` Smash Club rifatto, `mdc-107` … `mdc-115`).
   Tolti a dicembre 2026: `mdc-002`, `008`, `014`, `016`, `018`, `019`, `021`; i menu che li usavano si vedono con il modello
   più vicino (`TOLTI` e `themeFor` in `engine/themes.js`). Un codice sconosciuto mostra `mdc-101` Carta.
   - `engine/render.js` genera tutta la pagina sul server (si legge subito, anche senza JavaScript, ed è quella che vede Google);
@@ -31,10 +32,16 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
   - **Stessi campi per tutti i modelli**, personalizzazione «prima la tipografia»: nome del locale composto dal modello,
     slogan, frase sopra il nome, **colore del locale** (`info.color`, `engine/color.js`: almeno 5:1 sullo sfondo del modello,
     testo sopra bianco o nero a 4,5:1; nei modelli `accentFill` il colore fa da fondo e resta vivo), logo piccolo accanto al nome,
-    icone social monocromatiche, **cuore «mi piace»** su ogni piatto (rosso quando scelto, uguale in tutti i modelli). **I piatti sono solo testo**: nome, descrizione, prezzo, allergeni (più le piccole etichette
-    di testo: vegetariano, piccante, novità…). Niente foto dei piatti, disegni, emoji né copertina: se nei dati ci sono ancora, non si vedono.
-  - `engine/themes.js` – elenco dei modelli: i sei nuovi scritti a mano (CSS in `assets/v2/themes/mdc-10X-*.css`) e i 21 storici
-    da `engine/themes-remake.js` (generato). Ogni modello è un CSS sopra `assets/v2/base.css`.
+    icone social monocromatiche (in fondo, nell'ordine Instagram, Facebook, WhatsApp), **cuore «mi piace»** su ogni piatto (rosso quando scelto, uguale in tutti i modelli). **I piatti sono solo testo**: nome, descrizione, prezzo, allergeni (più le piccole etichette
+    di testo: vegetariano, piccante, novità…). Niente foto dei piatti, emoji né copertina: se nei dati ci sono ancora, non si vedono.
+  - **Modelli illustrati** (`icons: 'line'` o `'ring'` nella voce del modello): accanto a ogni prodotto un'illustrazione a tratto
+    da `engine/icons-food.js` (47 disegni 48×48: pizza, burger, kebab, piadina, sushi, dolci, caffè, birra, vino, cocktail…; colori dalle
+    variabili `--ic-*` del modello). Si sceglie da sola dal nome del piatto, poi dal titolo della sezione, poi dalla descrizione
+    (`iconFor`); `piatto.icon` (una chiave di `FOOD_ICON_KEYS`, o `'none'`) la impone. `python3 tools/v2-illustrati/genera.py`
+    scrive `assets/v2/themes/i-*.css`, `engine/themes-illustrati.js` e i loghi d'esempio `assets/loghi/<codice>.svg`, usati solo
+    nelle pagine dimostrative (`renderV2(…, { demoLogo })`): il cliente mette il suo logo dal gestionale.
+  - `engine/themes.js` – elenco dei modelli: i nuovi scritti a mano (CSS in `assets/v2/themes/`), gli illustrati da
+    `engine/themes-illustrati.js` e gli storici da `engine/themes-remake.js` (generati). Ogni modello è un CSS sopra `assets/v2/base.css`.
     Il database accetta già qualsiasi `mdc-NNN` (migrazione 026): nessuna migrazione per aggiungerne.
   - Cinque storici ridisegnati da capo (dicembre 2026: `mdc-004` Linea, `mdc-006` Onda Blu, `mdc-013` Bosforo Kebab,
     `mdc-015` Sakura, `mdc-017` Il Focolare): `python3 tools/v2-nuovi/genera.py` → `assets/v2/themes/n-*.css`, voci in

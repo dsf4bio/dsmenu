@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { T, UI_LANGS, LANG_NAMES, ALLERGEN_KEYS, ALLERGEN_NAMES, baseLang, fmt, priceFmt } from './i18n.js';
 import { ALLERGEN_ICONS, UI_ICONS, SOCIAL_ICONS } from './icons.js';
+import { foodIcon, iconFor } from './icons-food.js';
 import { V2_THEMES } from './themes.js';
 import { brandColors } from './color.js';
 
@@ -89,7 +90,9 @@ function masthead(r, ctx) {
   const words = clean(r.name).split(' ').filter(Boolean);
   // il nome entra parola per parola (animazione del titolo), ma si legge come una frase sola
   const h1 = words.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
-  const logo = photoOk(info.logo) ? `<img class="mast-logo" src="${esc(info.logo)}" alt="" width="64" height="64" decoding="async">` : '';
+  // logo del locale; nelle pagine dimostrative un logo d'esempio (ctx.demoLogo), che il cliente sostituisce col suo
+  const logoSrc = photoOk(info.logo) ? info.logo : ctx.demoLogo || '';
+  const logo = logoSrc ? `<img class="mast-logo" src="${esc(logoSrc)}" alt="" width="64" height="64" decoding="async">` : '';
   // niente copertina: la testata è il nome del locale, composto dal modello
   return `<header class="mast">
   <div class="mast-top">
@@ -119,6 +122,8 @@ function dish(it, i, sid, ctx) {
   const p = num(it.price, 0);
   const veg = it.diet === 'veg' || it.diet === 'vegan';
   const so = flags.includes('esaurito');
+  // illustrazione del piatto (solo nei modelli che le usano): scelta nell'editor o indovinata dal nome
+  const ic = ctx.theme.icons ? foodIcon(iconFor(it, ctx.secTitle, ctx.theme.iconFallback || 'cloche')) : '';
   const tags = [
     ...flags.map((f) => `<span class="flag f-${f}">${t[f]}</span>`),
     it.diet === 'vegan' ? `<span class="tag tag-veg">${UI_ICONS.leaf}${t.vegan}</span>` : veg ? `<span class="tag tag-veg">${UI_ICONS.leaf}${t.vegetarian}</span>` : '',
@@ -131,7 +136,8 @@ function dish(it, i, sid, ctx) {
   // piatto solo testo: nome, descrizione, prezzo, allergeni (e le piccole etichette di testo)
   const q = fold([name.text, desc.text, it.name, it.description, ...labels, ...alNames].join(' '));
   const html = `<li class="dish${so ? ' is-so' : ''}" id="${id}" data-al="${al.join(' ')}"${it.diet === 'vegan' ? ' data-diet="vegan"' : veg ? ' data-diet="veg"' : ''}${it.spicy ? ' data-hot' : ''} data-p="${p}" data-q="${esc(q)}">
-  <article class="dish-in" aria-labelledby="${id}-n">
+  <article class="dish-in" aria-labelledby="${id}-n">${ic ? `
+    <span class="dish-ic" aria-hidden="true">${ic}</span>` : ''}
     <div class="dish-head">
       <h3 class="dish-n" id="${id}-n"><button type="button" class="dish-open" aria-haspopup="dialog"${name.original ? ` lang="${base}"` : ''}>${name.html}</button></h3>
       <span class="dish-lead" aria-hidden="true"></span>
@@ -177,6 +183,7 @@ function sections(r, ctx) {
     const sid = `s-${slugId(s.id, si)}`;
     const title = pick(s, 'title', lang, base);
     const sub = pick(s, 'subtitle', lang, base);
+    ctx.secTitle = s.title || '';
     const items = (Array.isArray(s.items) ? s.items : []).map((it, i) => dish(it, i, sid, ctx)).filter((d) => d.html);
     if (!title.text && !items.length) return;
     const n = String(idx.length + 1).padStart(2, '0');
@@ -271,11 +278,12 @@ function footer(r, ctx) {
     httpsOk(i.reviews) && `<a class="act" ${link(i.reviews)}>${UI_ICONS.star}<span>${t.review}</span></a>`,
     httpsOk(i.website) && `<a class="act" ${link(i.website)}>${UI_ICONS.web}<span>${t.web}</span></a>`,
   ].filter(Boolean).join('');
+  // sotto ogni menu: Instagram, Facebook e WhatsApp (poi TikTok, se c'è)
   const social = [
-    httpsOk(i.facebook) && `<a ${link(i.facebook)} aria-label="Facebook">${SOCIAL_ICONS.facebook}</a>`,
     httpsOk(i.instagram) && `<a ${link(i.instagram)} aria-label="Instagram">${SOCIAL_ICONS.instagram}</a>`,
-    httpsOk(i.tiktok) && `<a ${link(i.tiktok)} aria-label="TikTok">${SOCIAL_ICONS.tiktok}</a>`,
+    httpsOk(i.facebook) && `<a ${link(i.facebook)} aria-label="Facebook">${SOCIAL_ICONS.facebook}</a>`,
     wa && `<a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener" aria-label="WhatsApp">${SOCIAL_ICONS.whatsapp}</a>`,
+    httpsOk(i.tiktok) && `<a ${link(i.tiktok)} aria-label="TikTok">${SOCIAL_ICONS.tiktok}</a>`,
   ].filter(Boolean).join('');
   const rows = [
     i.address && `<div><dt>${t.where}</dt><dd>${esc(i.address)}${r.city && !String(i.address).includes(r.city) ? `, ${esc(r.city)}` : ''}</dd></div>`,
@@ -299,15 +307,16 @@ function footer(r, ctx) {
 // ---------- pagina completa ----------
 /**
  * @param r      risposta di menu_public / menu_preview / lia_preview_public
- * @param opts   { theme, lang (richiesta con ?lang=), preview (non indicizzata), band (fascia ANTEPRIMA), basePath }
+ * @param opts   { theme, lang (richiesta con ?lang=), preview (non indicizzata), band (fascia ANTEPRIMA), basePath,
+ *                demoLogo (solo pagine dimostrative: /assets/loghi/<nome>.svg) }
  */
-export function renderV2(r, { theme: themeName, lang: wanted, preview = false, band = preview, basePath } = {}) {
+export function renderV2(r, { theme: themeName, lang: wanted, preview = false, band = preview, basePath, demoLogo } = {}) {
   const theme = V2_THEMES[themeName];
   const base = baseLang(r.lang);
   const lang = UI_LANGS.includes(wanted) ? wanted : base;
   const t = T[lang];
   const path0 = basePath || `/${r.slug}`;
-  const ctx = { lang, base, t, theme, basePath: path0, price: priceFmt(lang) };
+  const ctx = { lang, base, t, theme, basePath: path0, price: priceFmt(lang), demoLogo: typeof demoLogo === 'string' && /^\/assets\/loghi\/[a-z0-9-]+\.svg$/.test(demoLogo) ? demoLogo : '' };
   const { index, body } = sections(r, ctx);
   const info = r.info || {};
   const brand = brandColors(info.color, theme.bg || '#ffffff', { fill: !!theme.accentFill });

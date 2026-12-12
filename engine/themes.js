@@ -1,4 +1,5 @@
 import { REMAKE_THEMES } from './themes-remake.js';
+import { ILLUSTRATED_THEMES } from './themes-illustrati.js';
 
 // =====================================================================
 // Modelli v2: ogni modello è solo grafica (un CSS) sopra il motore comune.
@@ -9,6 +10,8 @@ import { REMAKE_THEMES } from './themes-remake.js';
 //   index      numerazione delle sezioni: 'num' (01, 02…) o 'none'
 //   allergens  'text' (nomi per esteso) o 'icons' (icone con il nome per i lettori di schermo)
 //   bg         colore dello sfondo: serve per regolare il colore del locale (info.color) sul contrasto
+//   icons      'line' o 'ring': illustrazione accanto a ogni prodotto (engine/icons-food.js)
+//   logo       logo d'esempio delle pagine dimostrative (il cliente mette il suo)
 //   demo       menu di fantasia per le pagine dimostrative (tools/v2-demo/<demo>.json; osteria = tests/fixture-v2-osteria.json)
 // =====================================================================
 
@@ -57,19 +60,6 @@ export const V2_THEMES = {
     allergens: 'text',
     demo: 'sushi',
   },
-  'mdc-105': {
-    bg: '#ffd84a',
-    label: 'Smash',
-    family: 'hamburgeria · street food',
-    css: 'smash.css',
-    // il colore fa da fondo a prezzi, numeri e pulsanti (con il testo sopra), non da testo
-    accentFill: true,
-    fonts: ['/assets/fonts/v2-archivoblack.woff2', '/assets/fonts/v2-spacemono-400.woff2'],
-    color: '#ffd84a',
-    index: 'num',
-    allergens: 'icons',
-    demo: 'burger',
-  },
   'mdc-106': {
     bg: '#f9ece8',
     label: 'Vetrina',
@@ -81,6 +71,8 @@ export const V2_THEMES = {
     allergens: 'icons',
     demo: 'pasticceria',
   },
+  // modelli illustrati, con le icone dei prodotti e un logo d'esempio (tools/v2-illustrati/genera.py); mdc-105 rifatto qui
+  ...ILLUSTRATED_THEMES,
   // i 21 modelli storici rifatti sul motore v2 (tools/v2-remake/genera.py)
   ...REMAKE_THEMES,
   // 5 modelli storici ridisegnati da capo (tools/v2-nuovi/genera.py): stessi codici, stile tutto nuovo
