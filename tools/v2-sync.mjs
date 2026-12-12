@@ -252,6 +252,14 @@ const sectorCard = (code) => {
 }
 // illustrazioni dei piatti nel gestionale (editor del menu): stessa copia del motore
 write(path.join(gest, 'assets/js/icons-food.js'), `// Copia di dsmenu/engine/icons-food.js (la scrive dsmenu/tools/v2-sync.mjs): modificare lì, non qui.\n${read(path.join(root, 'engine/icons-food.js'))}`);
+// llms.txt di dsfabio.com (per gli assistenti AI): un esempio per ogni modello
+{
+  const f = path.join(fab, 'llms.txt');
+  if (fs.existsSync(f)) {
+    const lines = CODES.map((c) => `- [Esempio ${V2_THEMES[c].label}](https://dsfabio.com/${c}): ${CATALOG[c].desc.it.split(/(?<=\.) /)[0].replace(/\.$/, '')}.`).join('\n');
+    write(f, read(f).replace(/(<!-- modelli: inizio[^>]*-->\n)[\s\S]*?(<!-- modelli: fine -->)/, (m, a, b) => `${a}${lines}\n${b}`));
+  }
+}
 // ---------------------------------------------------------------- home di dsmenu.it (questa cartella): modelli, telefono e tablet
 // le anteprime della home puntano alle pagine dimostrative e alle miniature di dsfabio.com: stesso elenco dei modelli
 const HOME_FEAT = ['mdc-102', 'mdc-114', 'mdc-111', 'mdc-105', 'mdc-112'];   // i primi cinque: pulsanti del telefono in alto
