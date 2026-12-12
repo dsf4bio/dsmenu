@@ -241,7 +241,17 @@ test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei mod
   assert.equal(iconFor({ name: 'Dürüm pollo' }), 'kebab');
   assert.equal(iconFor({ name: 'Margherita' }), 'pizza');
   assert.equal(iconFor({ name: 'Plin al sugo d’arrosto', description: 'Ravioli pizzicati a mano' }), 'pasta');
-  assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'spina');
+  assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'birra');   // la birra è il boccale
+  assert.equal(iconFor({ name: 'Tonno, pomodoro e cipolla' }, 'Piadine classiche'), 'piadina');           // la forma, non la farcitura
+  assert.equal(iconFor({ name: 'Chicken Crunch', description: 'Pollo fritto' }, 'Burger'), 'burger');
+  assert.equal(iconFor({ name: 'Stinco alla birra' }, 'Dalla cucina'), 'bistecca');
+  assert.equal(iconFor({ name: 'Babà al rum' }, 'Dolci'), 'torta');
+  const { menuKind } = await import('../engine/icons-food.js');
+  const pizze = { title: 'Pizze', items: ['Marinara', 'Margherita', 'Diavola', 'Capricciosa'].map((name) => ({ name })) };
+  const kind = menuKind([pizze, { title: 'Le speciali', items: [{ name: 'Zucca e guanciale' }] }]);
+  assert.equal(kind, 'pizza');
+  assert.equal(iconFor({ name: 'Zucca e guanciale' }, 'Le speciali', 'cloche', kind), 'pizza');   // in pizzeria: la pizza
+  assert.equal(iconFor({ name: 'Birra artigianale' }, 'Da bere', 'cloche', kind), 'birra');
   assert.equal(iconFor({ name: 'Qualcosa di nuovo' }, 'Antipasti'), 'cloche');
   assert.equal(iconFor({ name: 'Margherita', icon: 'gelato' }), 'gelato');
   assert.equal(iconFor({ name: 'Margherita', icon: 'none' }), '');

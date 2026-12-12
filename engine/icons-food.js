@@ -59,6 +59,9 @@ const I = {
 /** chiavi valide, per l'editor del gestionale e per i test */
 export const FOOD_ICON_KEYS = Object.keys(I);
 
+/** nomi delle illustrazioni, per la scelta a mano nell'editor del gestionale */
+export const FOOD_ICON_LABELS = {"pizza": "Pizza (spicchio)", "pizza-tonda": "Pizza intera", "burger": "Hamburger", "patatine": "Patatine", "pasta": "Pasta (ciotola)", "spaghetti": "Spaghetti", "risotto": "Risotto", "insalata": "Insalata", "bistecca": "Carne / bistecca", "pollo": "Pollo", "pesce": "Pesce", "gamberi": "Gamberi / crostacei", "kebab": "Kebab", "spiedino": "Spiedino", "wrap": "Wrap / rotolo", "piadina": "Piadina", "maki": "Sushi (maki)", "nigiri": "Nigiri / sashimi", "ramen": "Ramen / noodle", "zuppa": "Zuppa", "panino": "Panino", "hotdog": "Hot dog", "fritti": "Fritti", "gelato": "Gelato (cono)", "coppetta": "Gelato (coppetta)", "torta": "Torta", "cupcake": "Cupcake / pasticcino", "cornetto": "Cornetto", "ciambella": "Ciambella", "biscotti": "Biscotti", "coppa": "Dolce al cucchiaio", "caffe": "Caffè", "te": "Tè", "vino": "Vino", "bollicine": "Bollicine", "birra": "Birra (boccale)", "pinta": "Birra (pinta)", "spina": "Spina della birra", "luppolo": "Luppolo", "cocktail": "Cocktail", "spritz": "Spritz", "bibita": "Bibita", "acqua": "Acqua", "formaggi": "Formaggi", "pane": "Pane", "uovo": "Uovo", "cloche": "Piatto (generico)"};
+
 /** l'icona come SVG; `ring` la mette in un cerchio sottile (seconda variante della tavola) */
 export function foodIcon(key) {
   const body = I[key];
@@ -67,69 +70,99 @@ export function foodIcon(key) {
 }
 
 // ---------- scelta automatica dal nome del piatto e della sezione ----------
-// l'ordine conta: le parole più precise prima di quelle generiche
-const RULES = [
-  ['cloche', /\b(foie gras|terrin|pat[eé]\b|amuse)/],
+// Prima la FORMA del prodotto (piadina, kebab, burger, pizza, birra…): una piadina ha sempre la piadina,
+// qualunque sia la farcitura; un burger il burger; una birra il boccale. Si cerca nel nome e poi nel titolo
+// della sezione ("Piadine classiche" → tutte piadine). Poi gli ingredienti, nell'ordine qui sotto.
+const STRONG = [
+  ['patatine', /\b(patatin|fries|chips|patate fritte)/],
+  ['panino', /\b(panin|toast|tramezz|sandwich|club sandwich|bagel|tost|pulled pork)/],
+  ['hotdog', /\b(hot ?dog|chili dog|wurstel|bratwurst)/],
+  ['piadina', /\b(piadin|piada|crescion|cassone|cassoni)/],
+  ['wrap', /\b(wrap|burrito|rotol)/],
+  ['kebab', /\b(kebab|kebap|doner|gyros|shawarma|durum|iskender)/],
+  ['burger', /\b(burger|hamburger|cheeseburger|smash)/],
+  ['pizza-tonda', /\b(lahmacun|pide)\b/],
+  ['pizza', /\b(pizz(a|e|etta|ette|eria)\b|margherita|marinara|diavola|capricciosa|calzone|montanara)/],
   ['nigiri', /\b(nigiri|sashimi|gunkan|temaki)\b/],
   ['maki', /\b(sushi|maki|uramaki|hosomaki|futomaki|roll|california|dragon)\b/],
   ['ramen', /\b(ramen|udon|soba|pho|noodle)/],
-  ['zuppa', /\b(zupp|minestr|vellutat|miso|brodo|soup|ribollita|gazpacho)/],
-  ['kebab', /\b(kebab|kebap|doner|döner|gyros|shawarma|durum|dürüm|lahmacun)/],
+  ['torta', /\b(tortin|tort[ae]\b)/],
+  ['birra', /\b(birr[ae]\b|birrific|beer|boccal|spina|pint)|\b(ipa|apa|neipa|stout|porter|weiss|weizen|lager|pils|ale|blanche|tripel|dubbel|saison|bock|helles|barley wine|radler|analcolica)\b/],
+  ['gelato', /\b(gelat|sorbett|granit|affogato|cono|coppetta)/],
+];
+// l'ordine conta: le parole più precise prima di quelle generiche
+const RULES = [
+  ['cloche', /\b(foie gras|terrin|pat[eé]\b|amuse)/],
+  ['zuppa', /\b(zupp(?!a inglese)|minestr|vellutat|miso|brodo|soup|ribollita|gazpacho)/],
   ['spiedino', /\b(spiedin|adana|shish|arrosticin|skewer|yakitori|kofte|köfte)/],
-  ['piadina', /\b(piadin|crescion|cassone|quesadilla)/],
-  ['wrap', /\b(wrap|burrito|rotolo|falafel roll)/],
-  ['pizza', /\b(pizz(a|e|etta|ette|eria)\b|margherita|marinara|diavola|capricciosa|calzone|focaccia farcita)/],
-  ['burger', /\b(burger|hamburger|cheeseburger|smash)/],
-  ['hotdog', /\b(hot ?dog|wurstel|würstel)/],
-  ['patatine', /\b(patatin|fries|chips|patate fritte)/],
   ['fritti', /\b(fritt|falafel|polpett|arancin|crocch|supplì|suppli|nugget|olive ascolane|anelli|tempura|gyoza|karaage|panelle|mozzarell(a|ine) in carrozza)/],
-  ['risotto', /\b(risott|paella)/],
+  ['risotto', /\b(risott|paella|riso|pilaf)/],
   ['spaghetti', /\b(spaghett|linguin|bucatin|tagliolin|tagliatell|fettuccin|pappardell|carbonara|amatriciana|cacio e pepe|vongole)/],
   ['pasta', /\b(pasta|pennette|penne|rigaton|paccher|orecchiett|ravioli|tortell|agnolott|cappellett|gnocch|lasagn|fusill|maccheron|cannellon|tortelloni|plin|bigoli|pici|trofie|strozzapret)/],
   ['insalata', /\b(insalat|salad|pok[eé]|caesar|verdur|contorn|tabul|hummus|cous ?cous|edamame|wakame|mezze|baba ganoush)/],
-  ['gamberi', /\b(gamber|scamp|aragost|astice|crostace|mazzancoll|ostric|crudo di mare|plateau|cozze|vongol|frutti di mare|polpo|calamar|seppi)/],
-  ['pesce', /\b(pesce|salmon|tonn|branzin|orata|spigol|baccal|merluzz|rombo|ricciola|alici|acciugh|sardin|sarde|trota|pescato|fish)/],
-  ['pollo', /\b(pollo|chicken|alett|tacchin|anatra|faraona)/],
-  ['bistecca', /\b(bistecc|filett|tagliat|manzo|costat|fiorentina|steak|entrec|carne|vitell|maial|agnell|guancia|brasat|ossobuc|cotolett|tartare|wagyu|picanha|ribs|costin|pulled)/],
-  ['panino', /\b(panin|toast|tramezz|sandwich|club|focacc|bagel|tost)/],
-  ['formaggi', /\b(formagg|tagliere|cheese|burrat|parmigian|pecorin|gorgonzol)/],
+  ['gamberi', /\b(gamber|capesant|cappesant|scamp|aragost|astice|crostace|mazzancoll|ostric|crudo di mare|plateau|cozze|vongol|frutti di mare|polpo|calamar|seppi)/],
+  ['pesce', /\b(pesce|caviale|salmon|tonn|branzin|orata|spigol|baccal|merluzz|rombo|ricciola|alici|acciugh|sardin|sarde|trota|pescato|fish)/],
+  ['pollo', /\b(pollo|piccion|quaglia|conigli|chicken|alett|tacchin|anatra|faraona)/],
+  ['bistecca', /\b(bistecc|fassona|battuta|stinco|arrost|filett|tagliat|manzo|costat|fiorentina|steak|entrec|carne|vitell|maial|agnell|guancia|brasat|ossobuc|cotolett|tartare|wagyu|picanha|ribs|costin|pulled)/],
+  ['formaggi', /\b(formagg|tagliere|cheese\b|burrat|parmigian|pecorin|gorgonzol)/],
   ['uovo', /\b(uov|egg|omelett|frittat|benedict)/],
   ['cornetto', /\b(cornett|brioche|croissant|sfogliat|krapfen|bombolon)/],
   ['ciambella', /\b(ciambell|donut|graffa|zeppol)/],
   ['biscotti', /\b(biscott|cookie|pasticcin|macaron|frollin|cantucc|amaretti|mignon)/],
   ['cupcake', /\b(cupcake|muffin|bign[eè]|choux|profiterol)/],
   ['coppa', /\b(tiramis|panna cotta|mousse|semifredd|coppa|crema catalana|zuppa inglese|mochi|parfait)/],
-  ['gelato', /\b(gelat|sorbett|granit|affogato)/],
   ['torta', /\b(tort|cheesecake|crostat|babà|baba|cannol|sacher|strudel|dolce|dessert|pastiera|millefoglie|tarte|brownie|cake|dolci|baklava|kunefe|lokum)/],
   ['caffe', /\b(caff|espresso|cappuccin|latte macchiato|macchiat|ginseng|marocchino|americano|cortado|orzo|cioccolata calda|flat white)/],
   ['te', /\b(t[eè]|tea|tisan|infus|matcha|chai)\b/],
-  ['spina', /\b(spina|alla spina|on tap)/],
-  ['pinta', /\b(pint|ipa|apa|stout|porter|weiss|weizen|lager|pils|ale|blanche|tripel|dubbel|saison|bock|sour)\b/],
-  ['birra', /\b(birr|beer|boccale)/],
   ['bollicine', /\b(prosecc|champagne|franciacorta|spumant|bollicin|metodo classico|trentodoc|cava)/],
   ['spritz', /\b(spritz|aperol|hugo|americano|sangria|bellini|rossini)/],
   ['cocktail', /\b(cocktail|negroni|martini|mojito|margarita|daiquiri|old fashioned|manhattan|gin|vodka|rum|whisk|tequila|mezcal|amaro|liquor|distillat|grappa|sake|saké|mocktail)/],
-  ['vino', /\b(vino|vini|calice|barolo|chianti|brunello|amarone|vermentino|lambrusco|sangiovese|nebbiolo|wine)/],
+  ['vino', /\b(vino|vini|cantina|calice|soave|albana|trebbiano|pignoletto|verdicchio|falanghina|primitivo|montepulciano|dolcetto|barbera|riesling|chardonnay|sauvignon|pinot|gewurz|barolo|chianti|brunello|amarone|vermentino|lambrusco|sangiovese|nebbiolo|wine)/],
   ['acqua', /\b(acqua|water|naturale|frizzante)/],
-  ['bibita', /\b(bibit|coca|cola|fanta|sprite|aranciat|limonat|soda|succo|spremut|estathe|tè freddo|ice tea|smoothie|frullat|centrifug|chinotto|ginger|tonica|ayran|lassi|bubble)/],
-  ['pane', /\b(pane|pan |bruschett|crostin|grissin|coperto|focaccia|pita)/],
+  ['bibita', /\b(bibit|da bere|bevand|drinks|milkshake|frapp|coca|cola|fanta|sprite|aranciat|limonat|soda|succo|spremut|estathe|tè freddo|ice tea|smoothie|frullat|centrifug|chinotto|ginger|tonica|ayran|lassi|bubble)/],
+  ['pane', /\b(pane|pretzel|pan |bruschett|crostin|grissin|coperto|focaccia|pita)/],
 ];
 
+// "Stinco alla birra", "Babà al rum": l'ingrediente non è il prodotto
+const COOKED_IN = / (alla|al|allo|all'|alle|con la|con il|in pastella alla|nella|nel) (birra|vino|rum|whisky|cognac|porto|marsala|prosecco|champagne|caffe|cola|sake) /g;
+const INGREDIENT = new Set(['bistecca', 'pollo', 'pesce', 'gamberi', 'formaggi', 'uovo', 'pane', 'cloche']);
+const HOUSE = new Set(['pizza', 'piadina', 'burger', 'kebab']);
+const first = (rules, t) => { if (!t.trim()) return ''; for (const [key, re] of rules) if (re.test(t)) return key; return ''; };
+const clean = (v) => ` ${fold(v)} `.replace(COOKED_IN, ' ');
 const fold = (v) => String(v ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
 
 /**
- * Icona del piatto: quella scelta nell'editor (it.icon), altrimenti indovinata dal nome,
- * poi dal titolo della sezione, poi dalla descrizione. 'none' = nessuna icona.
+ * Icona del piatto: quella scelta nell'editor (it.icon); altrimenti la forma del prodotto dal nome o dalla
+ * sezione, poi gli ingredienti dal nome, dalla sezione, dalla descrizione. 'none' = nessuna icona.
  */
-export function iconFor(it, sectionTitle = '', fallback = 'cloche') {
+export function iconFor(it, sectionTitle = '', fallback = 'cloche', kind = '') {
   if (it && typeof it.icon === 'string') {
     if (it.icon === 'none') return '';
     if (I[it.icon]) return it.icon;
   }
-  for (const text of [it?.name, sectionTitle, it?.description]) {
-    const s = ` ${fold(text)} `;
-    if (!s.trim()) continue;
-    for (const [key, re] of RULES) if (re.test(s)) return key;
+  const [name, sec, desc] = [it?.name, sectionTitle, it?.description].map(clean);
+  // 1. la forma del prodotto, dal nome o dalla sezione
+  for (const t of [name, sec]) { const k = first(STRONG, t); if (k) return k; }
+  // 2. il tipo di piatto (fritti, insalata, dolce, bevanda…) dal nome o dalla sezione
+  const kn = first(RULES, name), ks = first(RULES, sec);
+  if (kn && !INGREDIENT.has(kn)) return kn;
+  if (ks && !INGREDIENT.has(ks)) return ks;
+  // 3. in una pizzeria, piadineria, hamburgeria o kebab i piatti senza indizi sono il prodotto della casa
+  if (kind && I[kind]) return kind;
+  return kn || ks || first(RULES, desc) || fallback;
+}
+
+/** prodotto della casa: pizza, piadina, burger o kebab, se è la forma di almeno 4 piatti e della metà di quelli riconosciuti */
+export function menuKind(sections) {
+  const n = {}; let tot = 0;
+  for (const s of Array.isArray(sections) ? sections : []) {
+    for (const it of Array.isArray(s?.items) ? s.items : []) {
+      const k = first(STRONG, clean(it?.name)) || first(STRONG, clean(s?.title));
+      if (!k) continue;
+      tot++;
+      if (HOUSE.has(k)) n[k] = (n[k] || 0) + 1;
+    }
   }
-  return fallback;
+  const [k, c] = Object.entries(n).sort((a, b) => b[1] - a[1])[0] || [];
+  return k && c >= 4 && c * 2 >= tot ? k : '';
 }

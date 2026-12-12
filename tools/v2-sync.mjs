@@ -16,6 +16,7 @@
 //   assets/js/menu.js       voci THEMES dei modelli v2
 //   assets/js/menu-qr.js    colori dei QR
 //   modulo-sito/attiva.html stesse voci della pagina Attiva
+//   assets/js/icons-food.js illustrazioni dei piatti per l'editor del menu
 //   assets/anteprime/<codice>.jpg  miniature (copiate da dsfabio, se ci sono)
 // =====================================================================
 import fs from 'node:fs';
@@ -32,7 +33,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('aggiornato', path.relative(path.dirname(root), f)); } };
 const CODES = Object.keys(V2_THEMES).filter((c) => CATALOG[c]);
 const SITE_LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
-const THUMB_V = '20261212c';   // da cambiare quando si rifanno le miniature
+const THUMB_V = '20261212d';   // da cambiare quando si rifanno le miniature
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escJ = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -249,6 +250,8 @@ const sectorCard = (code) => {
   const f = path.join(gest, 'assets/js/menu.js');
   if (fs.existsSync(f)) write(f, read(f).replace(/(themeThumbUrl = \(id\) => `\/assets\/anteprime\/\$\{themePreviewPage\(id\)\}\.jpg\?v=)\w+/, `$1${THUMB_V}`));
 }
+// illustrazioni dei piatti nel gestionale (editor del menu): stessa copia del motore
+write(path.join(gest, 'assets/js/icons-food.js'), `// Copia di dsmenu/engine/icons-food.js (la scrive dsmenu/tools/v2-sync.mjs): modificare lì, non qui.\n${read(path.join(root, 'engine/icons-food.js'))}`);
 // ---------------------------------------------------------------- home di dsmenu.it (questa cartella): modelli, telefono e tablet
 // le anteprime della home puntano alle pagine dimostrative e alle miniature di dsfabio.com: stesso elenco dei modelli
 const HOME_FEAT = ['mdc-102', 'mdc-114', 'mdc-111', 'mdc-105', 'mdc-112'];   // i primi cinque: pulsanti del telefono in alto
