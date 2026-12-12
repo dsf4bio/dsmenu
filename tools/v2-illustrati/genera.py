@@ -478,7 +478,7 @@ T['i-fermento'] = dict(code='mdc-113', label='Fermento', family='birreria artigi
 T['i-aurelia'] = dict(code='mdc-114', label='Villa Aurelia', family='ristorante di lusso · art déco', demo='ristorante', venue=('Villa Aurelia', 'Firenze'),
   bg='#0f1512', color='#0f1512', index='none', allergens='text', ring=True, scheme='dark',
   fonts=[v2font('Cormorant V2', 'v2-cormorant-roman.woff2', '300 700'), v2font('Cormorant V2', 'v2-cormorant-italic.woff2', '300 600', 'italic'), v2font('Jost V2', 'v2-jost.woff2', '300 600')], preload=['/assets/fonts/v2-cormorant-roman.woff2'],
-  logo=dict(key='cloche', bg='#0f1512', ring='#c9a45c', ink='#c9a45c', fills={}, top='VILLA AURELIA', bottom='FIRENZE'),
+  logo=dict(key='vino', bg='#0f1512', ring='#c9a45c', ink='#c9a45c', fills={}, top='VILLA AURELIA', bottom='FIRENZE'),
   css=r"""
 :root{--bg:#0f1512;--bg-2:#1a221e;--card:#141b17;--ink:#efe8da;--ink-2:#bfb6a4;--line:rgba(201,164,92,.22);--line-2:rgba(201,164,92,.5);
   --accent:#d8b46a;--on-accent:#0f1512;--veg:#a9c98a;--hot:#e8a07a;--gold:#c9a45c;

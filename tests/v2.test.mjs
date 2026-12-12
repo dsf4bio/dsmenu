@@ -248,6 +248,12 @@ test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei mod
     ['Ravioli al vapore', 'gyoza'], ['Fish and chips', 'fish-chips'], ['Beef and Guinness stew', 'cocotte'], ['Guinness', 'stout'],
     ['Whiskey sour', 'cocktail'], ['Jameson whiskey', 'whisky'], ['Pizza salsiccia e friarielli', 'pizza']]) assert.equal(iconFor({ name: n }), k, n);
   assert.equal(iconFor({ name: 'Wurstel e patatine' }, 'Pizze rosse'), 'pizza');
+  // revisione delle illustrazioni: acqua, vino, caffè, carni, polpo
+  for (const [n, k] of [['Acqua naturale 75 cl', 'acqua'], ['Acqua microfiltrata al bicchiere', 'bicchiere-acqua'], ['Tagliata di manzo', 'fetta'],
+    ['Vitello tonnato', 'fetta'], ['Fiorentina', 'bistecca'], ['Polpo alla griglia', 'polpo'], ['Polpette al sugo', 'fritti'], ['Calice di Chianti', 'vino'],
+    ['Pinot grigio', 'vino-bianco'], ['Espresso', 'caffe'], ['Cappuccino', 'americano'], ['Prosecco', 'bollicine']]) assert.equal(iconFor({ name: n }), k, n);
+  assert.ok(foodIcon('spina').startsWith('<svg'), 'chiave tolta ma ancora disegnata nei menu già salvati');
+  assert.ok(!FOOD_ICON_KEYS.includes('spina'));
   assert.equal(iconFor({ name: 'Patatine fritte' }, 'Contorni', 'cloche', 'pizza'), 'patatine');
   assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'birra');   // la birra è il boccale
   assert.equal(iconFor({ name: 'Tonno, pomodoro e cipolla' }, 'Piadine classiche'), 'piadina');           // la forma, non la farcitura
