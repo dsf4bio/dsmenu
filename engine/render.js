@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { T, UI_LANGS, LANG_NAMES, ALLERGEN_KEYS, ALLERGEN_NAMES, baseLang, fmt, priceFmt } from './i18n.js';
 import { ALLERGEN_ICONS, UI_ICONS, SOCIAL_ICONS } from './icons.js';
-import { foodIcon, iconFor } from './icons-food.js';
+import { foodIcon, iconFor, menuKind } from './icons-food.js';
 import { V2_THEMES } from './themes.js';
 import { brandColors } from './color.js';
 
@@ -123,7 +123,7 @@ function dish(it, i, sid, ctx) {
   const veg = it.diet === 'veg' || it.diet === 'vegan';
   const so = flags.includes('esaurito');
   // illustrazione del piatto (solo nei modelli che le usano): scelta nell'editor o indovinata dal nome
-  const ic = ctx.theme.icons ? foodIcon(iconFor(it, ctx.secTitle, ctx.theme.iconFallback || 'cloche')) : '';
+  const ic = ctx.theme.icons ? foodIcon(iconFor(it, ctx.secTitle, ctx.theme.iconFallback || 'cloche', ctx.menuKind)) : '';
   const tags = [
     ...flags.map((f) => `<span class="flag f-${f}">${t[f]}</span>`),
     it.diet === 'vegan' ? `<span class="tag tag-veg">${UI_ICONS.leaf}${t.vegan}</span>` : veg ? `<span class="tag tag-veg">${UI_ICONS.leaf}${t.vegetarian}</span>` : '',
@@ -177,6 +177,7 @@ function sections(r, ctx) {
   const { lang, base, t, theme } = ctx;
   const list = Array.isArray(r.data?.sections) ? r.data.sections : [];
   const tast = tasting(r, ctx);
+  if (theme.icons) ctx.menuKind = menuKind(list);
   const idx = [];
   const out = [];
   list.forEach((s, si) => {
