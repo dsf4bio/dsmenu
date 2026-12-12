@@ -238,6 +238,48 @@ test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra i
 test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei modelli illustrati', async () => {
   const { iconFor, foodIcon, FOOD_ICON_KEYS } = await import('../engine/icons-food.js');
   assert.ok(FOOD_ICON_KEYS.length >= 40);
+  assert.equal(iconFor({ name: 'Petto di pollo alla griglia' }, 'Secondi'), 'petto-pollo');
+  assert.equal(iconFor({ name: 'Coscia di pollo fritta' }, 'Secondi'), 'pollo');
+  // prodotti aggiunti a dicembre 2026: ognuno prende la sua icona senza toglierla agli altri
+  for (const [name, sec, key] of [
+    ['Trancio di salmone', 'Secondi', 'salmone'],
+    ['Sautè di vongole', 'Antipasti', 'vongole'],
+    ['Spaghetti alle vongole', 'Primi', 'spaghetti'],
+    ['Astice alla catalana', 'Secondi', 'aragosta'],
+    ['Calamari fritti', 'Fritti', 'fritti'],
+    ['Calamari alla griglia', 'Secondi', 'calamaro'],
+    ['Costine BBQ', 'Grill', 'costine'],
+    ['Tacos al pastor', 'Messico', 'taco'],
+    ['Nachos', 'Starter', 'nachos'],
+    ['Poke salmone', 'Bowl', 'poke'],
+    ['Yogurt bowl', 'Brunch', 'yogurt'],
+    ['Hummus', 'Antipasti', 'hummus'],
+    ['Pollo al curry', 'Secondi', 'curry'],
+    ['Currywurst', 'Street food', 'salsiccia'],
+    ['Bao di maiale', 'Street food', 'bao'],
+    ['Focaccia genovese', 'Forno', 'focaccia'],
+    ['Olive taggiasche', 'Aperitivo', 'olive'],
+    ['Olive ascolane', 'Fritti', 'fritti'],
+    ['Funghi trifolati', 'Contorni', 'funghi'],
+    ['Pizza funghi', 'Pizze', 'pizza'],
+    ['Carciofi alla romana', 'Contorni', 'carciofo'],
+    ['Verdure grigliate', 'Contorni', 'verdure'],
+    ['Patate al forno', 'Contorni', 'patate'],
+    ['Patate fritte', 'Contorni', 'patatine'],
+    ['Pancake', 'Brunch', 'pancake'],
+    ['Waffle con gelato', 'Dolci', 'waffle'],
+    ['Cheesecake', 'Dolci', 'cheesecake'],
+    ['Panna cotta', 'Dolci', 'panna-cotta'],
+    ['Crostata di albicocche', 'Dolci', 'crostata'],
+    ['Cioccolata calda', 'Caffetteria', 'americano'],
+    ['Cioccolatini', 'Dolci', 'cioccolato'],
+    ['Macedonia di frutta', 'Dolci', 'frutta'],
+    ['Spremuta di arance', 'Bevande', 'spremuta'],
+    ['Frullato di fragole', 'Bevande', 'frullato'],
+    ['Tè freddo alla pesca', 'Bevande', 'te-freddo'],
+    ['Amaro del Capo', 'Digestivi', 'liquore'],
+    ['Analcolico alla frutta', 'Bevande', 'bibita'],
+  ]) assert.equal(iconFor({ name }, sec), key, name);
   assert.equal(iconFor({ name: 'Dürüm pollo' }), 'kebab');
   assert.equal(iconFor({ name: 'Margherita' }), 'pizza');
   assert.equal(iconFor({ name: 'Plin al sugo d’arrosto', description: 'Ravioli pizzicati a mano' }), 'ravioli');
@@ -248,6 +290,12 @@ test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei mod
     ['Ravioli al vapore', 'gyoza'], ['Fish and chips', 'fish-chips'], ['Beef and Guinness stew', 'cocotte'], ['Guinness', 'stout'],
     ['Whiskey sour', 'cocktail'], ['Jameson whiskey', 'whisky'], ['Pizza salsiccia e friarielli', 'pizza']]) assert.equal(iconFor({ name: n }), k, n);
   assert.equal(iconFor({ name: 'Wurstel e patatine' }, 'Pizze rosse'), 'pizza');
+  // revisione delle illustrazioni: acqua, vino, caffè, carni, polpo
+  for (const [n, k] of [['Acqua naturale 75 cl', 'acqua'], ['Acqua microfiltrata al bicchiere', 'bicchiere-acqua'], ['Tagliata di manzo', 'fetta'],
+    ['Vitello tonnato', 'fetta'], ['Fiorentina', 'bistecca'], ['Polpo alla griglia', 'polpo'], ['Polpette al sugo', 'fritti'], ['Calice di Chianti', 'vino'],
+    ['Pinot grigio', 'vino-bianco'], ['Espresso', 'caffe'], ['Cappuccino', 'americano'], ['Prosecco', 'bollicine']]) assert.equal(iconFor({ name: n }), k, n);
+  assert.ok(foodIcon('spina').startsWith('<svg'), 'chiave tolta ma ancora disegnata nei menu già salvati');
+  assert.ok(!FOOD_ICON_KEYS.includes('spina'));
   assert.equal(iconFor({ name: 'Patatine fritte' }, 'Contorni', 'cloche', 'pizza'), 'patatine');
   assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'birra');   // la birra è il boccale
   assert.equal(iconFor({ name: 'Tonno, pomodoro e cipolla' }, 'Piadine classiche'), 'piadina');           // la forma, non la farcitura

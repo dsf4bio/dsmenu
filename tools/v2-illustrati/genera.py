@@ -26,7 +26,7 @@ def first_latin(css, family):
     return None
 
 # le illustrazioni, lette dal motore (per i loghi e per i fondi a motivo)
-SRC = open(os.path.join(ROOT, 'engine', 'icons-food.js'), encoding='utf-8').read()
+SRC = open(os.path.join(ROOT, 'tools', 'v2-illustrati', 'icone-linea.js'), encoding='utf-8').read()
 ICON = {m.group(1) or m.group(2): m.group(3) for m in re.finditer(r"\n  (?:'([a-z-]+)'|([a-z]+)): '(.*)',(?=\n)", SRC)}
 
 def icon_svg(key, ink, fills, size=48, x=0, y=0, sw=2):
@@ -478,7 +478,7 @@ T['i-fermento'] = dict(code='mdc-113', label='Fermento', family='birreria artigi
 T['i-aurelia'] = dict(code='mdc-114', label='Villa Aurelia', family='ristorante di lusso · art déco', demo='ristorante', venue=('Villa Aurelia', 'Firenze'),
   bg='#0f1512', color='#0f1512', index='none', allergens='text', ring=True, scheme='dark',
   fonts=[v2font('Cormorant V2', 'v2-cormorant-roman.woff2', '300 700'), v2font('Cormorant V2', 'v2-cormorant-italic.woff2', '300 600', 'italic'), v2font('Jost V2', 'v2-jost.woff2', '300 600')], preload=['/assets/fonts/v2-cormorant-roman.woff2'],
-  logo=dict(key='cloche', bg='#0f1512', ring='#c9a45c', ink='#c9a45c', fills={}, top='VILLA AURELIA', bottom='FIRENZE'),
+  logo=dict(key='vino', bg='#0f1512', ring='#c9a45c', ink='#c9a45c', fills={}, top='VILLA AURELIA', bottom='FIRENZE'),
   css=r"""
 :root{--bg:#0f1512;--bg-2:#1a221e;--card:#141b17;--ink:#efe8da;--ink-2:#bfb6a4;--line:rgba(201,164,92,.22);--line-2:rgba(201,164,92,.5);
   --accent:#d8b46a;--on-accent:#0f1512;--veg:#a9c98a;--hot:#e8a07a;--gold:#c9a45c;

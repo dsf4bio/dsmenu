@@ -17,6 +17,7 @@
 //   assets/js/menu-qr.js    colori dei QR
 //   modulo-sito/attiva.html stesse voci della pagina Attiva
 //   assets/js/icons-food.js illustrazioni dei piatti per l'editor del menu
+//   assets/js/icon-rules.js regole per scegliere l'illustrazione (le usano anche Lia, Robert e menu-ai)
 //   assets/anteprime/<codice>.jpg  miniature (copiate da dsfabio, se ci sono)
 // =====================================================================
 import fs from 'node:fs';
@@ -253,6 +254,9 @@ const sectorCard = (code) => {
 }
 // illustrazioni dei piatti nel gestionale (editor del menu): stessa copia del motore
 write(path.join(gest, 'assets/js/icons-food.js'), `// Copia di dsmenu/engine/icons-food.js (la scrive dsmenu/tools/v2-sync.mjs): modificare lì, non qui.\n${read(path.join(root, 'engine/icons-food.js'))}`);
+// regole per scegliere l'illustrazione dal nome del piatto: le usano il gestionale e, inserite dalle build,
+// Lia, Robert e menu-ai (dopo l'AI vincono le regole: un vino è sempre un calice, un caffè sempre una tazzina)
+write(path.join(gest, 'assets/js/icon-rules.js'), `// Copia di dsmenu/engine/icon-rules.js (la scrive dsmenu/tools/v2-sync.mjs): modificare lì, non qui.\n${read(path.join(root, 'engine/icon-rules.js'))}`);
 // elenco delle illustrazioni per Lia, Robert e menu-ai: scelgono il disegno di ogni piatto (chiave → nome)
 {
   const { FOOD_ICON_LABELS } = await import(pathToFileURL(path.join(root, 'engine/icons-food.js')).href);
