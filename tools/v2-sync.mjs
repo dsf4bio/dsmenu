@@ -32,7 +32,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('aggiornato', path.relative(path.dirname(root), f)); } };
 const CODES = Object.keys(V2_THEMES).filter((c) => CATALOG[c]);
 const SITE_LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
-const THUMB_V = '20261212b';   // da cambiare quando si rifanno le miniature
+const THUMB_V = '20261212c';   // da cambiare quando si rifanno le miniature
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escJ = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -242,6 +242,40 @@ const sectorCard = (code) => {
     s = s.replace(/<a class="card demo[^>]*href="(mdc-\d{3})"[^>]*>[\s\S]*?<\/a>\n/g, (card, code) => fix(card, code));
     write(file, s);
   }
+}
+
+// miniature nel gestionale: stessa versione della cache
+{
+  const f = path.join(gest, 'assets/js/menu.js');
+  if (fs.existsSync(f)) write(f, read(f).replace(/(themeThumbUrl = \(id\) => `\/assets\/anteprime\/\$\{themePreviewPage\(id\)\}\.jpg\?v=)\w+/, `$1${THUMB_V}`));
+}
+// ---------------------------------------------------------------- home di dsmenu.it (questa cartella): modelli, telefono e tablet
+// le anteprime della home puntano alle pagine dimostrative e alle miniature di dsfabio.com: stesso elenco dei modelli
+const HOME_FEAT = ['mdc-102', 'mdc-114', 'mdc-111', 'mdc-105', 'mdc-112'];   // i primi cinque: pulsanti del telefono in alto
+const HOME_TABLET = 'mdc-114', HOME_PHONE = 'mdc-110';
+const HOME_F = { ristorante: 'ristorante', bistrot: 'ristorante', pizzeria: 'pizzeria', sushi: 'pesce', burger: 'burger', bar: 'bar', street: 'street' };
+const homeOrder = [...HOME_FEAT, ...CODES.filter((c) => !HOME_FEAT.includes(c)).sort((a, b) => (b > 'mdc-100') - (a > 'mdc-100') || (a < b ? -1 : 1))];
+for (const l of SITE_LANGS) {
+  const f = path.join(root, l === 'it' ? 'index.html' : `${l}/index.html`);
+  if (!fs.existsSync(f)) continue;
+  let s = read(f);
+  const thumb = (c) => `https://dsfabio.com/assets/anteprime/${c}.jpg?v=${THUMB_V}`;
+  const demo = (c) => `https://dsfabio.com/${l === 'it' ? '' : `${l}/`}${c}`;
+  const list = homeOrder.map((c) => `  {s:'${c}', n:'${escJ(V2_THEMES[c].label)}', f:'${HOME_F[CATALOG[c].group] || 'ristorante'}', tg:'${escJ(CATALOG[c].tags[l].slice(0, 2).join(' · '))}'}`).join(',\n');
+  s = s.replace(/var T = \[\n[\s\S]*?\n\];/, () => `var T = [\n${list}\n];`)
+    .replace(/var V = '\?v=\w+';/, `var V = '?v=${THUMB_V}';`)
+    .replace(/(<link rel="preload" as="image" href=")[^"]*(")/, (m, a, b) => a + thumb(HOME_FEAT[0]) + b)
+    .replace(/(id="live-img" src=")[^"]*(" alt=")[^"]*(")/, (m, a, b, c) => {
+      const pre = (s.match(/\$\('#live-img'\)\.alt = '([^']*)' \+ t\.n/) || [, ''])[1];
+      return a + thumb(HOME_FEAT[0]) + b + escA(pre + V2_THEMES[HOME_FEAT[0]].label) + c;
+    })
+    .replace(/(id="live-tap" href=")[^"]*(")/, (m, a, b) => a + demo(HOME_FEAT[0]) + b)
+    .replace(/(id="live-open" href=")[^"]*(")/, (m, a, b) => a + demo(HOME_FEAT[0]) + b)
+    .replace(/(<div class="tablet"><div class="screen" data-src=")[^"]*(" data-w="820"[^>]*><img class="shot" src=")[^"]*(")/, (m, a, b, c) => a + HOME_TABLET + b + thumb(HOME_TABLET) + c)
+    .replace(/(<div class="phone"><div class="screen" data-src=")[^"]*(" data-w="390"[^>]*><div class="notch"><\/div><img class="shot" src=")[^"]*(")/, (m, a, b, c) => a + HOME_PHONE + b + thumb(HOME_PHONE) + c);
+  let k = 0;
+  s = s.replace(/(<span class="dev-tag" style="[^"]*">)[^<]*(<\/span>)/g, (m, a, b) => { const c = [HOME_TABLET, HOME_PHONE][k++]; return c ? `${a}${CATALOG[c].emoji} ${escA(V2_THEMES[c].label)}${b}` : m; });
+  write(f, s);
 }
 
 // ---------------------------------------------------------------- pagina Attiva (sito e copia nel gestionale)

@@ -23,7 +23,7 @@
 <meta property="og:description" content="Mais de 20 estilos animados, QR code, alergénios e vários idiomas. Escolha o seu: pronto em 24 horas, grátis por 30 dias.">
 <meta property="og:image" content="https://dsfabio.com/og-image-pt.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="https://dsfabio.com/assets/anteprime/mdc-014.jpg?v=20261115c">
+<link rel="preload" as="image" href="https://dsfabio.com/assets/anteprime/mdc-102.jpg?v=20261212c">
 <link rel="stylesheet" href="/assets/fonts/syne-manrope.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Menus digitais com QR code", "url": "https://dsmenu.it/pt", "inLanguage": "pt", "about": {"@id": "https://dsfabio.com/#service"}, "publisher": {"@type": "Organization", "@id": "https://dsfabio.com/#org", "name": "DS Service", "url": "https://dsfabio.com/"}}</script>
 
@@ -233,11 +233,11 @@ footer .tipi{flex-basis:100%}footer .tipi a{text-decoration:underline;text-under
 </div>
 <div class="stage">
 <div class="phone"><div class="screen" id="live"><div class="notch"></div>
-<img class="shot" id="live-img" src="https://dsfabio.com/assets/anteprime/mdc-014.jpg?v=20261115c" alt="Pré-visualização do menu digital Aura" width="390" height="808">
-<a class="tapcover" id="live-tap" href="https://dsfabio.com/pt/mdc-014" target="_blank" rel="noopener" aria-label="Abrir o menu em ecrã inteiro"></a>
+<img class="shot" id="live-img" src="https://dsfabio.com/assets/anteprime/mdc-102.jpg?v=20261212c" alt="Pré-visualização do menu digital Fornace" width="390" height="808">
+<a class="tapcover" id="live-tap" href="https://dsfabio.com/pt/mdc-102" target="_blank" rel="noopener" aria-label="Abrir o menu em ecrã inteiro"></a>
 </div></div>
 <div class="models" role="group" aria-label="Mude o modelo no telemóvel" id="live-models"></div>
-<small>É um menu de verdade: <span class="hide-touch">percorra-o também ou </span><a id="live-open" href="https://dsfabio.com/pt/mdc-014" target="_blank" rel="noopener">abra em ecrã inteiro ↗</a></small>
+<small>É um menu de verdade: <span class="hide-touch">percorra-o também ou </span><a id="live-open" href="https://dsfabio.com/pt/mdc-102" target="_blank" rel="noopener">abra em ecrã inteiro ↗</a></small>
 </div>
 </div>
 </section>
@@ -253,10 +253,10 @@ footer .tipi{flex-basis:100%}footer .tipi a{text-decoration:underline;text-under
 <div class="qrbox"><a class="qr" id="promo-qr" href="https://dsfabio.com/pt/attiva" data-open data-cta="promo-qr" aria-label="Ative o teste grátis"></a><div><b>Leia-me 👉</b><small>e ative o teste grátis de 30 dias pelo telemóvel</small><div style="margin-top:10px"><a class="btn btn-sm" href="https://dsfabio.com/pt/attiva" data-open data-cta="promo">Ativar o teste</a></div></div></div>
 </div>
 <div class="devices" aria-hidden="true">
-<div class="tablet"><div class="screen" data-src="/mdc-002" data-w="820" data-auto="1"><img class="shot" src="https://dsfabio.com/assets/anteprime/mdc-002.jpg?v=20261115c" alt="" loading="lazy" width="390" height="808"></div></div>
-<span class="dev-tag" style="right:18px;top:-12px">🍕 Bella Napoli</span>
-<div class="phone"><div class="screen" data-src="/demo-sakura-neon" data-w="390" data-auto="1"><div class="notch"></div><img class="shot" src="https://dsfabio.com/assets/anteprime/demo-sakura-neon.jpg?v=20261115c" alt="" loading="lazy" width="390" height="808"></div></div>
-<span class="dev-tag" style="left:8px;bottom:-12px">🍣 Sakura Neon</span>
+<div class="tablet"><div class="screen" data-src="mdc-114" data-w="820" data-auto="1"><img class="shot" src="https://dsfabio.com/assets/anteprime/mdc-114.jpg?v=20261212c" alt="" loading="lazy" width="390" height="808"></div></div>
+<span class="dev-tag" style="right:18px;top:-12px">🥂 Villa Aurelia</span>
+<div class="phone"><div class="screen" data-src="mdc-110" data-w="390" data-auto="1"><div class="notch"></div><img class="shot" src="https://dsfabio.com/assets/anteprime/mdc-110.jpg?v=20261212c" alt="" loading="lazy" width="390" height="808"></div></div>
+<span class="dev-tag" style="left:8px;bottom:-12px">🌯 Yalla</span>
 </div>
 </div>
 </div>
@@ -327,34 +327,42 @@ var touch = matchMedia('(hover: none)').matches;
 var SITE = 'https://dsfabio.com'; // i menu di esempio vivono su dsfabio.com
 var LANG = (document.documentElement.lang || 'it').slice(0, 2);
 var TRIAL = SITE + (LANG === 'it' ? '' : '/' + LANG) + '/attiva'; // modulo di attivazione nella stessa lingua
-var V = '?v=20261115c';           // versione delle miniature (cambiarla quando si rifanno)
+var V = '?v=20261212c';           // versione delle miniature (cambiarla quando si rifanno)
 document.documentElement.classList.add('js');
 $$('[data-year]').forEach(function (e) { e.textContent = new Date().getFullYear(); });
 if (touch) $$('.hide-touch').forEach(function (e) { e.remove(); });
 
 /* ---------- i modelli (s = pagina dimostrativa su dsfabio.com) ---------- */
 var T = [
-  {s:'mdc-014', n:'Aura', f:'pizzeria', tg:'Pizzaria · animado'},
-  {s:'mdc-002', n:'Bella Napoli', f:'pizzeria', tg:'Pizzaria · azulejos'},
-  {s:'demo-sakura-neon', n:'Sakura Neon', f:'pesce', tg:'Sushi · IT / EN'},
-  {s:'mdc-010', n:'Smash Lab', f:'burger', tg:'Hamburgueria · street food'},
-  {s:'mdc-009', n:'Ice Lounge', f:'bar', tg:'Coquetelaria · elegante'},
-  {s:'mdc-019', n:'The Copper Fox', f:'bar', tg:'Pub · imperial'},
-  {s:'mdc-018', n:'Zucchero Velo', f:'bar', tg:'Confeitaria · cafés da manhã'},
-  {s:'mdc-017', n:'La Piadaia', f:'street', tg:'Piadineria'},
-  {s:'mdc-015', n:'Il Focolare', f:'ristorante', tg:'Cantina · rústico'},
-  {s:'mdc-016', n:'Vesuvio', f:'pizzeria', tg:'Pizzaria'},
-  {s:'demo-fuoco-brace', n:'Fuoco & Brace', f:'pizzeria', tg:'Pizzaria · grelha'},
-  {s:'mdc-007', n:'Hop House', f:'bar', tg:'Pub · cervejas artesanais'},
-  {s:'mdc-006', n:'Onda Blu', f:'pesce', tg:'Peixe · pescado do dia'},
-  {s:'mdc-001', n:'Gusto 360°', f:'ristorante', tg:'Restaurante · elegante'},
-  {s:'mdc-008', n:'Forno Rosso', f:'pizzeria', tg:'Pizzaria · forno a lenha'},
-  {s:'mdc-013', n:'Bosforo Kebab', f:'street', tg:'Kebab · falafel'},
-  {s:'mdc-005', n:'Osteria del Borgo', f:'ristorante', tg:'Osteria'},
-  {s:'mdc-011', n:'Smoke & Steel', f:'burger', tg:'BBQ · defumados'},
-  {s:'mdc-003', n:'Verde & Arancio', f:'ristorante', tg:'Bistrô · saudável'},
-  {s:'mdc-012', n:'Al Testo', f:'street', tg:'Piadineria · Romanha'},
-  {s:'mdc-004', n:'Bistrot Urbano', f:'bar', tg:'Café · cocktails'}
+  {s:'mdc-102', n:'Fornace', f:'pizzeria', tg:'Pizzaria · Forno a lenha'},
+  {s:'mdc-114', n:'Villa Aurelia', f:'ristorante', tg:'Restaurante · Luxo'},
+  {s:'mdc-111', n:'Umi', f:'pesce', tg:'Sushi · Japonês'},
+  {s:'mdc-105', n:'Smash Club', f:'burger', tg:'Hambúrgueres · Anos 70'},
+  {s:'mdc-112', n:'Fiordaliso', f:'bar', tg:'Café · Pastelaria'},
+  {s:'mdc-101', n:'Carta', f:'ristorante', tg:'Osteria · Trattoria'},
+  {s:'mdc-103', n:'Notturno', f:'bar', tg:'Bar de cocktails · Bar de vinhos'},
+  {s:'mdc-104', n:'Washi', f:'pesce', tg:'Sushi · Japonês'},
+  {s:'mdc-106', n:'Vetrina', f:'bar', tg:'Café · Pastelaria'},
+  {s:'mdc-107', n:'Azdóra', f:'street', tg:'Piadineria · Romanha'},
+  {s:'mdc-108', n:'Piada & Mare', f:'street', tg:'Piadineria · Praia'},
+  {s:'mdc-109', n:'Kapadokya', f:'street', tg:'Kebab · Grelha'},
+  {s:'mdc-110', n:'Yalla', f:'street', tg:'Kebab · Street food'},
+  {s:'mdc-113', n:'Fermento', f:'bar', tg:'Cervejaria · À pressão'},
+  {s:'mdc-115', n:'Riva', f:'pesce', tg:'Peixe · Luxo'},
+  {s:'mdc-001', n:'Gusto 360°', f:'ristorante', tg:'Alta cozinha · Degustação'},
+  {s:'mdc-003', n:'Verde & Arancio', f:'ristorante', tg:'Bistrô · Citrinos'},
+  {s:'mdc-004', n:'Linea', f:'bar', tg:'Café · Metro'},
+  {s:'mdc-005', n:'Osteria del Borgo', f:'ristorante', tg:'Trattoria · Telhas'},
+  {s:'mdc-006', n:'Onda Blu', f:'pesce', tg:'Peixe · Carta náutica'},
+  {s:'mdc-007', n:'Hop House', f:'bar', tg:'Pub · Cervejas'},
+  {s:'mdc-009', n:'Laguna', f:'pesce', tg:'Peixe · Elegante'},
+  {s:'mdc-010', n:'Smash Lab', f:'burger', tg:'Hambúrgueres · Laboratório'},
+  {s:'mdc-011', n:'Smoke & Steel', f:'burger', tg:'Churrasco · Grelha'},
+  {s:'mdc-012', n:'Al Testo', f:'street', tg:'Piadina · Romanha'},
+  {s:'mdc-013', n:'Bosforo Kebab', f:'street', tg:'Kebab · Iznik'},
+  {s:'mdc-015', n:'Sakura', f:'pesce', tg:'Sushi · Elegante'},
+  {s:'mdc-017', n:'Il Focolare', f:'ristorante', tg:'Trattoria · Escrito à mão'},
+  {s:'mdc-020', n:'Zucchero Velo', f:'bar', tg:'Pastelaria · Pastel'}
 ];
 // i menu di esempio nella lingua della pagina (dsfabio.com/pt/mdc-001)
 var ML = (document.documentElement.lang || 'it').slice(0, 2);
