@@ -54,13 +54,52 @@ const I = {
   pane: '<path class="f" d="M5 30c0-9 8.6-16 19-16s19 7 19 16c0 3.4-2 5.4-5 5.4H10c-3 0-5-2-5-5.4z"/><path d="M14 22l4 5M22 19.6l4 5M30 19.6l4 5"/>',
   uovo: '<ellipse class="w" cx="24" cy="26" rx="19" ry="14"/><circle class="y" cx="22" cy="24" r="6.4"/><path d="M19 21.6c1-1.2 2.4-1.8 3.8-1.6"/>',
   cloche: '<path class="w" d="M7 33c0-9.4 7.6-17 17-17s17 7.6 17 17z"/><path d="M24 12.6V16"/><circle class="f" cx="24" cy="10.4" r="2.4"/><path d="M4 33h40v2c0 1.6-1.4 3-3 3H7c-1.6 0-3-1.4-3-3z"/><path d="M14 26c1.4-2.6 3.6-4.6 6.4-5.6"/>',
+  // cucina italiana, francese, giapponese e irlandese (dicembre 2026)
+  lasagna: '<path class="w" d="M4 37h40c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4z"/><path class="f" d="M9 14c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0 5-1.6 7.5 0 5 1.6 7.5 0v23H9z"/><path class="r" d="M9 19.4h30v4H9z"/><path class="w" d="M9 23.4h30v2.8H9z"/><path class="r" d="M9 29.6h30v4H9z"/><path class="g" d="M27 11c-1.2-3 .4-5.8 3.4-6.8 1.2 3-.4 5.8-3.4 6.8z"/>',
+  ravioli: '<rect class="f" x="4.6" y="8.6" width="20" height="20" rx="2.4" transform="rotate(-10 14.6 18.6)"/><path d="M8.6 13.4l12.4-2.2 2.2 12.4-12.4 2.2z" stroke-dasharray="1.4 2.4" stroke-width="1.6"/><path d="M12.4 19.6c-.4-2 .8-3.8 2.8-4.2"/><rect class="f" x="20" y="21" width="20" height="20" rx="2.4" transform="rotate(12 30 31)"/><path d="M25.2 24.6l12.2 2.6-2.6 12.2-12.2-2.6z" stroke-dasharray="1.4 2.4" stroke-width="1.6"/><path d="M27.4 31.4c.4-2 2.2-3.2 4.2-2.8"/><path class="g" d="M31 13c3-5 8-6.4 12-5-1.6 4.6-6.6 7-12 5z"/><path d="M31 13c3-1.6 6-3.2 9-3.6"/>',
+  gnocchi: '<ellipse class="f" cx="14" cy="20.6" rx="5.4" ry="3.8" transform="rotate(-18 14 20.6)"/><path d="M11.6 18.6l.8 3.4M14.4 17.8l.8 3.6M17 17.6l.6 3" stroke-width="1.6"/><ellipse class="f" cx="34" cy="20.6" rx="5.4" ry="3.8" transform="rotate(18 34 20.6)"/><path d="M31 17.6l-.6 3M33.6 17.8l-.8 3.6M36.4 18.6l-.8 3.4" stroke-width="1.6"/><ellipse class="f" cx="24" cy="17.4" rx="5.6" ry="4"/><path d="M21.4 15.2v4.4M24 14.4v6M26.6 15.2v4.4" stroke-width="1.6"/><path class="g" d="M24 12c-2.4-2-2.8-4.8-1.2-7.2 2.6 1.4 3.2 4.2 1.2 7.2z"/><path class="w" d="M5 24h38c-.4 7.8-6 13-13.4 13.6h-11.2C11 37 5.4 31.8 5 24z"/><path d="M18 37.6V41h12v-3.4"/>',
+  tiramisu: '<path class="w" d="M8 18l18 6.4V40L8 33.6z"/><path class="w" d="M26 24.4 40 17v16l-14 7z"/><path class="f" d="M8 22.4l18 6.4v4.4L8 26.8z"/><path class="f" d="M26 28.8l14-7.4v4.4l-14 7.4z"/><path class="k" d="M8 18 22 11l18 6-14 7.4z"/><path class="g" d="M23 12c-1.2-3 .4-5.6 3.4-6.6 1.2 3-.4 5.6-3.4 6.6z"/>',
+  cannolo: '<g transform="rotate(-32 24 24)"><rect class="f" x="10" y="16.4" width="28" height="15.2" rx="3"/><path d="M16.4 17l-2.6 14M23 16.4 20.4 31.6M29.6 16.4 27 31.6M36 17l-2.4 14"/><ellipse class="w" cx="8.6" cy="24" rx="4" ry="7.6"/><ellipse class="w" cx="39.4" cy="24" rx="4" ry="7.6"/><path class="d" d="M7 21h.01M9.4 26.6h.01M41 21.4h.01M38.4 27h.01" stroke-width="2.4"/></g>',
+  bruschetta: '<path class="f" d="M5 30c0-6 5-11 13-12.6 7-1.4 15-1.4 21 1.6 4 2 5 6 3 9.4-1.6 2.8-5 4.6-9 5.2-8 1.2-17 1.4-23-.4C6.6 32.6 5 31.6 5 30z"/><path d="M9.8 29.4c.4-4.4 4.4-7.4 10-8.4 5.4-1 11.4-.8 15.8 1.2"/><rect class="r" x="13" y="21.4" width="5.4" height="5.4" rx="1" transform="rotate(-12 15.7 24.1)"/><rect class="r" x="20.6" y="19" width="5.4" height="5.4" rx="1" transform="rotate(10 23.3 21.7)"/><rect class="r" x="28.4" y="21.4" width="5.4" height="5.4" rx="1" transform="rotate(-8 31.1 24.1)"/><rect class="r" x="19.6" y="26.2" width="5.4" height="5.4" rx="1" transform="rotate(14 22.3 28.9)"/><path class="g" d="M27 17c-1.2-3.6.8-6.6 4.4-7.4.8 3.4-1.2 6.4-4.4 7.4z"/>',
+  arancino: '<path class="y" d="M24 5.6c3 0 5 3 7 8 3 6.4 6 11 6 17 0 7-6 11-13 11s-13-4-13-11c0-6 3-10.6 6-17 2-5 4-8 7-8z"/><path class="d" d="M19.4 26h.01M24.4 22h.01M29 27.4h.01M21.4 33h.01M28 34.4h.01M24 15h.01M16.6 31.4h.01M31.6 32h.01M24.4 29.6h.01M27.6 19h.01M20.6 19.6h.01" stroke-width="2.2"/><path d="M15.6 25.4c.8-2.8 1.8-5 3.2-7.4"/>',
+  salumi: '<path class="f" d="M37 25h4.6c1.4 0 2.6 1.2 2.6 2.6v2.8c0 1.4-1.2 2.6-2.6 2.6H37"/><path class="f" d="M4 21c0-2.2 1.8-4 4-4h27c2.2 0 4 1.8 4 4v16c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4z"/><circle class="r" cx="13" cy="26" r="5.4"/><circle class="r" cx="20.6" cy="32.4" r="5.4"/><path class="d" d="M11.4 24.6h.01M14.6 26.4h.01M12.4 28.2h.01M19 31h.01M22.4 32.6h.01M20 34.6h.01" stroke-width="1.8"/><path class="r" d="M23 21.4c3-2 6 1 9-1 1.6 2.4 1.2 5.4-.8 6.8-3 1.8-6.2-1.2-9.2.8-1.4-2.2-1-4.8 1-6.6z"/><path d="M24.4 24.6c2.6-1 5.2.6 7.4-.6"/><path class="y" d="M28.4 29.6h6.6v6.6h-6.6z"/>',
+  mozzarella: '<circle class="w" cx="19" cy="25" r="13"/><path d="M11.6 21c1.4-3 4.2-5 7.4-5.4"/><circle class="r" cx="33" cy="31.4" r="9"/><path d="M33 25.4v12M27.8 28.4l10.4 6M27.8 34.4l10.4-6" stroke-width="1.6"/><path class="g" d="M30 15.6c1-4.6 5-7.4 10-7-.6 4.6-4.8 7.4-10 7z"/><path d="M30 15.6c2.6-2.4 5.6-4.4 8.6-5.6"/>',
+  baguette: '<g transform="rotate(-35 24 24)"><rect class="f" x="1" y="18" width="46" height="12" rx="6"/><path d="M9.4 20.4l4.4 7.2M17.4 20.4l4.4 7.2M25.4 20.4l4.4 7.2M33.4 20.4l4.4 7.2"/></g>',
+  crepe: '<ellipse class="w" cx="24" cy="34" rx="20" ry="7"/><path class="f" d="M9 33 13 12c11 .6 21 7.6 26 19.4C30 35 18 35.4 9 33z"/><path d="M13 12l4.6 21.6"/><path d="M15.6 17c7 1.4 13.4 6 17.2 12.6"/><path class="d" d="M22 21.4h.01M26.4 26h.01M21.4 28.4h.01M30.4 30.6h.01M18.6 24h.01" stroke-width="1.8"/><path class="r" d="M34.6 9.6c-3.4 0-5 2.6-4 5.4.8 2.4 3 4.6 4 5.6 1-1 3.2-3.2 4-5.6 1-2.8-.6-5.4-4-5.4z"/><path class="g" d="M32.2 9.4c1.4.6 3.4.6 4.8 0-.6-1.6-1.4-2.4-2.4-2.6-1 .2-1.8 1-2.4 2.6z"/>',
+  quiche: '<path class="f" d="M4 23c0-5 9-9 20-9s20 4 20 9v6c0 5-9 9-20 9S4 34 4 29z"/><ellipse class="y" cx="24" cy="23" rx="16" ry="6"/><path d="M8.6 30.6v3.4M14 32.6v3.6M19.2 33.8v3.6M24.6 34v3.6M30 33.6v3.6M35.2 32.4v3.4M39.6 30.4v3" stroke-width="1.6"/><path class="d" d="M18 22h.01M24 20.4h.01M30 22.6h.01M21 25.4h.01M27.4 25.6h.01" stroke-width="2.2"/><path class="g" d="M14 22.6c1-1.4 2.4-1.6 3.4-.6M31.6 25c1-1.2 2.4-1.4 3.4-.4"/>',
+  escargot: '<path class="g" d="M31 33c3.4-1.6 8.4-.6 10.4 2.6 1.6 2.8-.6 5.4-4.4 5.4H30c-1.6 0-2.4-1.6-1.6-2.8z"/><circle class="f" cx="22" cy="24" r="15"/><path d="M22 24a1.5 1.5 0 0 1 3 0 3 3 0 0 1-6 0 4.5 4.5 0 0 1 9 0 6 6 0 0 1-12 0 7.5 7.5 0 0 1 15 0 9 9 0 0 1-18 0 10.5 10.5 0 0 1 21 0"/><path d="M4 43h40"/>',
+  macaron: '<path class="g" d="M20 17c0-3.4 4-5.4 10-5.4s10 2 10 5.4z"/><rect class="w" x="20.6" y="17" width="18.8" height="3.2" rx="1.6"/><path class="g" d="M20 20.2h20c0 3-4 5-10 5s-10-2-10-5z"/><path class="r" d="M7 30c0-3.6 4.4-5.8 11-5.8s11 2.2 11 5.8z"/><rect class="w" x="7.6" y="30" width="20.8" height="3.4" rx="1.7"/><path class="r" d="M7 33.4h22c0 3.2-4.4 5.4-11 5.4s-11-2.2-11-5.4z"/><path d="M8.4 29.6h19.2M21.4 16.6h17.2" stroke-dasharray="1 1.8" stroke-width="1.4"/>',
+  'creme-brulee': '<path class="w" d="M6 24v10c0 3.4 8 6 18 6s18-2.6 18-6V24"/><path d="M11 28.4v8.4M17 29.6v9.4M24 30v10M31 29.6v9.4M37 28.4v8.4" stroke-width="1.6"/><ellipse class="w" cx="24" cy="24" rx="18" ry="6"/><ellipse class="y" cx="24" cy="24" rx="14.6" ry="4.4"/><path d="M17 22.4l3.4 1.8-1.6 2.4M20.4 24.2l4.4-.8"/><path d="M31.4 18.6 41.6 7.4"/><ellipse class="w" cx="29.4" cy="20.4" rx="2.6" ry="4" transform="rotate(42 29.4 20.4)"/>',
+  eclair: '<g transform="rotate(-22 24 24)"><rect class="f" x="3" y="19" width="42" height="13.4" rx="6.7"/><path class="k" d="M5 23.4c0-2.6 2.4-4.4 6.4-4.4h25.2c4 0 6.4 1.8 6.4 4.4 0 1.6-1.6 2.4-3.4 1.6-1.6 1.6-3.6 1.6-5 0-1.6 1.4-3.6 1.4-5 0-1.6 1.4-3.6 1.4-5 0-1.6 1.4-3.6 1.4-5 0-1.6 1.4-3.6 1.4-5 0C6.6 26 5 25.2 5 23.4z"/><path d="M10 29h28" stroke-dasharray="2 3" stroke-width="1.4"/></g>',
+  croque: '<path class="f" d="M8 40V21c-2.6-1.2-4-3.4-4-6 0-4.6 4.4-8 10.4-8h19.2C39.6 7 44 10.4 44 15c0 2.6-1.4 4.8-4 6v19z"/><path class="r" d="M8 29h32v4H8z"/><path class="y" d="M5 14c1-4 4.6-6.4 9.4-6.4h19.2c4.8 0 8.4 2.4 9.4 6.4-.4 2-2 2.6-3.4 1.6v3.8c0 1.8-3 1.8-3 0v-2.6c-1.6 1-3.6 1-5 0v5.6c0 1.8-3 1.8-3 0v-5c-1.6 1-3.6 1-5 0v2.4c0 1.8-3 1.8-3 0v-2.4c-1.6.8-3.4.6-4.6-.6v1.4c0 1.8-3 1.8-3 0v-2.2C6.6 16.6 5.4 15.6 5 14z"/><path d="M14 36h20" stroke-width="1.6"/>',
+  cozze: '<path class="k" d="M23 42C14 40 6.6 31 6 21 5.6 13.4 9.6 7 15 7.4c4 .4 6.6 4.6 7.6 10.4 1.2 7 1.4 15.4.4 24.2z"/><path class="y" d="M20.6 36.6c-5.6-2.4-9.8-8.6-10-15-.2-4.6 1.8-8.6 4.6-8.4 2.4.2 4 3 4.8 7 .8 4.6 1 10.4.6 16.4z"/><path class="k" d="M25 42c9-2 16.4-11 17-21 .4-7.6-3.6-14-9-13.6-4 .4-6.6 4.6-7.6 10.4-1.2 7-1.4 15.4-.4 24.2z"/><path d="M28.4 37c.8-6.4 1.6-14 4.4-20.4M32.8 34.4c2.4-4 3.8-9.4 4.6-15M36.8 28.6c1-2.6 1.8-5.4 2.2-8.4" stroke-width="1.6"/><path d="M23 42h2"/>',
+  cocotte: '<path d="M17 4.6c-2 2.4 2 4.2 0 6.6M24 3.4c-2 2.4 2 4.2 0 6.6M31 4.6c-2 2.4 2 4.2 0 6.6"/><path d="M7 26H3.4M41 26h3.6"/><path class="r" d="M7 22h34v12c0 3.4-3 6-6.6 6H13.6C10 40 7 37.4 7 34z"/><rect class="k" x="20.6" y="13.4" width="6.8" height="3.4" rx="1.6"/><path class="r" d="M6 22c0-3.4 8-6 18-6s18 2.6 18 6z"/><path d="M11 30h26"/>',
+  gyoza: '<path class="w" d="M16 23c2-7.4 7.6-12 14-12s11.6 4.6 13 12c-4 1.8-8.4 2.8-13 2.8S20 24.8 16 23z"/><path d="M21 17.6c1 1 1.6 2.4 1.6 4.2M26 14.6c.8 1.4 1.2 3.2 1.2 5.2M31.4 13.8c.4 1.6.4 3.6 0 5.6M36.6 16.4c-.6 1.6-1.4 3-2.2 4.6"/><path class="w" d="M4 33c2-8 8-13 15-13s12 5 13.4 13c-4.2 2-9 3-14.2 3S8.2 35 4 33z"/><path d="M9 27c1 1.2 1.8 2.8 1.8 4.8M14 23.4c.8 1.6 1.4 3.4 1.4 5.6M19.4 22.4c.4 1.8.4 4 0 6M25 23.6c-.4 2-1 3.8-2 5.6M29.4 27.4c-.6 1.4-1.4 2.6-2.4 3.8"/><path class="y" d="M4.4 33c4.2 2 9 3 14 3s9.8-1 14-3c-.4 2.6-6.2 4.8-14 4.8S4.8 35.6 4.4 33z"/>',
+  tempura: '<path class="y" d="M14 24c4.4-6 11-10.4 18-12 2.6-.6 4.4 1.4 3.6 3.6-2.4 6-8.6 12.6-15 15.4-2.8 1.2-5.4 1-7-.6-1.6-1.6-1.4-4.4.4-6.4z"/><path class="r" d="M34.6 12.4c1.8-2.8 4.6-4.4 8-4.6-.4 1.6-1.2 3-2.4 4 1.8.2 3.4.8 4.6 1.8-2.8 1.4-6 1.6-8.8.8z"/><path class="y" d="M5 37c3.6-5 9-8.6 15-10 2.2-.4 3.8 1.2 3 3.2-2 5-7.2 10.4-12.6 12.8-2.4 1-4.6.8-6-.6-1.2-1.4-1-3.6.6-5.4z"/><path class="r" d="M21.4 27.6c1.6-2.4 4-3.8 7-4-.4 1.4-1 2.6-2 3.4 1.6.2 2.8.6 4 1.6-2.4 1.2-5.2 1.4-7.6.6"/><path class="d" d="M19 22.4h.01M24 19.4h.01M28.4 17.4h.01M21 26h.01M26.4 22.4h.01M10 36.6h.01M14 33.4h.01M17.4 31h.01M12.4 39.4h.01M17.6 35.6h.01" stroke-width="2.2"/>',
+  onigiri: '<path class="w" d="M24 5.6c3 0 5 2 7.6 6.4l9 15.6c3 5.4.4 12.4-6.6 12.4H14c-7 0-9.6-7-6.6-12.4l9-15.6C19 7.6 21 5.6 24 5.6z"/><path class="k" d="M16.6 28h14.8v12H16.6z"/><circle class="r" cx="24" cy="19.4" r="2.6"/><path class="d" d="M19 14.6h.01M29 15h.01M17 23h.01M31 23.4h.01M24 11.4h.01" stroke-width="2"/>',
+  bento: '<rect class="k" x="4" y="9" width="40" height="31" rx="3"/><rect class="w" x="7.4" y="12.4" width="17" height="24.2" rx="1.6"/><circle class="r" cx="15.9" cy="24.5" r="2.8"/><rect class="g" x="27.6" y="12.4" width="13" height="11.2" rx="1.6"/><path d="M30.6 18.6c.8-1.6 2.6-1.6 3.4 0 .8-1.6 2.6-1.6 3.4 0"/><rect class="y" x="27.6" y="26.4" width="13" height="10.2" rx="1.6"/><path d="M31.4 26.6v10M35.6 26.6v10" stroke-width="1.6"/>',
+  edamame: '<g transform="rotate(-32 22 30)"><rect class="g" x="5" y="25" width="34" height="11" rx="5.5"/><path d="M16.2 26v9M27.6 26v9"/></g><g transform="rotate(-32 28 16)"><rect class="g" x="11" y="11" width="32" height="10.4" rx="5.2"/><path d="M21.6 12v8.4M32.2 12v8.4"/></g><path d="M41.2 6.6c.8-1.4 2-2.2 3.6-2.6"/>',
+  takoyaki: '<path d="M33 3.4 28.4 22"/><circle class="y" cx="13.6" cy="27" r="7.2"/><circle class="y" cx="34.4" cy="27" r="7.2"/><circle class="y" cx="24" cy="23" r="7.6"/><path class="k" d="M7 25c1.4-3.6 4.4-5.4 7-5.2 2.8.2 5.4 2 6.4 4.8-2.2 1.2-3.6-.2-5.4.6-1.8.8-3.2-1-4.8-.2-1.4.6-2.2.6-3.2 0z"/><path class="k" d="M27.6 25c1.4-3.6 4.4-5.4 7-5.2 2.8.2 5.4 2 6.4 4.8-2.2 1.2-3.6-.2-5.4.6-1.8.8-3.2-1-4.8-.2-1.4.6-2.2.6-3.2 0z"/><path class="k" d="M16.6 20.6c1.6-3.8 4.6-5.6 7.4-5.6s5.8 1.8 7.4 5.6c-2.2 1.2-3.8-.2-5.6.6-1.8.8-3.4-1-5.2-.2-1.6.6-2.6.4-4-.4z"/><path class="w" d="M4 31h40l-4 9H8z"/>',
+  donburi: '<path d="M27 4 40 15M32.6 3.4l11 9.6"/><path class="w" d="M8.6 23c0-6 7-10 15.4-10s15.4 4 15.4 10z"/><path class="k" d="M11.4 21c3.6-3 8.6-4.2 12.6-3.8 4.4.4 8.4 2 12 4.6-4 1-8 .2-12.2.4-4.2.2-8.2.6-12.4-1.2z"/><circle class="y" cx="24" cy="17.6" r="3.2"/><path class="g" d="M16 15.6h3M29.4 15.4h3" stroke-width="2.4"/><path class="r" d="M4 23h40c-.4 8.6-7.6 15.4-16.4 15.4h-7.2C11.6 38.4 4.4 31.6 4 23z"/><path d="M9 29h30"/><path d="M17 38.4v3h14v-3"/>',
+  sake: '<path class="w" d="M15.6 4.4h6.8v5c0 2.4 7.6 6 7.6 16.4 0 8.4-4 14.6-11 14.6S8 34.2 8 25.8C8 15.4 15.6 11.8 15.6 9.4z"/><path class="r" d="M9.4 20.6h19.2c.6 1.4 1 3 1.2 4.6H8.2c.2-1.6.6-3.2 1.2-4.6z"/><path class="w" d="M30 30h13l-1.8 8.4c-.4 1.6-1.8 2.6-3.4 2.6h-2.6c-1.6 0-3-1-3.4-2.6z"/><path d="M30.6 32.6h11.8"/>',
+  matcha: '<rect class="f" x="38.6" y="4" width="3.4" height="12" rx="1"/><path class="f" d="M36.6 16h7.4l1.6 10.6c.2 1.4-.8 2.4-2.2 2.4h-6.2c-1.4 0-2.4-1-2.2-2.4z"/><path d="M38.4 18l-.6 9M40.3 18v9M42.2 18l.6 9" stroke-width="1.4"/><path class="w" d="M3 22h32c-.4 8.6-6.6 15.4-14 15.4h-4C9.6 37.4 3.4 30.6 3 22z"/><path d="M13.4 37.4v3.2h11.2v-3.2"/><path class="g" d="M4 22h30c-1 1.6-2.8 2.6-4.8 2.6H8.8C6.8 24.6 5 23.6 4 22z"/>',
+  dango: '<path d="M7 43 41 7"/><circle class="g" cx="15.4" cy="32.6" r="6.6"/><circle class="w" cx="24" cy="24" r="6.6"/><circle class="r" cx="32.6" cy="15.4" r="6.6"/><path d="M12.6 30.4c.4-1.6 1.4-2.8 3-3.4M21.2 21.8c.4-1.6 1.4-2.8 3-3.4M29.8 13.2c.4-1.6 1.4-2.8 3-3.4" stroke-width="1.6"/>',
+  'fish-chips': '<rect class="f" x="31" y="9" width="3.2" height="18" rx="1" transform="rotate(12 32.6 18)"/><rect class="f" x="35.4" y="8" width="3.2" height="19" rx="1" transform="rotate(20 37 17.5)"/><rect class="f" x="39" y="11" width="3.2" height="16" rx="1" transform="rotate(26 40.6 19)"/><path class="y" d="M4 25c4-6 10.4-9 18-9 5 0 9 1.6 12 4l6-4c-.6 3.6-.6 7.2 0 10.8l-6-4c-3 2.4-7 3.8-12 3.8-7.6 0-14-1-18-1.6z"/><path class="d" d="M12 22h.01M17 19.6h.01M22 21.6h.01M27 19.6h.01M16 25h.01M25 25h.01" stroke-width="2.2"/><path class="w" d="M3 28h42l-4 12H7z"/><path d="M10 34h28" stroke-dasharray="2 3" stroke-width="1.4"/>',
+  colazione: '<circle class="w" cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="16" stroke-width="1.4"/><path class="w" d="M10.4 18.6c0-4 3-6.4 6.4-6 2.6-2 6.6-.6 7 2.6 2.6 1 3 4.4 1 6-.4 3-3.6 4.6-6.4 3.4-3.6 1.4-8-.6-8-6z"/><circle class="y" cx="17.6" cy="18" r="3.2"/><rect class="k" x="26" y="13.4" width="13" height="5.4" rx="2.7" transform="rotate(18 32.5 16.1)"/><rect class="k" x="25" y="20.6" width="13" height="5.4" rx="2.7" transform="rotate(18 31.5 23.3)"/><circle class="r" cx="14.6" cy="29.6" r="1.9"/><circle class="r" cx="18.4" cy="31.6" r="1.9"/><circle class="r" cx="14.6" cy="33.6" r="1.9"/><circle class="r" cx="18.8" cy="35.6" r="1.9"/><circle class="r" cx="22" cy="33" r="1.9"/><path class="r" d="M25.4 31c2-1.4 4 .6 6-.8s4 .6 6-.8v4.4c-2 1.4-4-.6-6 .8s-4-.6-6 .8z"/><path d="M25.6 33.2c2-1 4 .6 6-.6s4 .6 6-.6" stroke-width="1.2"/>',
+  'soda-bread': '<path class="f" d="M5 32c0-11 8.6-20 19-20s19 9 19 20c0 3-2.4 5-5.4 5H10.4C7.4 37 5 35 5 32z"/><path d="M24 12.6V37"/><path d="M8 26c5.4 1.6 10.6 2.2 16 2.2s10.6-.6 16-2.2"/><path d="M21 14.4c.4 7 .6 14.6.4 22.4M27 14.4c-.4 7-.6 14.6-.4 22.4" stroke-width="1.2"/><path class="d" d="M13 20h.01M34.6 19.4h.01M15 33h.01M33 33h.01M10.6 29.4h.01M37.4 29.4h.01" stroke-width="1.8"/>',
+  'irish-coffee': '<path class="k" d="M12 11h22l-2.2 21c-.3 2.8-2.8 5-5.8 5h-6c-3 0-5.5-2.2-5.8-5z"/><path class="w" d="M11.6 11h22.8l-.8 7.4H12.4z"/><path d="M33.6 15h3c2.6 0 4.6 2 4.6 4.6s-2 4.6-4.6 4.6h-3.8"/><path d="M23 37v4.4M15.6 42.4h14.8"/><path class="d" d="M17.6 14.4h.01M22.4 15.4h.01M27.6 14.2h.01" stroke-width="1.8"/><path d="M15 23.6l1.4 9" stroke-width="1.4"/>',
+  stout: '<path class="k" d="M12 8h24l-1 12.4c-.2 2.4 1.6 4.4 1.6 7.4 0 4-1.2 14.2-2.6 14.2H14c-1.4 0-2.6-10.2-2.6-14.2 0-3 1.8-5 1.6-7.4z"/><path class="w" d="M12 8h24l-.5 6.4h-23z"/><path d="M15.4 22c-.4 2-.4 4 0 6" stroke-width="1.4"/>',
+  whisky: '<path class="w" d="M8 12h32l-3 26c-.3 2.4-2.3 4-4.6 4H15.6c-2.3 0-4.3-1.6-4.6-4z"/><path class="y" d="M9.6 24h28.8l-1.6 14.2c-.2 1.6-1.6 2.6-3.2 2.6H14.4c-1.6 0-3-1-3.2-2.6z"/><rect class="w" x="13.6" y="19" width="9.4" height="9.4" rx="1.6" transform="rotate(-12 18.3 23.7)"/><rect class="w" x="24.4" y="21" width="9.4" height="9.4" rx="1.6" transform="rotate(10 29.1 25.7)"/><path d="M12.6 16.6 13.4 22" stroke-width="1.4"/>',
+  pie: '<path d="M18 4.4c-1.6 2 1.6 3.6 0 5.6M24 3.4c-1.6 2 1.6 3.6 0 5.6M30 4.4c-1.6 2 1.6 3.6 0 5.6"/><path class="y" d="M6 26c0-3 2-4.4 4-3.6 1-3 4-3.8 6-1.8 1.4-2.8 5-3 6.6-.4 1.8-2.4 5.4-2.4 7 .2 2-2 5.4-1.4 6 1.6 2.4-.6 4.4.8 4.4 3.6z"/><path d="M12 22.6l2 2.2M19.6 20.4l2 2.4M27.4 20.6l2 2.2M35 22.4l1.6 2" stroke-width="1.6"/><path class="r" d="M4 26h40l-3 11c-.6 2.4-2.8 4-5.2 4H12.2c-2.4 0-4.6-1.6-5.2-4z"/><path d="M8 31h32"/>',
+  ostriche: '<path class="w" d="M6 26c0-9 8-16 18-16 8 0 14 4 17 10 2 4 1 9-3 12-4 3-10 5-15 5C12 37 6 33 6 26z"/><path d="M8.4 20.6 5 19M11.6 15.4 9 12.6M17.4 11.4l-1-3.2M25 10l.4-3.2M32.4 11.8 34 9" stroke-width="1.6"/><path class="f" d="M12 25c0-5 5-9 11-9 5 0 9 2.6 10.6 6.4 1 2.4.4 5-1.6 6.6-2.4 2-6 3-9.6 3-6 0-10.4-3-10.4-7z"/><path d="M15.6 24.4c2-2.6 4-3.4 6-2.4 2-1.6 5-1.6 7 .4"/><path class="y" d="M31.4 41.4a9 9 0 0 1 12.6-11.8z"/><path d="M37.4 36.2l-3-2.6M38.6 34.4l-1.4-3.6"/>',
+  salsiccia: '<path class="w" d="M5 37c0-3 3-4.6 5.6-3.6 1.4-2.6 5-3 7-.8 2-2.2 6-2 7.6.6 2.4-1.6 6-1 7 1.6 2.6-.6 5 .6 5.8 2.2.4 1 .4 2.4 0 3.4H5.4c-.2-1.2-.4-2.2-.4-3.4z"/><path d="M4 41.4h40"/><rect class="k" x="4" y="17" width="20" height="9.4" rx="4.7" transform="rotate(-18 14 21.7)"/><rect class="k" x="24" y="14" width="20" height="9.4" rx="4.7" transform="rotate(18 34 18.7)"/><path d="M22.4 21.4c1 1.6 3.2 1.6 4.2 0"/><path d="M8.6 20.4c2-1.2 4.2-2 6.4-2.6M29.6 13.4c2.2.4 4.4 1.2 6.4 2.2" stroke-width="1.6"/>',
 };
 
 /** chiavi valide, per l'editor del gestionale e per i test */
 export const FOOD_ICON_KEYS = Object.keys(I);
 
 /** nomi delle illustrazioni, per la scelta a mano nell'editor del gestionale */
-export const FOOD_ICON_LABELS = {"pizza": "Pizza (spicchio)", "pizza-tonda": "Pizza intera", "burger": "Hamburger", "patatine": "Patatine", "pasta": "Pasta (ciotola)", "spaghetti": "Spaghetti", "risotto": "Risotto", "insalata": "Insalata", "bistecca": "Carne / bistecca", "pollo": "Pollo", "pesce": "Pesce", "gamberi": "Gamberi / crostacei", "kebab": "Kebab", "spiedino": "Spiedino", "wrap": "Wrap / rotolo", "piadina": "Piadina", "maki": "Sushi (maki)", "nigiri": "Nigiri / sashimi", "ramen": "Ramen / noodle", "zuppa": "Zuppa", "panino": "Panino", "hotdog": "Hot dog", "fritti": "Fritti", "gelato": "Gelato (cono)", "coppetta": "Gelato (coppetta)", "torta": "Torta", "cupcake": "Cupcake / pasticcino", "cornetto": "Cornetto", "ciambella": "Ciambella", "biscotti": "Biscotti", "coppa": "Dolce al cucchiaio", "caffe": "Caffè", "te": "Tè", "vino": "Vino", "bollicine": "Bollicine", "birra": "Birra (boccale)", "pinta": "Birra (pinta)", "spina": "Spina della birra", "luppolo": "Luppolo", "cocktail": "Cocktail", "spritz": "Spritz", "bibita": "Bibita", "acqua": "Acqua", "formaggi": "Formaggi", "pane": "Pane", "uovo": "Uovo", "cloche": "Piatto (generico)"};
+export const FOOD_ICON_LABELS = {"pizza":"Pizza (spicchio)","pizza-tonda":"Pizza intera","burger":"Hamburger","patatine":"Patatine","pasta":"Pasta (ciotola)","spaghetti":"Spaghetti","risotto":"Risotto","insalata":"Insalata","bistecca":"Carne / bistecca","pollo":"Pollo","pesce":"Pesce","gamberi":"Gamberi / crostacei","kebab":"Kebab","spiedino":"Spiedino","wrap":"Wrap / rotolo","piadina":"Piadina","maki":"Sushi (maki)","nigiri":"Nigiri / sashimi","ramen":"Ramen / noodle","zuppa":"Zuppa","panino":"Panino","hotdog":"Hot dog","fritti":"Fritti","gelato":"Gelato (cono)","coppetta":"Gelato (coppetta)","torta":"Torta","cupcake":"Cupcake / pasticcino","cornetto":"Cornetto","ciambella":"Ciambella","biscotti":"Biscotti","coppa":"Dolce al cucchiaio","caffe":"Caffè","te":"Tè","vino":"Vino","bollicine":"Bollicine","birra":"Birra (boccale)","pinta":"Birra (pinta)","spina":"Spina della birra","luppolo":"Luppolo","cocktail":"Cocktail","spritz":"Spritz","bibita":"Bibita","acqua":"Acqua","formaggi":"Formaggi","pane":"Pane","uovo":"Uovo","cloche":"Piatto (generico)","lasagna":"Lasagna","ravioli":"Ravioli / pasta ripiena","gnocchi":"Gnocchi","tiramisu":"Tiramisù","cannolo":"Cannolo","bruschetta":"Bruschetta","arancino":"Arancino","salumi":"Salumi / tagliere","mozzarella":"Mozzarella / caprese","baguette":"Baguette","crepe":"Crêpe","quiche":"Quiche / torta salata","escargot":"Escargot (lumache)","macaron":"Macaron","creme-brulee":"Crème brûlée","eclair":"Éclair","croque":"Croque-monsieur","cozze":"Cozze / moules","cocotte":"Stufato in cocotte","gyoza":"Gyoza / ravioli al vapore","tempura":"Tempura","onigiri":"Onigiri","bento":"Bento","edamame":"Edamame","takoyaki":"Takoyaki","donburi":"Donburi (ciotola di riso)","sake":"Sake","matcha":"Matcha","dango":"Mochi / dango","fish-chips":"Fish and chips","colazione":"Colazione irlandese","soda-bread":"Soda bread","irish-coffee":"Irish coffee","stout":"Stout (pinta scura)","whisky":"Whisky / whiskey","pie":"Pie (pasticcio al forno)","ostriche":"Ostriche","salsiccia":"Salsicce"};
 
 /** l'icona come SVG; `ring` la mette in un cerchio sottile (seconda variante della tavola) */
 export function foodIcon(key) {
@@ -74,9 +113,11 @@ export function foodIcon(key) {
 // qualunque sia la farcitura; un burger il burger; una birra il boccale. Si cerca nel nome e poi nel titolo
 // della sezione ("Piadine classiche" → tutte piadine). Poi gli ingredienti, nell'ordine qui sotto.
 const STRONG = [
+  ['fish-chips', /\bfish ?(and|&|n'|e) ?chips\b/],
   ['patatine', /\b(patatin|fries|chips|patate fritte)/],
+  ['croque', /\bcroque[ -]?(monsieur|madame)?\b/],
   ['panino', /\b(panin|toast|tramezz|sandwich|club sandwich|bagel|tost|pulled pork)/],
-  ['hotdog', /\b(hot ?dog|chili dog|wurstel|bratwurst)/],
+  ['hotdog', /\b(hot ?dog|chili dog)/],
   ['piadina', /\b(piadin|piada|crescion|cassone|cassoni)/],
   ['wrap', /\b(wrap|burrito|rotol)/],
   ['kebab', /\b(kebab|kebap|doner|gyros|shawarma|durum|iskender)/],
@@ -87,46 +128,84 @@ const STRONG = [
   ['maki', /\b(sushi|maki|uramaki|hosomaki|futomaki|roll|california|dragon)\b/],
   ['ramen', /\b(ramen|udon|soba|pho|noodle)/],
   ['torta', /\b(tortin|tort[ae]\b)/],
-  ['birra', /\b(birr[ae]\b|birrific|beer|boccal|spina|pint)|\b(ipa|apa|neipa|stout|porter|weiss|weizen|lager|pils|ale|blanche|tripel|dubbel|saison|bock|helles|barley wine|radler|analcolica)\b/],
+  ['irish-coffee', /\birish coffee\b/],
+  ['stout', /\b(stout|guinness|murphy'?s|beamish|porter)\b/],
+  ['birra', /\b(birr[ae]\b|birrific|beer|boccal|spina|pint)|\b(ipa|apa|neipa|weiss|weizen|lager|pils|ale|blanche|tripel|dubbel|saison|bock|helles|barley wine|radler|analcolica)\b/],
   ['gelato', /\b(gelat|sorbett|granit|affogato|cono|coppetta)/],
 ];
 // l'ordine conta: le parole più precise prima di quelle generiche
 const RULES = [
   ['cloche', /\b(foie gras|terrin|pat[eé]\b|amuse)/],
-  ['zuppa', /\b(zupp(?!a inglese)|minestr|vellutat|miso|brodo|soup|ribollita|gazpacho)/],
+  ['colazione', /\b(full irish|irish breakfast|english breakfast|full english|fry[ -]?up|colazione (irlandese|inglese))/],
+  ['bento', /\bbento\b/],
+  ['donburi', /\b(donburi|katsudon|gyudon|oyakodon|tendon|unadon|kaisendon|chirashi)\b/],
+  ['onigiri', /\bonigir/],
+  ['gyoza', /\b(gyoza|gyouza|jiaozi|dumpling|raviol\w* (al vapore|giappones\w*|cines\w*))/],
+  ['tempura', /\b(tempura|ebi fur?y)/],
+  ['takoyaki', /\btakoyaki/],
+  ['edamame', /\bedamame/],
+  ['dango', /\b(mochi|dango|daifuku)/],
+  ['lasagna', /\b(lasagn|vincisgrass|parmigiana di melanzane)/],
+  ['ravioli', /\b(raviol|tortell|agnolott|cappellett|plin\b|anolin|culurgion|mezzelun|casoncell)/],
+  ['gnocchi', /\b(gnocch|gnudi|chicche)/],
+  ['tiramisu', /\btiramis/],
+  ['cannolo', /\bcannol/],
+  ['arancino', /\b(aranc[ie]n|suppl[iì])/],
+  ['bruschetta', /\b(bruschett|crostin)/],
+  ['escargot', /\b(escargot|lumach|snail)/],
+  ['cozze', /\b(cozz|moules?\b|mussel|impepata)/],
+  ['ostriche', /\b(ostric|huitre|oyster)/],
+  ['quiche', /\b(quiche|tarte (salee|flambee)|flammkuchen|torta salata|tortino salato)/],
+  ['crepe', /\b(crep|galette|crespell)/],
+  ['croque', /\bcroque/],
+  ['macaron', /\bmacaron/],
+  ['creme-brulee', /\b(creme brulee|crema catalana|creme caramel)/],
+  ['eclair', /\beclair/],
+  ['baguette', /\b(baguette|jambon[ -]beurre)/],
+  ['soda-bread', /\b(soda bread|brown bread|wheaten bread)/],
+  ['pie', /\b(shepherd'?s pie|cottage pie|pot pie|pies?\b|hachis parmentier)/],
+  ['cocotte', /\b(stew|stufat|spezzatin|goulash|gulasch|bourguignon|coq\b|blanquette|pot[ -]au[ -]feu|cassoulet|daube|ragout|cocotte|coddle|tajine)/],
+  ['zuppa', /\b(zupp(?!a inglese)|minestr|vellutat|miso|brodo|soup|soupe|chowder|ribollita|gazpacho|bisque|veloute)/],
   ['spiedino', /\b(spiedin|adana|shish|arrosticin|skewer|yakitori|kofte|köfte)/],
-  ['fritti', /\b(fritt|falafel|polpett|arancin|crocch|supplì|suppli|nugget|olive ascolane|anelli|tempura|gyoza|karaage|panelle|mozzarell(a|ine) in carrozza)/],
+  ['fritti', /\b(fritt|falafel|polpett|crocch|nugget|olive ascolane|anelli|karaage|katsu|tonkatsu|panelle|mozzarell(a|ine) in carrozza)/],
   ['risotto', /\b(risott|paella|riso|pilaf)/],
   ['spaghetti', /\b(spaghett|linguin|bucatin|tagliolin|tagliatell|fettuccin|pappardell|carbonara|amatriciana|cacio e pepe|vongole)/],
-  ['pasta', /\b(pasta|pennette|penne|rigaton|paccher|orecchiett|ravioli|tortell|agnolott|cappellett|gnocch|lasagn|fusill|maccheron|cannellon|tortelloni|plin|bigoli|pici|trofie|strozzapret)/],
-  ['insalata', /\b(insalat|salad|pok[eé]|caesar|verdur|contorn|tabul|hummus|cous ?cous|edamame|wakame|mezze|baba ganoush)/],
-  ['gamberi', /\b(gamber|capesant|cappesant|scamp|aragost|astice|crostace|mazzancoll|ostric|crudo di mare|plateau|cozze|vongol|frutti di mare|polpo|calamar|seppi)/],
+  ['pasta', /\b(pasta|pennette|penne|rigaton|paccher|orecchiett|fusill|maccheron|cannellon|bigoli|pici|trofie|strozzapret)/],
+  ['insalata', /\b(insalat|salad|pok[eé]|caesar|verdur|contorn|tabul|hummus|cous ?cous|wakame|ratatouille|mezze|baba ganoush)/],
+  ['gamberi', /\b(gamber|capesant|cappesant|scamp|aragost|astice|crostace|mazzancoll|crudo di mare|plateau|vongol|frutti di mare|polpo|calamar|seppi)/],
   ['pesce', /\b(pesce|caviale|salmon|tonn|branzin|orata|spigol|baccal|merluzz|rombo|ricciola|alici|acciugh|sardin|sarde|trota|pescato|fish)/],
-  ['pollo', /\b(pollo|piccion|quaglia|conigli|chicken|alett|tacchin|anatra|faraona)/],
+  ['pollo', /\b(canard|magret|duck|poulet|pollo|piccion|quaglia|conigli|chicken|alett|tacchin|anatra|faraona)/],
   ['bistecca', /\b(bistecc|fassona|battuta|stinco|arrost|filett|tagliat|manzo|costat|fiorentina|steak|entrec|carne|vitell|maial|agnell|guancia|brasat|ossobuc|cotolett|tartare|wagyu|picanha|ribs|costin|pulled)/],
-  ['formaggi', /\b(formagg|tagliere|cheese\b|burrat|parmigian|pecorin|gorgonzol)/],
+  ['salsiccia', /\b(salsicc|sausage|bangers|saucisse|luganeg|cotechin|zampone|wurstel|w[uü]rst|bratwurst|currywurst)/],
+  ['salumi', /\b(salum|prosciutt|salam|mortadell|bresaol|speck|culatell|lardo|affettat|charcuterie|jambon|nduja|tagliere(?! di formagg))/],
+  ['mozzarella', /\b(mozzarell|caprese|burrat|bufala|fior di latte)/],
+  ['formaggi', /\b(formagg|tagliere|cheese\b|fromage|parmigian|pecorin|gorgonzol)/],
   ['uovo', /\b(uov|egg|omelett|frittat|benedict)/],
-  ['cornetto', /\b(cornett|brioche|croissant|sfogliat|krapfen|bombolon)/],
+  ['cornetto', /\b(cornett|brioche|croissant|pain au chocolat|sfogliat|krapfen|bombolon)/],
   ['ciambella', /\b(ciambell|donut|graffa|zeppol)/],
-  ['biscotti', /\b(biscott|cookie|pasticcin|macaron|frollin|cantucc|amaretti|mignon)/],
+  ['biscotti', /\b(biscott|cookie|pasticcin|frollin|cantucc|amaretti|mignon|madeleine)/],
   ['cupcake', /\b(cupcake|muffin|bign[eè]|choux|profiterol)/],
-  ['coppa', /\b(tiramis|panna cotta|mousse|semifredd|coppa|crema catalana|zuppa inglese|mochi|parfait)/],
-  ['torta', /\b(tort|cheesecake|crostat|babà|baba|cannol|sacher|strudel|dolce|dessert|pastiera|millefoglie|tarte|brownie|cake|dolci|baklava|kunefe|lokum)/],
+  ['coppa', /\b(panna cotta|mousse|semifredd|coppa|zuppa inglese|parfait)/],
+  ['torta', /\b(tort|cheesecake|crostat|babà|baba|sacher|strudel|dolce|dessert|pastiera|millefoglie|tarte|brownie|cake|dolci|baklava|kunefe|lokum)/],
   ['caffe', /\b(caff|espresso|cappuccin|latte macchiato|macchiat|ginseng|marocchino|americano|cortado|orzo|cioccolata calda|flat white)/],
+  ['matcha', /\bmatcha/],
   ['te', /\b(t[eè]|tea|tisan|infus|matcha|chai)\b/],
   ['bollicine', /\b(prosecc|champagne|franciacorta|spumant|bollicin|metodo classico|trentodoc|cava)/],
   ['spritz', /\b(spritz|aperol|hugo|americano|sangria|bellini|rossini)/],
-  ['cocktail', /\b(cocktail|negroni|martini|mojito|margarita|daiquiri|old fashioned|manhattan|gin|vodka|rum|whisk|tequila|mezcal|amaro|liquor|distillat|grappa|sake|saké|mocktail)/],
+  ['cocktail', /\b(cocktail|negroni|martini|mojito|margarita|daiquiri|old fashioned|manhattan|sour|gin|vodka|rum|tequila|mezcal|amaro|liquor|distillat|grappa|mocktail)/],
+  ['whisky', /\b(whiske?y|bourbon|scotch|single malt|jameson|bushmills|redbreast|tullamore)/],
+  ['sake', /\b(sake|nihonshu|junmai|ginjo|daiginjo|umeshu)\b/],
   ['vino', /\b(vino|vini|cantina|calice|soave|albana|trebbiano|pignoletto|verdicchio|falanghina|primitivo|montepulciano|dolcetto|barbera|riesling|chardonnay|sauvignon|pinot|gewurz|barolo|chianti|brunello|amarone|vermentino|lambrusco|sangiovese|nebbiolo|wine)/],
   ['acqua', /\b(acqua|water|naturale|frizzante)/],
   ['bibita', /\b(bibit|da bere|bevand|drinks|milkshake|frapp|coca|cola|fanta|sprite|aranciat|limonat|soda|succo|spremut|estathe|tè freddo|ice tea|smoothie|frullat|centrifug|chinotto|ginger|tonica|ayran|lassi|bubble)/],
-  ['pane', /\b(pane|pretzel|pan |bruschett|crostin|grissin|coperto|focaccia|pita)/],
+  ['pane', /\b(pane|pretzel|pan |grissin|coperto|focaccia|pita)/],
 ];
 
 // "Stinco alla birra", "Babà al rum": l'ingrediente non è il prodotto
-const COOKED_IN = / (alla|al|allo|all'|alle|con la|con il|in pastella alla|nella|nel) (birra|vino|rum|whisky|cognac|porto|marsala|prosecco|champagne|caffe|cola|sake) /g;
-const INGREDIENT = new Set(['bistecca', 'pollo', 'pesce', 'gamberi', 'formaggi', 'uovo', 'pane', 'cloche']);
+const COOKED_IN = / (alla|al|allo|all'|alle|con la|con il|in pastella alla|nella|nel|au|a la|aux|and) (birra|vino|vin|rum|whisky|whiskey|cognac|porto|marsala|prosecco|champagne|caffe|cola|sake|guinness|stout|beer|biere) /g;
+const INGREDIENT = new Set(['bistecca', 'pollo', 'pesce', 'gamberi', 'formaggi', 'uovo', 'pane', 'cloche', 'salsiccia', 'salumi', 'mozzarella']);
 const HOUSE = new Set(['pizza', 'piadina', 'burger', 'kebab']);
+const TOPPING = new Set(['patatine', 'hotdog']);   // nel nome di una pizza o di una piadina sono il condimento
 const first = (rules, t) => { if (!t.trim()) return ''; for (const [key, re] of rules) if (re.test(t)) return key; return ''; };
 const clean = (v) => ` ${fold(v)} `.replace(COOKED_IN, ' ');
 const fold = (v) => String(v ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
@@ -141,8 +220,11 @@ export function iconFor(it, sectionTitle = '', fallback = 'cloche', kind = '') {
     if (I[it.icon]) return it.icon;
   }
   const [name, sec, desc] = [it?.name, sectionTitle, it?.description].map(clean);
-  // 1. la forma del prodotto, dal nome o dalla sezione
-  for (const t of [name, sec]) { const k = first(STRONG, t); if (k) return k; }
+  // 1. la forma del prodotto, dal nome o dalla sezione. "Wurstel e patatine" in una pizzeria è una pizza:
+  //    patatine e wurstel nel nome sono il condimento, se la sezione dice pizza, piadina, burger o kebab
+  const kName = first(STRONG, name), kSec = first(STRONG, sec);
+  if (kName) return HOUSE.has(kSec) && TOPPING.has(kName) ? kSec : kName;
+  if (kSec) return kSec;
   // 2. il tipo di piatto (fritti, insalata, dolce, bevanda…) dal nome o dalla sezione
   const kn = first(RULES, name), ks = first(RULES, sec);
   if (kn && !INGREDIENT.has(kn)) return kn;

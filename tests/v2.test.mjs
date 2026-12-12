@@ -240,7 +240,15 @@ test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei mod
   assert.ok(FOOD_ICON_KEYS.length >= 40);
   assert.equal(iconFor({ name: 'Dürüm pollo' }), 'kebab');
   assert.equal(iconFor({ name: 'Margherita' }), 'pizza');
-  assert.equal(iconFor({ name: 'Plin al sugo d’arrosto', description: 'Ravioli pizzicati a mano' }), 'pasta');
+  assert.equal(iconFor({ name: 'Plin al sugo d’arrosto', description: 'Ravioli pizzicati a mano' }), 'ravioli');
+  // cucine italiana, francese, giapponese e irlandese: ogni piatto tipico ha la sua illustrazione
+  for (const [n, k] of [['Lasagne alla bolognese', 'lasagna'], ['Tiramisù della casa', 'tiramisu'], ['Arancini al ragù', 'arancino'],
+    ['Tagliere di salumi', 'salumi'], ['Tagliere di formaggi', 'formaggi'], ['Coq au vin', 'cocotte'], ['Moules-frites', 'cozze'],
+    ['Croque-monsieur', 'croque'], ['Crème brûlée', 'creme-brulee'], ['Ebi tempura', 'tempura'], ['Katsudon', 'donburi'],
+    ['Ravioli al vapore', 'gyoza'], ['Fish and chips', 'fish-chips'], ['Beef and Guinness stew', 'cocotte'], ['Guinness', 'stout'],
+    ['Whiskey sour', 'cocktail'], ['Jameson whiskey', 'whisky'], ['Pizza salsiccia e friarielli', 'pizza']]) assert.equal(iconFor({ name: n }), k, n);
+  assert.equal(iconFor({ name: 'Wurstel e patatine' }, 'Pizze rosse'), 'pizza');
+  assert.equal(iconFor({ name: 'Patatine fritte' }, 'Contorni', 'cloche', 'pizza'), 'patatine');
   assert.equal(iconFor({ name: 'Luppolo Ribelle', description: 'amaro deciso' }, 'Alla spina'), 'birra');   // la birra è il boccale
   assert.equal(iconFor({ name: 'Tonno, pomodoro e cipolla' }, 'Piadine classiche'), 'piadina');           // la forma, non la farcitura
   assert.equal(iconFor({ name: 'Chicken Crunch', description: 'Pollo fritto' }, 'Burger'), 'burger');
