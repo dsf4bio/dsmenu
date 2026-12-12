@@ -238,6 +238,8 @@ test('colore del locale: testo leggibile sullo sfondo con margine, testo sopra i
 test('illustrazioni: scelta dal nome, dalla sezione o nell\'editor; solo nei modelli illustrati', async () => {
   const { iconFor, foodIcon, FOOD_ICON_KEYS } = await import('../engine/icons-food.js');
   assert.ok(FOOD_ICON_KEYS.length >= 40);
+  assert.equal(iconFor({ name: 'Petto di pollo alla griglia' }, 'Secondi'), 'petto-pollo');
+  assert.equal(iconFor({ name: 'Coscia di pollo fritta' }, 'Secondi'), 'pollo');
   assert.equal(iconFor({ name: 'Dürüm pollo' }), 'kebab');
   assert.equal(iconFor({ name: 'Margherita' }), 'pizza');
   assert.equal(iconFor({ name: 'Plin al sugo d’arrosto', description: 'Ravioli pizzicati a mano' }), 'ravioli');
