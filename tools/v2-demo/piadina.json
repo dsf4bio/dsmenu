@@ -1,30 +1,32 @@
 {
- "slug": "al-testo",
+ "slug": "piadineria",
  "name": "Al Testo",
  "city": "Rimini",
  "lang": "it",
  "info": {
   "kicker": "Piadineria romagnola",
-  "tagline": "Piadina tirata a mano e cotta sul testo di terracotta.",
+  "tagline": "Piadina tirata a mano e cotta sul testo, come la faceva l’azdora.",
   "hours": "Tutti i giorni 11–23",
-  "address": "Via Garibaldi 3",
+  "address": "Viale Vespucci 12",
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
     "kicker": "Romagna piadina bar",
-    "tagline": "Piadina rolled by hand and cooked on a terracotta griddle.",
+    "tagline": "Piadina rolled by hand and cooked on the testo, the way grandma made it.",
     "hours": "Every day 11 am–11 pm"
    },
    "fr": {
     "kicker": "Piadineria de Romagne",
-    "tagline": "Piadina abaissée à la main et cuite sur le testo en terre cuite.",
+    "tagline": "Piadina abaissée à la main et cuite sur le testo, comme le faisait la grand-mère.",
     "hours": "Tous les jours 11h–23h"
    },
    "es": {
-    "kicker": "Piadinería romañola",
-    "tagline": "Piadina estirada a mano y cocida en el testo de barro.",
+    "kicker": "Piadinería de Romaña",
+    "tagline": "Piadina estirada a mano y cocida en el testo, como la hacía la abuela.",
     "hours": "Todos los días 11–23 h"
    }
   }
@@ -32,14 +34,14 @@
  "data": {
   "sections": [
    {
-    "id": "piadine",
-    "title": "Piadine",
-    "subtitle": "Farcite e piegate a metà",
+    "id": "classiche",
+    "title": "Piadine classiche",
+    "subtitle": "L’impasto della casa con strutto o olio, a scelta",
     "items": [
      {
       "id": "p1",
       "name": "Crudo, squacquerone e rucola",
-      "description": "Il grande classico romagnolo",
+      "description": "Prosciutto di Parma 24 mesi",
       "price": 7.5,
       "allergens": [
        "glutine",
@@ -50,23 +52,23 @@
       ],
       "i18n": {
        "en": {
-        "name": "Parma ham, squacquerone and rocket",
-        "description": "The great Romagna classic"
+        "name": "Prosciutto, squacquerone and rocket",
+        "description": "24-month Parma ham"
        },
        "fr": {
         "name": "Jambon cru, squacquerone et roquette",
-        "description": "Le grand classique de Romagne"
+        "description": "Jambon de Parme 24 mois"
        },
        "es": {
         "name": "Jamón, squacquerone y rúcula",
-        "description": "El gran clásico de la Romaña"
+        "description": "Jamón de Parma 24 meses"
        }
       }
      },
      {
       "id": "p2",
       "name": "Salsiccia e cipolla",
-      "description": "Salsiccia alla piastra, cipolla stufata",
+      "description": "Salsiccia mora romagnola alla piastra, cipolla stufata",
       "price": 8,
       "allergens": [
        "glutine"
@@ -74,22 +76,142 @@
       "i18n": {
        "en": {
         "name": "Sausage and onion",
-        "description": "Grilled sausage, stewed onion"
+        "description": "Grilled Mora Romagnola sausage, stewed onion"
        },
        "fr": {
         "name": "Saucisse et oignon",
-        "description": "Saucisse grillée, oignon fondant"
+        "description": "Saucisse Mora Romagnola grillée, oignon fondant"
        },
        "es": {
         "name": "Salchicha y cebolla",
-        "description": "Salchicha a la plancha, cebolla pochada"
+        "description": "Salchicha mora romañola a la plancha, cebolla pochada"
        }
       }
      },
      {
       "id": "p3",
-      "name": "Verdure grigliate",
-      "description": "Zucchine, melanzane, peperoni, stracchino",
+      "name": "Porchetta e patate",
+      "description": "Porchetta al finocchietto, patate al forno",
+      "price": 8.5,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Porchetta and potatoes",
+        "description": "Fennel porchetta, roast potatoes"
+       },
+       "fr": {
+        "name": "Porchetta et pommes de terre",
+        "description": "Porchetta au fenouil, pommes de terre rôties"
+       },
+       "es": {
+        "name": "Porchetta y patatas",
+        "description": "Porchetta al hinojo, patatas al horno"
+       }
+      }
+     },
+     {
+      "id": "p4",
+      "name": "Mortadella e stracciatella",
+      "description": "Con granella di pistacchio",
+      "price": 8.5,
+      "allergens": [
+       "glutine",
+       "latte",
+       "frutta"
+      ],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Mortadella and stracciatella",
+        "description": "With chopped pistachios"
+       },
+       "fr": {
+        "name": "Mortadelle et stracciatella",
+        "description": "Avec pistaches concassées"
+       },
+       "es": {
+        "name": "Mortadela y stracciatella",
+        "description": "Con pistacho picado"
+       }
+      }
+     },
+     {
+      "id": "p5",
+      "name": "Cotto e fontina",
+      "description": "Il classico dei bambini",
+      "price": 6.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Ham and fontina",
+        "description": "The kids’ favourite"
+       },
+       "fr": {
+        "name": "Jambon et fontina",
+        "description": "Le classique des enfants"
+       },
+       "es": {
+        "name": "Jamón cocido y fontina",
+        "description": "El clásico de los niños"
+       }
+      }
+     },
+     {
+      "id": "p6",
+      "name": "Tonno, pomodoro e cipolla",
+      "description": "Tonno sott’olio, cipolla di Tropea",
+      "price": 7.5,
+      "allergens": [
+       "glutine",
+       "pesce"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tuna, tomato and onion",
+        "description": "Tuna in oil, Tropea onion"
+       },
+       "fr": {
+        "name": "Thon, tomate et oignon",
+        "description": "Thon à l’huile, oignon de Tropea"
+       },
+       "es": {
+        "name": "Atún, tomate y cebolla",
+        "description": "Atún en aceite, cebolla de Tropea"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Classic piadine",
+      "subtitle": "Our dough made with lard or olive oil, your choice"
+     },
+     "fr": {
+      "title": "Piadine classiques",
+      "subtitle": "Notre pâte au saindoux ou à l’huile, au choix"
+     },
+     "es": {
+      "title": "Piadinas clásicas",
+      "subtitle": "Nuestra masa con manteca u aceite, a elegir"
+     }
+    }
+   },
+   {
+    "id": "crescioni",
+    "title": "Crescioni",
+    "subtitle": "La piadina chiusa a mezzaluna e cotta sul testo",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Crescione erbe",
+      "description": "Bietole, spinaci, cipollotto e pecorino",
       "price": 7,
       "allergens": [
        "glutine",
@@ -98,45 +220,72 @@
       "diet": "veg",
       "i18n": {
        "en": {
-        "name": "Grilled vegetables",
-        "description": "Courgette, aubergine, peppers, stracchino"
+        "name": "Herb crescione",
+        "description": "Chard, spinach, spring onion and pecorino"
        },
        "fr": {
-        "name": "Légumes grillés",
-        "description": "Courgette, aubergine, poivrons, stracchino"
+        "name": "Crescione aux herbes",
+        "description": "Blettes, épinards, cébette et pecorino"
        },
        "es": {
-        "name": "Verduras a la parrilla",
-        "description": "Calabacín, berenjena, pimientos, stracchino"
+        "name": "Crescione de hierbas",
+        "description": "Acelgas, espinacas, cebolleta y pecorino"
        }
       }
-     }
-    ],
-    "i18n": {
-     "en": {
-      "title": "Piadinas",
-      "subtitle": "Filled and folded in half"
      },
-     "fr": {
-      "title": "Piadine",
-      "subtitle": "Garnies et pliées en deux"
-     },
-     "es": {
-      "title": "Piadinas",
-      "subtitle": "Rellenas y dobladas por la mitad"
-     }
-    }
-   },
-   {
-    "id": "crescioni",
-    "title": "Crescioni",
-    "subtitle": "Chiusi e cotti sul testo",
-    "items": [
      {
-      "id": "c1",
-      "name": "Erbe di campo",
-      "description": "Bietole, spinaci, pecorino",
+      "id": "c2",
+      "name": "Pomodoro e mozzarella",
+      "description": "Con origano e olio a crudo",
       "price": 7,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Tomato and mozzarella",
+        "description": "With oregano and raw olive oil"
+       },
+       "fr": {
+        "name": "Tomate et mozzarella",
+        "description": "À l’origan et huile crue"
+       },
+       "es": {
+        "name": "Tomate y mozzarella",
+        "description": "Con orégano y aceite en crudo"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Patate e salsiccia",
+      "description": "Patate schiacciate e salsiccia sbriciolata",
+      "price": 8,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Potato and sausage",
+        "description": "Crushed potatoes and crumbled sausage"
+       },
+       "fr": {
+        "name": "Pommes de terre et saucisse",
+        "description": "Pommes de terre écrasées et saucisse émiettée"
+       },
+       "es": {
+        "name": "Patata y salchicha",
+        "description": "Patata machacada y salchicha desmenuzada"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Zucca e taleggio",
+      "description": "Zucca al forno, taleggio, salvia",
+      "price": 8,
       "allergens": [
        "glutine",
        "latte"
@@ -147,64 +296,16 @@
       ],
       "i18n": {
        "en": {
-        "name": "Wild greens",
-        "description": "Chard, spinach, pecorino"
+        "name": "Pumpkin and taleggio",
+        "description": "Roast pumpkin, taleggio, sage"
        },
        "fr": {
-        "name": "Herbes des champs",
-        "description": "Blettes, épinards, pecorino"
+        "name": "Courge et taleggio",
+        "description": "Courge rôtie, taleggio, sauge"
        },
        "es": {
-        "name": "Hierbas del campo",
-        "description": "Acelgas, espinacas, pecorino"
-       }
-      }
-     },
-     {
-      "id": "c2",
-      "name": "Pomodoro e mozzarella",
-      "description": "Origano",
-      "price": 6.5,
-      "allergens": [
-       "glutine",
-       "latte"
-      ],
-      "diet": "veg",
-      "i18n": {
-       "en": {
-        "name": "Tomato and mozzarella",
-        "description": "Oregano"
-       },
-       "fr": {
-        "name": "Tomate et mozzarella",
-        "description": "Origan"
-       },
-       "es": {
-        "name": "Tomate y mozzarella",
-        "description": "Orégano"
-       }
-      }
-     },
-     {
-      "id": "c3",
-      "name": "Patate e salsiccia",
-      "description": "Rosmarino",
-      "price": 7.5,
-      "allergens": [
-       "glutine"
-      ],
-      "i18n": {
-       "en": {
-        "name": "Potato and sausage",
-        "description": "Rosemary"
-       },
-       "fr": {
-        "name": "Pommes de terre et saucisse",
-        "description": "Romarin"
-       },
-       "es": {
-        "name": "Patata y salchicha",
-        "description": "Romero"
+        "name": "Calabaza y taleggio",
+        "description": "Calabaza al horno, taleggio, salvia"
        }
       }
      }
@@ -212,15 +313,223 @@
     "i18n": {
      "en": {
       "title": "Crescioni",
-      "subtitle": "Sealed and cooked on the griddle"
+      "subtitle": "Piadina folded into a half-moon and cooked on the testo"
      },
      "fr": {
       "title": "Crescioni",
-      "subtitle": "Fermés et cuits sur le testo"
+      "subtitle": "La piadina fermée en demi-lune et cuite sur le testo"
      },
      "es": {
       "title": "Crescioni",
-      "subtitle": "Cerrados y cocidos en el testo"
+      "subtitle": "La piadina cerrada en media luna y cocida en el testo"
+     }
+    }
+   },
+   {
+    "id": "rotoli",
+    "title": "Rotoli e wrap",
+    "subtitle": "Arrotolati e tagliati a metà, da passeggio",
+    "items": [
+     {
+      "id": "r1",
+      "name": "Rotolo di pollo",
+      "description": "Pollo alla piastra, insalata, salsa yogurt",
+      "price": 8,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chicken roll",
+        "description": "Grilled chicken, lettuce, yogurt sauce"
+       },
+       "fr": {
+        "name": "Rouleau au poulet",
+        "description": "Poulet grillé, salade, sauce yaourt"
+       },
+       "es": {
+        "name": "Rollo de pollo",
+        "description": "Pollo a la plancha, lechuga, salsa de yogur"
+       }
+      }
+     },
+     {
+      "id": "r2",
+      "name": "Wrap vegano",
+      "description": "Hummus, verdure grigliate, rucola",
+      "price": 7.5,
+      "allergens": [
+       "glutine",
+       "sesamo"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Vegan wrap",
+        "description": "Hummus, grilled vegetables, rocket"
+       },
+       "fr": {
+        "name": "Wrap végan",
+        "description": "Houmous, légumes grillés, roquette"
+       },
+       "es": {
+        "name": "Wrap vegano",
+        "description": "Hummus, verduras a la parrilla, rúcula"
+       }
+      }
+     },
+     {
+      "id": "r3",
+      "name": "Rotolo romagnolo",
+      "description": "Salame, squacquerone, fichi caramellati",
+      "price": 8.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Romagna roll",
+        "description": "Salami, squacquerone, caramelised figs"
+       },
+       "fr": {
+        "name": "Rouleau de Romagne",
+        "description": "Salami, squacquerone, figues caramélisées"
+       },
+       "es": {
+        "name": "Rollo romañolo",
+        "description": "Salami, squacquerone, higos caramelizados"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Rolls and wraps",
+      "subtitle": "Rolled and cut in half, to eat on the go"
+     },
+     "fr": {
+      "title": "Rouleaux et wraps",
+      "subtitle": "Roulés et coupés en deux, à emporter"
+     },
+     "es": {
+      "title": "Rollos y wraps",
+      "subtitle": "Enrollados y cortados por la mitad, para llevar"
+     }
+    }
+   },
+   {
+    "id": "fritti",
+    "title": "Fritti e contorni",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "f1",
+      "name": "Patatine fritte",
+      "description": "Con sale alle erbe",
+      "price": 3.5,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Fries",
+        "description": "With herb salt"
+       },
+       "fr": {
+        "name": "Frites",
+        "description": "Au sel aux herbes"
+       },
+       "es": {
+        "name": "Patatas fritas",
+        "description": "Con sal de hierbas"
+       }
+      }
+     },
+     {
+      "id": "f2",
+      "name": "Olive all’ascolana",
+      "description": "Sei pezzi",
+      "price": 5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Olive all’ascolana",
+        "description": "Six pieces"
+       },
+       "fr": {
+        "name": "Olives à l’ascolana",
+        "description": "Six pièces"
+       },
+       "es": {
+        "name": "Aceitunas a la ascolana",
+        "description": "Seis piezas"
+       }
+      }
+     },
+     {
+      "id": "f3",
+      "name": "Insalata di stagione",
+      "description": "Misticanza, finocchi, arance",
+      "price": 5.5,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Seasonal salad",
+        "description": "Mixed leaves, fennel, oranges"
+       },
+       "fr": {
+        "name": "Salade de saison",
+        "description": "Mesclun, fenouil, oranges"
+       },
+       "es": {
+        "name": "Ensalada de temporada",
+        "description": "Mezclum, hinojo, naranjas"
+       }
+      }
+     },
+     {
+      "id": "f4",
+      "name": "Cassoni fritti",
+      "description": "Mini crescioni fritti, tre gusti",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Fried cassoni",
+        "description": "Mini fried crescioni, three fillings"
+       },
+       "fr": {
+        "name": "Cassoni frits",
+        "description": "Mini crescioni frits, trois garnitures"
+       },
+       "es": {
+        "name": "Cassoni fritos",
+        "description": "Mini crescioni fritos, tres rellenos"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Fried and sides",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Fritures et accompagnements",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Fritos y guarniciones",
+      "subtitle": ""
      }
     }
    },
@@ -232,57 +541,80 @@
      {
       "id": "d1",
       "name": "Piadina alla Nutella",
-      "description": "",
+      "description": "Con granella di nocciole",
       "price": 5,
       "allergens": [
        "glutine",
        "latte",
-       "frutta",
-       "soia"
+       "frutta"
       ],
-      "diet": "veg",
       "i18n": {
        "en": {
         "name": "Nutella piadina",
-        "description": ""
+        "description": "With chopped hazelnuts"
        },
        "fr": {
         "name": "Piadina au Nutella",
-        "description": ""
+        "description": "Aux noisettes concassées"
        },
        "es": {
         "name": "Piadina de Nutella",
-        "description": ""
+        "description": "Con avellana picada"
        }
       }
      },
      {
       "id": "d2",
-      "name": "Sangiovese",
-      "description": "Calice",
-      "price": 4.5,
+      "name": "Zuppa inglese",
+      "description": "Crema, cioccolato, alchermes",
+      "price": 5,
       "allergens": [
-       "solfiti"
+       "glutine",
+       "uova",
+       "latte"
       ],
       "i18n": {
        "en": {
-        "name": "Sangiovese",
-        "description": "Glass"
+        "name": "Zuppa inglese",
+        "description": "Custard, chocolate, alchermes"
        },
        "fr": {
-        "name": "Sangiovese",
-        "description": "Verre"
+        "name": "Zuppa inglese",
+        "description": "Crème, chocolat, alkermès"
        },
        "es": {
-        "name": "Sangiovese",
-        "description": "Copa"
+        "name": "Zuppa inglese",
+        "description": "Crema, chocolate, alquermes"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Gelato artigianale",
+      "description": "Due gusti a scelta",
+      "price": 4,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Artisan gelato",
+        "description": "Two flavours of your choice"
+       },
+       "fr": {
+        "name": "Glace artisanale",
+        "description": "Deux parfums au choix"
+       },
+       "es": {
+        "name": "Helado artesanal",
+        "description": "Dos sabores a elegir"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Sweet",
+      "title": "Desserts",
       "subtitle": ""
      },
      "fr": {
@@ -290,12 +622,157 @@
       "subtitle": ""
      },
      "es": {
-      "title": "Dulces",
+      "title": "Postres",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "bere",
+    "title": "Da bere",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "b1",
+      "name": "Sangiovese di Romagna",
+      "description": "Calice",
+      "price": 5,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sangiovese di Romagna",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Sangiovese de Romagne",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Sangiovese de Romaña",
+        "description": "Copa"
+       }
+      }
+     },
+     {
+      "id": "b2",
+      "name": "Albana secca",
+      "description": "Calice",
+      "price": 5,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Dry Albana",
+        "description": "Glass"
+       },
+       "fr": {
+        "name": "Albana sec",
+        "description": "Verre"
+       },
+       "es": {
+        "name": "Albana seco",
+        "description": "Copa"
+       }
+      }
+     },
+     {
+      "id": "b3",
+      "name": "Birra alla spina",
+      "description": "Bionda, 0,4 l",
+      "price": 5,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Draught beer",
+        "description": "Lager, 0.4 l"
+       },
+       "fr": {
+        "name": "Bière pression",
+        "description": "Blonde, 0,4 l"
+       },
+       "es": {
+        "name": "Cerveza de barril",
+        "description": "Rubia, 0,4 l"
+       }
+      }
+     },
+     {
+      "id": "b4",
+      "name": "Bibite",
+      "description": "In lattina",
+      "price": 3,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Soft drinks",
+        "description": "Can"
+       },
+       "fr": {
+        "name": "Boissons fraîches",
+        "description": "Canette"
+       },
+       "es": {
+        "name": "Refrescos",
+        "description": "Lata"
+       }
+      }
+     },
+     {
+      "id": "b5",
+      "name": "Acqua",
+      "description": "Naturale o frizzante, 0,5 l",
+      "price": 1.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Water",
+        "description": "Still or sparkling, 0.5 l"
+       },
+       "fr": {
+        "name": "Eau",
+        "description": "Plate ou gazeuse, 0,5 l"
+       },
+       "es": {
+        "name": "Agua",
+        "description": "Sin o con gas, 0,5 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Drinks",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Boissons",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Bebidas",
       "subtitle": ""
      }
     }
    }
   ],
-  "extras": {}
+  "extras": {
+   "note": "Piadina anche **senza strutto** o **integrale**, chiedi pure.",
+   "i18n": {
+    "en": {
+     "note": "Piadina also **without lard** or **wholemeal**, just ask."
+    },
+    "fr": {
+     "note": "Piadina aussi **sans saindoux** ou **complète**, demandez."
+    },
+    "es": {
+     "note": "Piadina también **sin manteca** o **integral**, pregunta."
+    }
+   }
+  }
  }
 }

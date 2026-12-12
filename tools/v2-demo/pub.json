@@ -1,136 +1,316 @@
 {
- "slug": "hop-house",
+ "slug": "birreria",
  "name": "Hop House",
  "city": "Bergamo",
  "lang": "it",
  "info": {
-  "kicker": "Pub e birre artigianali",
-  "tagline": "12 spine che ruotano ogni settimana, cucina fino a tardi.",
-  "hours": "Tutti i giorni 18–2",
-  "address": "Via Borgo Palazzo 40",
+  "kicker": "Birre artigianali alla spina",
+  "tagline": "Dodici spine che ruotano ogni settimana, cucina fino a tardi.",
+  "hours": "Mar–Dom 18–2",
+  "address": "Via Borgo Palazzo 23",
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
-    "kicker": "Pub and craft beer",
-    "tagline": "12 taps that change every week, kitchen open late.",
-    "hours": "Every day 6 pm–2 am"
+    "kicker": "Craft beer on tap",
+    "tagline": "Twelve taps rotating every week, kitchen open late.",
+    "hours": "Tue–Sun 6 pm–2 am"
    },
    "fr": {
-    "kicker": "Pub et bières artisanales",
-    "tagline": "12 tireuses qui changent chaque semaine, cuisine ouverte tard.",
-    "hours": "Tous les jours 18h–2h"
+    "kicker": "Bières artisanales à la pression",
+    "tagline": "Douze tireuses qui changent chaque semaine, cuisine jusque tard.",
+    "hours": "Mar–Dim 18h–2h"
    },
    "es": {
-    "kicker": "Pub y cervezas artesanas",
-    "tagline": "12 grifos que cambian cada semana, cocina hasta tarde.",
-    "hours": "Todos los días 18–2 h"
+    "kicker": "Cervezas artesanales de barril",
+    "tagline": "Doce grifos que cambian cada semana, cocina hasta tarde.",
+    "hours": "Mar–Dom 18–2 h"
    }
   }
  },
  "data": {
   "sections": [
    {
-    "id": "spina",
+    "id": "spine",
     "title": "Alla spina",
-    "subtitle": "Media 0,4 l",
+    "subtitle": "Piccola 0,2 l · media 0,4 l: il prezzo è per la media",
     "items": [
      {
       "id": "t1",
-      "name": "Golden Hop",
-      "description": "Blonde ale, 4,8%",
-      "price": 6,
+      "name": "Pils della casa",
+      "description": "Secca, erbacea, beverina",
+      "price": 5,
       "allergens": [
        "glutine"
+      ],
+      "labels": [
+       "Pils",
+       "4,8%"
       ],
       "flags": [
        "consigliato"
       ],
       "i18n": {
        "en": {
-        "name": "Golden Hop",
-        "description": "Blonde ale, 4.8%"
+        "name": "House pils",
+        "description": "Dry, grassy, easy-drinking"
        },
        "fr": {
-        "name": "Golden Hop",
-        "description": "Blonde ale, 4,8 %"
+        "name": "Pils maison",
+        "description": "Sèche, herbacée, désaltérante"
        },
        "es": {
-        "name": "Golden Hop",
-        "description": "Blonde ale, 4,8 %"
+        "name": "Pils de la casa",
+        "description": "Seca, herbácea, fácil de beber"
        }
       }
      },
      {
       "id": "t2",
-      "name": "Hazy Days",
-      "description": "New England IPA, 6,5%",
-      "price": 7,
+      "name": "Helles",
+      "description": "Maltata e morbida, alla bavarese",
+      "price": 5,
       "allergens": [
        "glutine"
+      ],
+      "labels": [
+       "Helles",
+       "5,0%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Helles",
+        "description": "Malty and soft, Bavarian style"
+       },
+       "fr": {
+        "name": "Helles",
+        "description": "Maltée et douce, à la bavaroise"
+       },
+       "es": {
+        "name": "Helles",
+        "description": "Maltosa y suave, al estilo bávaro"
+       }
+      }
+     },
+     {
+      "id": "t3",
+      "name": "Weizen",
+      "description": "Frumento, banana e chiodi di garofano",
+      "price": 5.5,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Weizen",
+       "5,2%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Weizen",
+        "description": "Wheat, banana and clove"
+       },
+       "fr": {
+        "name": "Weizen",
+        "description": "Froment, banane et clou de girofle"
+       },
+       "es": {
+        "name": "Weizen",
+        "description": "Trigo, plátano y clavo"
+       }
+      }
+     },
+     {
+      "id": "t4",
+      "name": "Luppolo Ribelle",
+      "description": "Agrumi e resina, amaro deciso",
+      "price": 6.5,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "IPA",
+       "6,5%"
       ],
       "flags": [
        "novita"
       ],
       "i18n": {
        "en": {
-        "name": "Hazy Days",
-        "description": "New England IPA, 6.5%"
+        "name": "Rebel Hop",
+        "description": "Citrus and resin, bold bitterness"
        },
        "fr": {
-        "name": "Hazy Days",
-        "description": "New England IPA, 6,5 %"
+        "name": "Houblon Rebelle",
+        "description": "Agrumes et résine, amertume franche"
        },
        "es": {
-        "name": "Hazy Days",
-        "description": "New England IPA, 6,5 %"
+        "name": "Lúpulo Rebelde",
+        "description": "Cítricos y resina, amargor marcado"
        }
       }
      },
      {
-      "id": "t3",
-      "name": "Red Fox",
-      "description": "Irish red ale, 5,2%",
-      "price": 6,
+      "id": "t5",
+      "name": "Nebbia",
+      "description": "Torbida, mango e pesca, poco amara",
+      "price": 7,
       "allergens": [
        "glutine"
       ],
+      "labels": [
+       "NEIPA",
+       "6,8%"
+      ],
       "i18n": {
        "en": {
-        "name": "Red Fox",
-        "description": "Irish red ale, 5.2%"
+        "name": "Haze",
+        "description": "Hazy, mango and peach, low bitterness"
        },
        "fr": {
-        "name": "Red Fox",
-        "description": "Irish red ale, 5,2 %"
+        "name": "Brume",
+        "description": "Trouble, mangue et pêche, peu amère"
        },
        "es": {
-        "name": "Red Fox",
-        "description": "Irish red ale, 5,2 %"
+        "name": "Niebla",
+        "description": "Turbia, mango y melocotón, poco amarga"
        }
       }
      },
      {
-      "id": "t4",
-      "name": "Black Velvet",
-      "description": "Stout, 6%",
+      "id": "t6",
+      "name": "Rossa d’Abbazia",
+      "description": "Caramello, frutta secca, finale caldo",
+      "price": 7,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Dubbel",
+       "7,2%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Abbey Red",
+        "description": "Caramel, dried fruit, warm finish"
+       },
+       "fr": {
+        "name": "Rousse d’Abbaye",
+        "description": "Caramel, fruits secs, finale chaleureuse"
+       },
+       "es": {
+        "name": "Roja de Abadía",
+        "description": "Caramelo, frutos secos, final cálido"
+       }
+      }
+     },
+     {
+      "id": "t7",
+      "name": "Notte Nera",
+      "description": "Caffè, cacao, cremosa",
       "price": 6.5,
       "allergens": [
        "glutine"
       ],
+      "labels": [
+       "Stout",
+       "5,8%"
+      ],
       "i18n": {
        "en": {
-        "name": "Black Velvet",
-        "description": "Stout, 6%"
+        "name": "Black Night",
+        "description": "Coffee, cocoa, creamy"
        },
        "fr": {
-        "name": "Black Velvet",
-        "description": "Stout, 6 %"
+        "name": "Nuit Noire",
+        "description": "Café, cacao, crémeuse"
        },
        "es": {
-        "name": "Black Velvet",
-        "description": "Stout, 6 %"
+        "name": "Noche Negra",
+        "description": "Café, cacao, cremosa"
+       }
+      }
+     },
+     {
+      "id": "t8",
+      "name": "Sour ai lamponi",
+      "description": "Acidula e fruttata",
+      "price": 7,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Sour",
+       "4,5%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Raspberry sour",
+        "description": "Tart and fruity"
+       },
+       "fr": {
+        "name": "Sour à la framboise",
+        "description": "Acidulée et fruitée"
+       },
+       "es": {
+        "name": "Sour de frambuesa",
+        "description": "Ácida y afrutada"
+       }
+      }
+     },
+     {
+      "id": "t9",
+      "name": "Tripel",
+      "description": "Bionda forte belga, speziata",
+      "price": 7.5,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Tripel",
+       "8,5%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tripel",
+        "description": "Strong Belgian blonde, spicy"
+       },
+       "fr": {
+        "name": "Tripel",
+        "description": "Blonde forte belge, épicée"
+       },
+       "es": {
+        "name": "Tripel",
+        "description": "Rubia fuerte belga, especiada"
+       }
+      }
+     },
+     {
+      "id": "t10",
+      "name": "Spina ospite",
+      "description": "Un birrificio amico ogni settimana",
+      "price": 7,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Ospite",
+       "—"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Guest tap",
+        "description": "A friendly brewery every week"
+       },
+       "fr": {
+        "name": "Tireuse invitée",
+        "description": "Une brasserie amie chaque semaine"
+       },
+       "es": {
+        "name": "Grifo invitado",
+        "description": "Una cervecera amiga cada semana"
        }
       }
      }
@@ -138,66 +318,310 @@
     "i18n": {
      "en": {
       "title": "On tap",
-      "subtitle": "Pint 0.4 l"
+      "subtitle": "Small 0.2 l · medium 0.4 l: price is for the medium"
      },
      "fr": {
-      "title": "Pression",
-      "subtitle": "Pinte 0,4 l"
+      "title": "À la pression",
+      "subtitle": "Petite 0,2 l · moyenne 0,4 l : prix pour la moyenne"
      },
      "es": {
       "title": "De barril",
-      "subtitle": "Pinta 0,4 l"
+      "subtitle": "Pequeña 0,2 l · mediana 0,4 l: precio de la mediana"
      }
     }
    },
    {
-    "id": "cucina",
-    "title": "Cucina",
-    "subtitle": "Fino all’una",
+    "id": "degustazione",
+    "title": "Degustazioni",
+    "subtitle": "Per scoprire le spine",
     "items": [
      {
-      "id": "c1",
-      "name": "Hop Burger",
-      "description": "Manzo, cheddar, cipolla alla birra, bacon",
-      "price": 13,
+      "id": "x1",
+      "name": "Assaggio da quattro",
+      "description": "Quattro bicchierini da 0,15 l a scelta",
+      "price": 10,
       "allergens": [
-       "glutine",
-       "latte",
-       "senape",
-       "sesamo"
+       "glutine"
       ],
       "flags": [
        "consigliato"
       ],
       "i18n": {
        "en": {
-        "name": "Hop Burger",
-        "description": "Beef, cheddar, beer onions, bacon"
+        "name": "Flight of four",
+        "description": "Four 0.15 l glasses of your choice"
        },
        "fr": {
-        "name": "Hop Burger",
-        "description": "Bœuf, cheddar, oignons à la bière, bacon"
+        "name": "Planche de quatre",
+        "description": "Quatre verres de 0,15 l au choix"
        },
        "es": {
-        "name": "Hop Burger",
-        "description": "Ternera, cheddar, cebolla a la cerveza, bacon"
+        "name": "Tabla de cuatro",
+        "description": "Cuatro vasitos de 0,15 l a elegir"
+       }
+      }
+     },
+     {
+      "id": "x2",
+      "name": "Giro completo",
+      "description": "Tutte le spine in bicchierini da 0,1 l",
+      "price": 18,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Full round",
+        "description": "Every tap in 0.1 l glasses"
+       },
+       "fr": {
+        "name": "Tour complet",
+        "description": "Toutes les tireuses en verres de 0,1 l"
+       },
+       "es": {
+        "name": "Ronda completa",
+        "description": "Todos los grifos en vasitos de 0,1 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Tasting flights",
+      "subtitle": "To explore the taps"
+     },
+     "fr": {
+      "title": "Dégustations",
+      "subtitle": "Pour découvrir les tireuses"
+     },
+     "es": {
+      "title": "Degustaciones",
+      "subtitle": "Para descubrir los grifos"
+     }
+    }
+   },
+   {
+    "id": "bottiglie",
+    "title": "In bottiglia",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "y1",
+      "name": "Saison di campagna",
+      "description": "Secca, pepata, 0,75 l",
+      "price": 16,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Saison",
+       "6,2%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Farmhouse saison",
+        "description": "Dry, peppery, 0.75 l"
+       },
+       "fr": {
+        "name": "Saison de ferme",
+        "description": "Sèche, poivrée, 0,75 l"
+       },
+       "es": {
+        "name": "Saison de granja",
+        "description": "Seca, especiada, 0,75 l"
+       }
+      }
+     },
+     {
+      "id": "y2",
+      "name": "Barley wine",
+      "description": "Invecchiata in botte, 0,33 l",
+      "price": 12,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "Barley wine",
+       "11%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Barley wine",
+        "description": "Barrel-aged, 0.33 l"
+       },
+       "fr": {
+        "name": "Barley wine",
+        "description": "Vieillie en fût, 0,33 l"
+       },
+       "es": {
+        "name": "Barley wine",
+        "description": "Envejecida en barrica, 0,33 l"
+       }
+      }
+     },
+     {
+      "id": "y3",
+      "name": "Analcolica",
+      "description": "Lager, 0,33 l",
+      "price": 4.5,
+      "allergens": [
+       "glutine"
+      ],
+      "labels": [
+       "0,0%"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Alcohol-free beer",
+        "description": "Lager, 0.33 l"
+       },
+       "fr": {
+        "name": "Bière sans alcool",
+        "description": "Lager, 0,33 l"
+       },
+       "es": {
+        "name": "Cerveza sin alcohol",
+        "description": "Lager, 0,33 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Bottles",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "En bouteille",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "En botella",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "cucina",
+    "title": "Dalla cucina",
+    "subtitle": "Fino all’una",
+    "items": [
+     {
+      "id": "c1",
+      "name": "Tagliere del birraio",
+      "description": "Salumi, formaggi, mostarde e pane alla birra",
+      "price": 16,
+      "allergens": [
+       "glutine",
+       "latte",
+       "senape",
+       "solfiti"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Brewer’s board",
+        "description": "Cured meats, cheeses, mustards and beer bread"
+       },
+       "fr": {
+        "name": "Planche du brasseur",
+        "description": "Charcuterie, fromages, moutardes et pain à la bière"
+       },
+       "es": {
+        "name": "Tabla del cervecero",
+        "description": "Embutidos, quesos, mostazas y pan de cerveza"
        }
       }
      },
      {
       "id": "c2",
-      "name": "Fish & chips",
-      "description": "Merluzzo in pastella alla birra, salsa tartara",
+      "name": "Stinco alla birra",
+      "description": "Con patate al forno e crauti",
+      "price": 18,
+      "allergens": [
+       "glutine",
+       "sedano"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Beer-braised pork shank",
+        "description": "With roast potatoes and sauerkraut"
+       },
+       "fr": {
+        "name": "Jarret à la bière",
+        "description": "Avec pommes de terre rôties et choucroute"
+       },
+       "es": {
+        "name": "Codillo a la cerveza",
+        "description": "Con patatas al horno y chucrut"
+       }
+      }
+     },
+     {
+      "id": "c3",
+      "name": "Burger del pub",
+      "description": "Manzo, cheddar alla birra, cipolla caramellata",
       "price": 14,
       "allergens": [
-       "pesce",
        "glutine",
+       "latte",
+       "sesamo",
+       "senape"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pub burger",
+        "description": "Beef, beer cheddar, caramelised onion"
+       },
+       "fr": {
+        "name": "Burger du pub",
+        "description": "Bœuf, cheddar à la bière, oignon caramélisé"
+       },
+       "es": {
+        "name": "Hamburguesa del pub",
+        "description": "Ternera, cheddar a la cerveza, cebolla caramelizada"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Bratwurst e crauti",
+      "description": "Due salsicce, senape dolce",
+      "price": 12,
+      "allergens": [
+       "senape"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Bratwurst and sauerkraut",
+        "description": "Two sausages, sweet mustard"
+       },
+       "fr": {
+        "name": "Bratwurst et choucroute",
+        "description": "Deux saucisses, moutarde douce"
+       },
+       "es": {
+        "name": "Bratwurst y chucrut",
+        "description": "Dos salchichas, mostaza dulce"
+       }
+      }
+     },
+     {
+      "id": "c5",
+      "name": "Fish & chips",
+      "description": "Merluzzo in pastella alla birra, salsa tartara",
+      "price": 15,
+      "allergens": [
+       "glutine",
+       "pesce",
        "uova"
       ],
       "i18n": {
        "en": {
         "name": "Fish & chips",
-        "description": "Beer-battered cod, tartare sauce"
+        "description": "Cod in beer batter, tartare sauce"
        },
        "fr": {
         "name": "Fish & chips",
@@ -210,148 +634,175 @@
       }
      },
      {
-      "id": "c3",
-      "name": "Alette piccanti",
-      "description": "Otto pezzi, salsa blue cheese",
-      "price": 9,
+      "id": "c6",
+      "name": "Pretzel caldo",
+      "description": "Con salsa al formaggio",
+      "price": 5,
       "allergens": [
-       "latte",
-       "sedano"
+       "glutine",
+       "latte"
       ],
-      "spicy": true,
+      "diet": "veg",
       "i18n": {
        "en": {
-        "name": "Hot wings",
-        "description": "Eight pieces, blue cheese dip"
+        "name": "Warm pretzel",
+        "description": "With cheese sauce"
        },
        "fr": {
-        "name": "Ailes épicées",
-        "description": "Huit pièces, sauce bleu"
+        "name": "Bretzel chaud",
+        "description": "Avec sauce au fromage"
        },
        "es": {
-        "name": "Alitas picantes",
-        "description": "Ocho piezas, salsa de queso azul"
+        "name": "Pretzel caliente",
+        "description": "Con salsa de queso"
        }
       }
      },
      {
-      "id": "c4",
-      "name": "Nachos",
-      "description": "Formaggio fuso, jalapeño, guacamole",
-      "price": 8,
-      "allergens": [
-       "latte"
-      ],
-      "diet": "veg",
-      "spicy": true,
+      "id": "c7",
+      "name": "Patatine rustiche",
+      "description": "Con salse a scelta",
+      "price": 5,
+      "allergens": [],
+      "diet": "vegan",
       "i18n": {
        "en": {
-        "name": "Nachos",
-        "description": "Melted cheese, jalapeño, guacamole"
+        "name": "Rustic fries",
+        "description": "With sauces of your choice"
        },
        "fr": {
-        "name": "Nachos",
-        "description": "Fromage fondu, jalapeño, guacamole"
+        "name": "Frites rustiques",
+        "description": "Avec sauces au choix"
        },
        "es": {
-        "name": "Nachos",
-        "description": "Queso fundido, jalapeño, guacamole"
+        "name": "Patatas rústicas",
+        "description": "Con salsas a elegir"
+       }
+      }
+     },
+     {
+      "id": "c8",
+      "name": "Anelli di cipolla",
+      "description": "In pastella alla birra",
+      "price": 5.5,
+      "allergens": [
+       "glutine"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Onion rings",
+        "description": "In beer batter"
+       },
+       "fr": {
+        "name": "Rondelles d’oignon",
+        "description": "En pâte à la bière"
+       },
+       "es": {
+        "name": "Aros de cebolla",
+        "description": "Rebozados en cerveza"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Kitchen",
+      "title": "From the kitchen",
       "subtitle": "Until 1 am"
      },
      "fr": {
-      "title": "Cuisine",
+      "title": "De la cuisine",
       "subtitle": "Jusqu’à 1h"
      },
      "es": {
-      "title": "Cocina",
-      "subtitle": "Hasta la una"
+      "title": "De la cocina",
+      "subtitle": "Hasta la 1 h"
      }
     }
    },
    {
-    "id": "altro",
-    "title": "Altro da bere",
+    "id": "dolci",
+    "title": "Dolci",
     "subtitle": "",
     "items": [
      {
       "id": "d1",
-      "name": "Whisky torbato",
-      "description": "4 cl",
-      "price": 8,
-      "allergens": [],
+      "name": "Tortino alla stout",
+      "description": "Cioccolato e birra scura, cuore morbido",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
       "i18n": {
        "en": {
-        "name": "Peated whisky",
-        "description": "4 cl"
+        "name": "Stout chocolate cake",
+        "description": "Chocolate and dark beer, soft centre"
        },
        "fr": {
-        "name": "Whisky tourbé",
-        "description": "4 cl"
+        "name": "Moelleux à la stout",
+        "description": "Chocolat et bière brune, cœur fondant"
        },
        "es": {
-        "name": "Whisky turbado",
-        "description": "4 cl"
+        "name": "Bizcocho a la stout",
+        "description": "Chocolate y cerveza negra, corazón tierno"
        }
       }
      },
      {
       "id": "d2",
-      "name": "Sidro",
-      "description": "Bottiglia 0,33 l",
-      "price": 5,
+      "name": "Strudel di mele",
+      "description": "Con panna montata",
+      "price": 5.5,
       "allergens": [
-       "solfiti"
+       "glutine",
+       "latte",
+       "frutta"
       ],
       "i18n": {
        "en": {
-        "name": "Cider",
-        "description": "Bottle 0.33 l"
+        "name": "Apple strudel",
+        "description": "With whipped cream"
        },
        "fr": {
-        "name": "Cidre",
-        "description": "Bouteille 0,33 l"
+        "name": "Strudel aux pommes",
+        "description": "Avec chantilly"
        },
        "es": {
-        "name": "Sidra",
-        "description": "Botella 0,33 l"
+        "name": "Strudel de manzana",
+        "description": "Con nata montada"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Other drinks",
+      "title": "Desserts",
       "subtitle": ""
      },
      "fr": {
-      "title": "Autres boissons",
+      "title": "Desserts",
       "subtitle": ""
      },
      "es": {
-      "title": "Otras bebidas",
+      "title": "Postres",
       "subtitle": ""
      }
     }
    }
   ],
   "extras": {
-   "note": "Tutte le birre contengono **glutine**. Chiedi la lista delle spine della settimana.",
+   "note": "Le spine cambiano spesso: chiedi al bancone cosa è appena arrivato.",
    "i18n": {
     "en": {
-     "note": "All beers contain **gluten**. Ask for this week’s tap list."
+     "note": "Taps change often: ask at the bar what just arrived."
     },
     "fr": {
-     "note": "Toutes les bières contiennent du **gluten**. Demandez la liste des pressions de la semaine."
+     "note": "Les tireuses changent souvent : demandez au comptoir les nouveautés."
     },
     "es": {
-     "note": "Todas las cervezas contienen **gluten**. Pide la lista de grifos de la semana."
+     "note": "Los grifos cambian a menudo: pregunta en la barra qué acaba de llegar."
     }
    }
   }

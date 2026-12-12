@@ -8,6 +8,8 @@ import fs from 'node:fs';
 
 // i 21 modelli storici rifatti (testi in tools/v2-catalog-storici.json)
 const STORICI = JSON.parse(fs.readFileSync(new URL('./v2-catalog-storici.json', import.meta.url), 'utf8'));
+// i modelli illustrati (mdc-105 rifatto, mdc-107 … mdc-115)
+const ILLUSTRATI = JSON.parse(fs.readFileSync(new URL('./v2-catalog-illustrati.json', import.meta.url), 'utf8'));
 
 export const CATALOG = {
   'mdc-101': {
@@ -29,12 +31,12 @@ export const CATALOG = {
     uses: ['subtitle', 'spicy', 'new', 'note'],
     short: { it: 'pizzeria, forno a legna, menu in 4 lingue', en: 'pizzeria, wood-fired oven, menu in 4 languages', es: 'pizzería, horno de leña, menú en 4 idiomas', pt: 'pizzaria, forno a lenha, menu em 4 línguas', de: 'Pizzeria, Holzofen, Karte in 4 Sprachen', fr: 'pizzeria, four à bois, menu en 4 langues' },
     desc: {
-      it: 'Pizzeria napoletana: in testata la bocca del forno a legna nel muro di mattoni, con il nome dentro il fuoco; sotto, rosso pomodoro e bianco farina.',
-      en: 'Neapolitan pizzeria: the header is the mouth of a wood-fired oven in a brick wall, with the name inside the fire; below, tomato red and flour white.',
-      es: 'Pizzería napolitana: en la cabecera, la boca del horno de leña en un muro de ladrillo, con el nombre dentro del fuego; debajo, rojo tomate y blanco harina.',
-      pt: 'Pizzaria napolitana: no cabeçalho, a boca do forno a lenha numa parede de tijolo, com o nome dentro do fogo; em baixo, vermelho tomate e branco farinha.',
-      de: 'Neapolitanische Pizzeria: im Kopf die Öffnung des Holzofens in einer Ziegelwand, der Name im Feuer; darunter Tomatenrot und Mehlweiß.',
-      fr: 'Pizzeria napolitaine : en en-tête, la bouche du four à bois dans un mur de briques, le nom dans le feu ; en dessous, rouge tomate et blanc farine.',
+      it: 'Pizzeria napoletana: carta infarinata, il nome a cartellone nero e rosso e una margherita vista dall’alto che spunta dall’angolo; sotto, rosso pomodoro e bianco farina.',
+      en: 'Neapolitan pizzeria: floured paper, a black and red poster-style name and a margherita seen from above peeking out of the corner; below, tomato red and flour white.',
+      es: 'Pizzería napolitana: papel enharinado, el nombre como un cartel en negro y rojo y una margarita vista desde arriba que asoma por la esquina; debajo, rojo tomate y blanco harina.',
+      pt: 'Pizzaria napolitana: papel enfarinhado, o nome como um cartaz a preto e vermelho e uma margherita vista de cima a espreitar do canto; em baixo, vermelho tomate e branco farinha.',
+      de: 'Neapolitanische Pizzeria: bemehltes Papier, der Name wie ein Plakat in Schwarz und Rot und eine Margherita von oben, die aus der Ecke schaut; darunter Tomatenrot und Mehlweiß.',
+      fr: 'Pizzeria napolitaine : papier fariné, le nom en affiche noir et rouge et une margherita vue d’en haut qui dépasse du coin ; en dessous, rouge tomate et blanc farine.',
     },
     tags: { it: ['Pizzeria', 'Forno a legna', '4 lingue'], en: ['Pizzeria', 'Wood-fired oven', '4 languages'], es: ['Pizzería', 'Horno de leña', '4 idiomas'], pt: ['Pizzaria', 'Forno a lenha', '4 línguas'], de: ['Pizzeria', 'Holzofen', '4 Sprachen'], fr: ['Pizzeria', 'Four à bois', '4 langues'] },
   },
@@ -66,20 +68,6 @@ export const CATALOG = {
     },
     tags: { it: ['Sushi', 'Giapponese', '4 lingue'], en: ['Sushi', 'Japanese', '4 languages'], es: ['Sushi', 'Japonés', '4 idiomas'], pt: ['Sushi', 'Japonês', '4 línguas'], de: ['Sushi', 'Japanisch', '4 Sprachen'], fr: ['Sushi', 'Japonais', '4 langues'] },
   },
-  'mdc-105': {
-    group: 'burger', emoji: '🍔', bg: 'linear-gradient(160deg,#ffd84a,#ff5a1f)', qr: ['#111111', '#ff5a1f'],
-    uses: ['subtitle', 'spicy', 'new', 'note'],
-    short: { it: 'hamburgeria, neo-brutalista, menu in 4 lingue', en: 'burger bar, neo-brutalist, menu in 4 languages', es: 'hamburguesería, neobrutalista, menú en 4 idiomas', pt: 'hamburgueria, neobrutalista, menu em 4 línguas', de: 'Burgerladen, neo-brutalistisch, Karte in 4 Sprachen', fr: 'burger, néo-brutaliste, menu en 4 langues' },
-    desc: {
-      it: 'Hamburgeria e street food: giallo pieno, bordi neri spessi, schede che si sollevano al tocco ed etichette storte come adesivi. Menu in quattro lingue.',
-      en: 'Burger bar and street food: bold yellow, thick black borders, cards that lift when tapped and labels stuck on like stickers. Menu in four languages.',
-      es: 'Hamburguesería y street food: amarillo intenso, bordes negros gruesos, fichas que se levantan al tocarlas y etiquetas torcidas como pegatinas. Menú en cuatro idiomas.',
-      pt: 'Hamburgueria e street food: amarelo forte, contornos pretos grossos, cartões que se levantam ao toque e etiquetas tortas como autocolantes. Menu em quatro línguas.',
-      de: 'Burgerladen und Streetfood: kräftiges Gelb, dicke schwarze Ränder, Karten, die sich beim Antippen heben, und schief geklebte Etiketten wie Sticker. Karte in vier Sprachen.',
-      fr: 'Burger et street food : jaune franc, bordures noires épaisses, fiches qui se soulèvent au toucher et étiquettes de travers comme des autocollants. Menu en quatre langues.',
-    },
-    tags: { it: ['Burger', 'Street food', '4 lingue'], en: ['Burgers', 'Street food', '4 languages'], es: ['Hamburguesas', 'Street food', '4 idiomas'], pt: ['Hambúrgueres', 'Street food', '4 línguas'], de: ['Burger', 'Streetfood', '4 Sprachen'], fr: ['Burgers', 'Street food', '4 langues'] },
-  },
   'mdc-106': {
     group: 'bar', emoji: '🥐', bg: 'linear-gradient(160deg,#f9ece8,#dcead4 55%,#b23f5a)', qr: ['#3a2924', '#b23f5a'],
     uses: ['subtitle', 'new', 'hours', 'note'],
@@ -94,6 +82,7 @@ export const CATALOG = {
     },
     tags: { it: ['Bar', 'Pasticceria', '4 lingue'], en: ['Café', 'Pastry shop', '4 languages'], es: ['Cafetería', 'Pastelería', '4 idiomas'], pt: ['Café', 'Pastelaria', '4 línguas'], de: ['Café', 'Konditorei', '4 Sprachen'], fr: ['Café', 'Pâtisserie', '4 langues'] },
   },
+  ...ILLUSTRATI,
   ...STORICI,
 };
 

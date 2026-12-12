@@ -1,0 +1,640 @@
+{
+ "mdc-105": {
+  "group": "burger",
+  "emoji": "🍔",
+  "bg": "radial-gradient(circle at 50% 110%,#3b1d0e 0 30%,#a4441a 30% 40%,#e2541b 40% 50%,#f2a81d 50% 60%,#fff1dc 60%)",
+  "qr": [
+   "#3b1d0e",
+   "#e2541b"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "note"
+  ],
+  "short": {
+   "it": "hamburgeria, diner anni ’70, menu in 4 lingue",
+   "en": "burger bar, 1970s diner, menu in 4 languages",
+   "es": "hamburguesería, diner de los 70, menú en 4 idiomas",
+   "pt": "hamburgueria, diner dos anos 70, menu em 4 línguas",
+   "de": "Burgerladen, 70er-Diner, Karte in 4 Sprachen",
+   "fr": "burger, diner années 70, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Hamburgeria e diner: le strisce curve anni ’70 marrone, arancio e senape che sorgono come un sole, nome in corsivo grasso e schede crema col bordo scuro. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Burger bar and diner: curved 1970s stripes in brown, orange and mustard rising like a sun, a fat script name and cream cards with a dark outline. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Hamburguesería y diner: franjas curvas de los 70 en marrón, naranja y mostaza que salen como un sol, nombre en cursiva gruesa y fichas crema con borde oscuro. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Hamburgueria e diner: riscas curvas dos anos 70 em castanho, laranja e mostarda a nascer como um sol, nome em itálico grosso e cartões creme com contorno escuro. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Burgerladen und Diner: geschwungene 70er-Streifen in Braun, Orange und Senf, die wie eine Sonne aufgehen, fetter Schriftzug und cremefarbene Karten mit dunklem Rand. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Burger et diner : bandes courbes années 70 brun, orange et moutarde qui se lèvent comme un soleil, nom en script épais et fiches crème au contour sombre. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Burger",
+    "Anni ’70",
+    "Illustrato"
+   ],
+   "en": [
+    "Burgers",
+    "1970s",
+    "Illustrated"
+   ],
+   "es": [
+    "Hamburguesas",
+    "Años 70",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Hambúrgueres",
+    "Anos 70",
+    "Ilustrado"
+   ],
+   "de": [
+    "Burger",
+    "70er",
+    "Illustriert"
+   ],
+   "fr": [
+    "Burgers",
+    "Années 70",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-107": {
+  "group": "street",
+  "emoji": "🫓",
+  "bg": "linear-gradient(160deg,#f6efe2,#ecdfc8 60%,#a8431a)",
+  "qr": [
+   "#2e2119",
+   "#a8431a"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "piadineria, tela romagnola, menu in 4 lingue",
+   "en": "piadina bar, Romagna printed linen, menu in 4 languages",
+   "es": "piadinería, tela estampada de Romaña, menú en 4 idiomas",
+   "pt": "piadineria, tecido estampado da Romanha, menu em 4 línguas",
+   "de": "Piadineria, Romagna-Druckleinen, Karte in 4 Sprachen",
+   "fr": "piadineria, toile imprimée de Romagne, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Piadineria romagnola: la tela stampata a ruggine, con fasce di rombi e cerchi sopra e sotto il nome, il prezzo in fondo al filo puntinato e le illustrazioni in un cerchio sottile. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Romagna piadina bar: rust-printed linen, with bands of diamonds and dots above and below the name, the price at the end of a dotted line and illustrations in a thin circle. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Piadinería de Romaña: la tela estampada en óxido, con franjas de rombos y círculos encima y debajo del nombre, el precio al final de la línea de puntos e ilustraciones en un círculo fino. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Piadineria da Romanha: o tecido estampado cor de ferrugem, com faixas de losangos e círculos acima e abaixo do nome, o preço no fim da linha pontilhada e ilustrações num círculo fino. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Piadineria aus der Romagna: rostfarben bedrucktes Leinen mit Rauten- und Punktbändern über und unter dem Namen, der Preis am Ende der Punktlinie und Illustrationen im feinen Kreis. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Piadineria de Romagne : la toile imprimée couleur rouille, avec des frises de losanges et de cercles au-dessus et au-dessous du nom, le prix au bout du pointillé et des illustrations dans un fin cercle. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Piadineria",
+    "Romagna",
+    "Illustrato"
+   ],
+   "en": [
+    "Piadina bar",
+    "Romagna",
+    "Illustrated"
+   ],
+   "es": [
+    "Piadinería",
+    "Romaña",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Piadineria",
+    "Romanha",
+    "Ilustrado"
+   ],
+   "de": [
+    "Piadineria",
+    "Romagna",
+    "Illustriert"
+   ],
+   "fr": [
+    "Piadineria",
+    "Romagne",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-108": {
+  "group": "street",
+  "emoji": "🏖️",
+  "bg": "linear-gradient(180deg,#8fd0e8,#eef8fb 60%,#1688c4)",
+  "qr": [
+   "#0b3550",
+   "#0f5f8c"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "piadineria, chiosco al mare, menu in 4 lingue",
+   "en": "piadina bar, beach kiosk, menu in 4 languages",
+   "es": "piadinería, chiringuito de playa, menú en 4 idiomas",
+   "pt": "piadineria, quiosque de praia, menu em 4 línguas",
+   "de": "Piadineria, Strandkiosk, Karte in 4 Sprachen",
+   "fr": "piadineria, kiosque de plage, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Piadineria e chiosco al mare: l’ombrellone a spicchi blu sopra il nome, il sole e le onde in fondo; schede bianche arrotondate e illustrazioni su un tondo color sabbia. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Piadina bar and beach kiosk: a blue-striped beach umbrella above the name, the sun and the waves below; rounded white cards and illustrations on a sand-coloured disc. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Piadinería y chiringuito: la sombrilla a gajos azules sobre el nombre, el sol y las olas abajo; fichas blancas redondeadas e ilustraciones sobre un círculo color arena. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Piadineria e quiosque de praia: o guarda-sol às riscas azuis sobre o nome, o sol e as ondas em baixo; cartões brancos arredondados e ilustrações num disco cor de areia. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Piadineria und Strandkiosk: ein blau gestreifter Sonnenschirm über dem Namen, Sonne und Wellen unten; runde weiße Karten und Illustrationen auf sandfarbenem Kreis. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Piadineria et kiosque de plage : le parasol à quartiers bleus au-dessus du nom, le soleil et les vagues en bas ; fiches blanches arrondies et illustrations sur un disque couleur sable. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Piadineria",
+    "Mare",
+    "Illustrato"
+   ],
+   "en": [
+    "Piadina bar",
+    "Seaside",
+    "Illustrated"
+   ],
+   "es": [
+    "Piadinería",
+    "Playa",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Piadineria",
+    "Praia",
+    "Ilustrado"
+   ],
+   "de": [
+    "Piadineria",
+    "Strand",
+    "Illustriert"
+   ],
+   "fr": [
+    "Piadineria",
+    "Plage",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-109": {
+  "group": "street",
+  "emoji": "🥙",
+  "bg": "linear-gradient(160deg,#a3242b,#7d1b21 60%,#23315c)",
+  "qr": [
+   "#23315c",
+   "#a3242b"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "kebab e grill, kilim anatolico, menu in 4 lingue",
+   "en": "kebab and grill, Anatolian kilim, menu in 4 languages",
+   "es": "kebab y parrilla, kilim anatolio, menú en 4 idiomas",
+   "pt": "kebab e grelha, kilim anatólio, menu em 4 línguas",
+   "de": "Kebab und Grill, anatolischer Kelim, Karte in 4 Sprachen",
+   "fr": "kebab et grill, kilim anatolien, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Kebab e grill anatolico: testata rosso robbia con le fasce del kilim in indaco e zafferano, titoli col rombo e due colonne di prodotti sugli schermi larghi. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Kebab and Anatolian grill: a madder-red header with kilim bands in indigo and saffron, headings with a diamond and two columns of items on wide screens. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Kebab y parrilla anatolia: cabecera rojo granza con franjas de kilim en índigo y azafrán, títulos con rombo y dos columnas de productos en pantallas anchas. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Kebab e grelha anatólia: cabeçalho vermelho-garança com faixas de kilim em índigo e açafrão, títulos com losango e duas colunas de produtos em ecrãs largos. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Kebab und anatolischer Grill: krapproter Kopf mit Kelim-Bändern in Indigo und Safran, Überschriften mit Raute und zwei Spalten auf breiten Bildschirmen. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Kebab et grill anatolien : en-tête rouge garance avec les frises du kilim en indigo et safran, titres au losange et deux colonnes de produits sur grand écran. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Kebab",
+    "Grill",
+    "Illustrato"
+   ],
+   "en": [
+    "Kebab",
+    "Grill",
+    "Illustrated"
+   ],
+   "es": [
+    "Kebab",
+    "Parrilla",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Kebab",
+    "Grelha",
+    "Ilustrado"
+   ],
+   "de": [
+    "Kebab",
+    "Grill",
+    "Illustriert"
+   ],
+   "fr": [
+    "Kebab",
+    "Grill",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-110": {
+  "group": "street",
+  "emoji": "🌯",
+  "bg": "linear-gradient(160deg,#121212,#2a2a2a 55%,#ffcc00)",
+  "qr": [
+   "#121212",
+   "#e63b2e"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "kebab e street food, di notte, menu in 4 lingue",
+   "en": "kebab and street food, late night, menu in 4 languages",
+   "es": "kebab y street food, de noche, menú en 4 idiomas",
+   "pt": "kebab e street food, à noite, menu em 4 línguas",
+   "de": "Kebab und Streetfood, nachts, Karte in 4 Sprachen",
+   "fr": "kebab et street food, de nuit, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Kebab e street food di notte: fondo nero con le illustrazioni a tappeto, nome gigante giallo, la fascia rossa con città e orari e i prezzi grandi in giallo. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Late-night kebab and street food: a black background tiled with illustrations, a giant yellow name, a red band with town and hours and big yellow prices. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Kebab y street food de noche: fondo negro con ilustraciones repetidas, nombre gigante amarillo, la franja roja con ciudad y horario y precios grandes en amarillo. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Kebab e street food à noite: fundo preto com ilustrações em padrão, nome gigante amarelo, a faixa vermelha com cidade e horário e preços grandes a amarelo. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Kebab und Streetfood bei Nacht: schwarzer Grund mit Illustrationen als Muster, riesiger gelber Name, rotes Band mit Ort und Öffnungszeiten und große gelbe Preise. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Kebab et street food de nuit : fond noir tapissé d’illustrations, nom géant en jaune, le bandeau rouge avec ville et horaires et de grands prix en jaune. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Kebab",
+    "Street food",
+    "Illustrato"
+   ],
+   "en": [
+    "Kebab",
+    "Street food",
+    "Illustrated"
+   ],
+   "es": [
+    "Kebab",
+    "Street food",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Kebab",
+    "Street food",
+    "Ilustrado"
+   ],
+   "de": [
+    "Kebab",
+    "Streetfood",
+    "Illustriert"
+   ],
+   "fr": [
+    "Kebab",
+    "Street food",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-111": {
+  "group": "sushi",
+  "emoji": "🍣",
+  "bg": "linear-gradient(180deg,#b98a5a 0 8%,#23396b 8% 62%,#f4efe6 62%)",
+  "qr": [
+   "#1b1f2a",
+   "#23396b"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "sushi, tenda noren, menu in 4 lingue",
+   "en": "sushi, noren curtain, menu in 4 languages",
+   "es": "sushi, cortina noren, menú en 4 idiomas",
+   "pt": "sushi, cortina noren, menu em 4 línguas",
+   "de": "Sushi, Noren-Vorhang, Karte in 4 Sprachen",
+   "fr": "sushi, rideau noren, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Sushi e cucina giapponese: il nome stampato sul noren indaco appeso alla trave di legno, il timbro rosso hanko, carta color hinoki e due colonne pulite. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Sushi and Japanese cuisine: the name printed on an indigo noren hanging from a wooden beam, a red hanko seal, hinoki-coloured paper and two clean columns. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Sushi y cocina japonesa: el nombre estampado en el noren índigo colgado de la viga de madera, el sello rojo hanko, papel color hinoki y dos columnas limpias. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Sushi e cozinha japonesa: o nome estampado no noren índigo pendurado na viga de madeira, o selo vermelho hanko, papel cor de hinoki e duas colunas limpas. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Sushi und japanische Küche: der Name auf dem indigoblauen Noren am Holzbalken, das rote Hanko-Siegel, hinokifarbenes Papier und zwei klare Spalten. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Sushi et cuisine japonaise : le nom imprimé sur le noren indigo suspendu à la poutre en bois, le sceau rouge hanko, un papier couleur hinoki et deux colonnes nettes. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Sushi",
+    "Giapponese",
+    "Illustrato"
+   ],
+   "en": [
+    "Sushi",
+    "Japanese",
+    "Illustrated"
+   ],
+   "es": [
+    "Sushi",
+    "Japonés",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Sushi",
+    "Japonês",
+    "Ilustrado"
+   ],
+   "de": [
+    "Sushi",
+    "Japanisch",
+    "Illustriert"
+   ],
+   "fr": [
+    "Sushi",
+    "Japonais",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-112": {
+  "group": "bar",
+  "emoji": "🧁",
+  "bg": "repeating-linear-gradient(90deg,#bfe3d4 0 18px,#eaf6f0 18px 36px)",
+  "qr": [
+   "#4a2a1e",
+   "#8a3b54"
+  ],
+  "uses": [
+   "subtitle",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "bar e pasticceria, scatola dei pasticcini, menu in 4 lingue",
+   "en": "café and pastry shop, pastry box, menu in 4 languages",
+   "es": "cafetería y pastelería, caja de pasteles, menú en 4 idiomas",
+   "pt": "café e pastelaria, caixa de bolos, menu em 4 línguas",
+   "de": "Café und Konditorei, Gebäckschachtel, Karte in 4 Sprachen",
+   "fr": "café et pâtisserie, boîte à gâteaux, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Bar e pasticceria: il coperchio della scatola dei pasticcini a righe menta col nastro rosa e il fiocco, il nome nell’etichetta ovale e le schede bianche con l’illustrazione su un tondo menta. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Café and pastry shop: the lid of a mint-striped pastry box with a pink ribbon and bow, the name on an oval label and white cards with the illustration on a mint disc. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Cafetería y pastelería: la tapa de la caja de pasteles a rayas menta con cinta rosa y lazo, el nombre en la etiqueta ovalada y fichas blancas con la ilustración sobre un círculo menta. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Café e pastelaria: a tampa da caixa de bolos às riscas menta com fita cor-de-rosa e laço, o nome na etiqueta oval e cartões brancos com a ilustração num disco menta. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Café und Konditorei: der Deckel einer mintgestreiften Gebäckschachtel mit rosa Band und Schleife, der Name auf dem ovalen Etikett und weiße Karten mit der Illustration auf mintfarbenem Kreis. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Café et pâtisserie : le couvercle de la boîte à gâteaux rayée menthe avec ruban rose et nœud, le nom sur l’étiquette ovale et des fiches blanches avec l’illustration sur un disque menthe. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Bar",
+    "Pasticceria",
+    "Illustrato"
+   ],
+   "en": [
+    "Café",
+    "Pastry shop",
+    "Illustrated"
+   ],
+   "es": [
+    "Cafetería",
+    "Pastelería",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Café",
+    "Pastelaria",
+    "Ilustrado"
+   ],
+   "de": [
+    "Café",
+    "Konditorei",
+    "Illustriert"
+   ],
+   "fr": [
+    "Café",
+    "Pâtisserie",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-113": {
+  "group": "bar",
+  "emoji": "🍺",
+  "bg": "linear-gradient(160deg,#141a1a,#222a2a 55%,#d08a4a)",
+  "qr": [
+   "#141a1a",
+   "#d08a4a"
+  ],
+  "uses": [
+   "subtitle",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "birreria artigianale, spine alla lavagna, menu in 4 lingue",
+   "en": "craft beer bar, tap list, menu in 4 languages",
+   "es": "cervecería artesanal, lista de grifos, menú en 4 idiomas",
+   "pt": "cervejaria artesanal, lista de torneiras, menu em 4 línguas",
+   "de": "Craft-Beer-Bar, Zapfhahn-Liste, Karte in 4 Sprachen",
+   "fr": "bar à bières artisanales, liste des tireuses, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Birreria artigianale alla spina: in testata la fila di spine colorate sul bancone di rame, nome a caratteri da birrificio e la lista delle spine con stile e gradi in evidenza. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Craft beer on tap: the header is a row of coloured taps on a copper bar, a brewery-style name and the tap list with style and ABV highlighted. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Cervecería artesanal de barril: en la cabecera, la fila de grifos de colores sobre la barra de cobre, nombre con letras de cervecera y la lista de grifos con estilo y graduación destacados. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Cervejaria artesanal à pressão: no cabeçalho, a fila de torneiras coloridas no balcão de cobre, nome em letras de cervejeira e a lista de torneiras com estilo e teor em destaque. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Craft Beer vom Fass: im Kopf die Reihe bunter Zapfhähne auf dem Kupfertresen, ein Name im Brauerei-Stil und die Zapfliste mit Stil und Alkoholgehalt im Blick. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Bières artisanales à la pression : en en-tête, la rangée de tireuses colorées sur le comptoir en cuivre, un nom façon brasserie et la liste des tireuses avec style et degré bien visibles. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Birreria",
+    "Alla spina",
+    "Illustrato"
+   ],
+   "en": [
+    "Craft beer",
+    "On tap",
+    "Illustrated"
+   ],
+   "es": [
+    "Cervecería",
+    "De barril",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Cervejaria",
+    "À pressão",
+    "Ilustrado"
+   ],
+   "de": [
+    "Craft Beer",
+    "Vom Fass",
+    "Illustriert"
+   ],
+   "fr": [
+    "Bières",
+    "Pression",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-114": {
+  "group": "ristorante",
+  "emoji": "🥂",
+  "bg": "radial-gradient(70% 60% at 50% 15%,#3a3220,#0f1512 70%)",
+  "qr": [
+   "#0f1512",
+   "#c9a45c"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "tasting",
+   "note"
+  ],
+  "short": {
+   "it": "ristorante di lusso, art déco nero e oro, menu in 4 lingue",
+   "en": "fine dining, black and gold art deco, menu in 4 languages",
+   "es": "restaurante de lujo, art déco negro y oro, menú en 4 idiomas",
+   "pt": "restaurante de luxo, art déco preto e ouro, menu em 4 línguas",
+   "de": "Luxusrestaurant, Art déco in Schwarz und Gold, Karte in 4 Sprachen",
+   "fr": "restaurant de luxe, art déco noir et or, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Ristorante di lusso: verde notte e oro, il ventaglio art déco dietro al sigillo, la doppia cornice sottile, il percorso degustazione e illustrazioni solo a filo d’oro. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Fine dining: night green and gold, an art deco fan behind the seal, a fine double frame, the tasting menu and illustrations drawn in gold line only. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Restaurante de lujo: verde noche y oro, el abanico art déco detrás del sello, el doble marco fino, el menú degustación e ilustraciones solo con trazo dorado. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Restaurante de luxo: verde-noite e ouro, o leque art déco atrás do selo, a moldura dupla fina, o menu de degustação e ilustrações só em traço dourado. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Luxusrestaurant: Nachtgrün und Gold, der Art-déco-Fächer hinter dem Siegel, der feine Doppelrahmen, das Degustationsmenü und Illustrationen nur in Goldlinie. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Restaurant de luxe : vert nuit et or, l’éventail art déco derrière le sceau, le double cadre fin, le menu dégustation et des illustrations au seul trait d’or. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Ristorante",
+    "Lusso",
+    "Illustrato"
+   ],
+   "en": [
+    "Restaurant",
+    "Fine dining",
+    "Illustrated"
+   ],
+   "es": [
+    "Restaurante",
+    "Lujo",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Restaurante",
+    "Luxo",
+    "Ilustrado"
+   ],
+   "de": [
+    "Restaurant",
+    "Gehoben",
+    "Illustriert"
+   ],
+   "fr": [
+    "Restaurant",
+    "Gastronomique",
+    "Illustré"
+   ]
+  }
+ },
+ "mdc-115": {
+  "group": "sushi",
+  "emoji": "🦞",
+  "bg": "linear-gradient(180deg,#fbfaf6 0 55%,#e7b98f 55% 70%,#0e2240 70%)",
+  "qr": [
+   "#0e2240",
+   "#b0563c"
+  ],
+  "uses": [
+   "subtitle",
+   "spicy",
+   "new",
+   "hours",
+   "note"
+  ],
+  "short": {
+   "it": "ristorante di pesce di lusso, orizzonte, menu in 4 lingue",
+   "en": "luxury seafood restaurant, horizon, menu in 4 languages",
+   "es": "restaurante de pescado de lujo, horizonte, menú en 4 idiomas",
+   "pt": "restaurante de peixe de luxo, horizonte, menu em 4 línguas",
+   "de": "Luxus-Fischrestaurant, Horizont, Karte in 4 Sprachen",
+   "fr": "restaurant de poisson de luxe, horizon, menu en 4 langues"
+  },
+  "desc": {
+   "it": "Ristorante di pesce di lusso: avorio e blu notte, il sole basso sull’orizzonte e le righe sottili del mare, nome in Bodoni e due colonne ariose. Ogni prodotto ha la sua illustrazione, il logo del locale in testata e i social in fondo. Menu in quattro lingue.",
+   "en": "Luxury seafood restaurant: ivory and midnight blue, a low sun on the horizon and fine lines of sea, a Bodoni name and two airy columns. Every item has its own illustration, the venue’s logo in the header and social links at the bottom. Menu in four languages.",
+   "es": "Restaurante de pescado de lujo: marfil y azul noche, el sol bajo sobre el horizonte y las líneas finas del mar, nombre en Bodoni y dos columnas amplias. Cada producto tiene su ilustración, el logo del local en la cabecera y las redes sociales al final. Menú en cuatro idiomas.",
+   "pt": "Restaurante de peixe de luxo: marfim e azul-noite, o sol baixo no horizonte e as linhas finas do mar, nome em Bodoni e duas colunas arejadas. Cada produto tem a sua ilustração, o logótipo do local no cabeçalho e as redes sociais no fim. Menu em quatro línguas.",
+   "de": "Luxus-Fischrestaurant: Elfenbein und Nachtblau, die tiefe Sonne am Horizont und feine Meereslinien, ein Name in Bodoni und zwei luftige Spalten. Jedes Produkt hat seine Illustration, das Logo des Lokals im Kopf und Social Links unten. Karte in vier Sprachen.",
+   "fr": "Restaurant de poisson de luxe : ivoire et bleu nuit, le soleil bas sur l’horizon et les fines lignes de la mer, nom en Bodoni et deux colonnes aérées. Chaque produit a son illustration, le logo de l’établissement en en-tête et les réseaux sociaux en bas. Menu en quatre langues."
+  },
+  "tags": {
+   "it": [
+    "Pesce",
+    "Lusso",
+    "Illustrato"
+   ],
+   "en": [
+    "Seafood",
+    "Fine dining",
+    "Illustrated"
+   ],
+   "es": [
+    "Pescado",
+    "Lujo",
+    "Ilustrado"
+   ],
+   "pt": [
+    "Peixe",
+    "Luxo",
+    "Ilustrado"
+   ],
+   "de": [
+    "Fisch",
+    "Gehoben",
+    "Illustriert"
+   ],
+   "fr": [
+    "Poisson",
+    "Gastronomique",
+    "Illustré"
+   ]
+  }
+ }
+}

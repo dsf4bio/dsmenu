@@ -32,7 +32,7 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 const write = (f, s) => { if (!fs.existsSync(f) || read(f) !== s) { fs.writeFileSync(f, s); console.log('aggiornato', path.relative(path.dirname(root), f)); } };
 const CODES = Object.keys(V2_THEMES).filter((c) => CATALOG[c]);
 const SITE_LANGS = ['it', 'en', 'es', 'pt', 'de', 'fr'];
-const THUMB_V = '20261212a';   // da cambiare quando si rifanno le miniature
+const THUMB_V = '20261212b';   // da cambiare quando si rifanno le miniature
 const escA = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const escJ = (v) => String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -66,9 +66,11 @@ const abs = (code, l) => `https://dsfabio.com${page(code, l)}`;
 
 for (const code of CODES) {
   const theme = V2_THEMES[code], cat = CATALOG[code], demo = demoData(code);
+  // sotto ogni menu dimostrativo: Instagram, Facebook e WhatsApp
+  demo.info = { instagram: 'https://instagram.com/example', facebook: 'https://facebook.com/example', whatsapp: '+39 000 000 0000', ...(demo.info || {}) };
   for (const l of SITE_LANGS) {
     const S = SITE[l];
-    let h = renderV2({ ...structuredClone(demo), ...(theme.venue || {}), slug: code, theme: code }, { theme: code, lang: MENU_LANG[l], basePath: '/x' });
+    let h = renderV2({ ...structuredClone(demo), ...(theme.venue || {}), slug: code, theme: code }, { theme: code, lang: MENU_LANG[l], basePath: '/x', demoLogo: theme.logo });
     for (const ml of ['it', 'fr', 'en', 'es']) h = h.split(`href="/x${ml === 'it' ? '' : `?lang=${ml}`}"`).join(`href="${page(code, ml)}"`);
     h = h.replace(/"langUrls":\{[^}]*\}/, `"langUrls":${JSON.stringify(Object.fromEntries(['it', 'fr', 'en', 'es'].map((ml) => [ml, page(code, ml)])))}`);
     const title = `${theme.label} · ${S.title} | DS Service`;
@@ -92,7 +94,14 @@ for (const code of CODES) {
     write(l === 'it' ? path.join(fab, `${code}.html`) : path.join(fab, l, `${code}.html`), h);
   }
 }
-for (const f of fs.readdirSync(path.join(root, 'assets/fonts')).filter((x) => x.startsWith('v2-'))) {
+// loghi d'esempio dei locali di fantasia (modelli illustrati)
+fs.mkdirSync(path.join(fab, 'assets/loghi'), { recursive: true });
+for (const f of fs.readdirSync(path.join(root, 'assets/loghi'))) {
+  const dst = path.join(fab, 'assets/loghi', f);
+  if (!fs.existsSync(dst) || !fs.readFileSync(dst).equals(fs.readFileSync(path.join(root, 'assets/loghi', f)))) { fs.copyFileSync(path.join(root, 'assets/loghi', f), dst); console.log('logo', f); }
+}
+// caratteri: tutti quelli dei modelli (v2-* e quelli dei rifacimenti), con le licenze
+for (const f of fs.readdirSync(path.join(root, 'assets/fonts')).filter((x) => /\.(woff2|txt)$/.test(x))) {
   const dst = path.join(fab, 'assets/fonts', f);
   if (!fs.existsSync(dst) || !fs.readFileSync(dst).equals(fs.readFileSync(path.join(root, 'assets/fonts', f)))) fs.copyFileSync(path.join(root, 'assets/fonts', f), dst);
 }
@@ -177,12 +186,12 @@ for (const dir of [path.join(fab, 'assets/anteprime'), path.join(gest, 'assets/a
 
 // modelli mostrati in ogni pagina «menu digitale per …», nell'ordine
 const SECTOR = {
-  ristorante: ['mdc-101', 'mdc-001', 'mdc-017', 'mdc-005'],
+  ristorante: ['mdc-114', 'mdc-115', 'mdc-101', 'mdc-001', 'mdc-017', 'mdc-005'],
   pizzeria: ['mdc-102', 'mdc-101', 'mdc-003'],
-  bar: ['mdc-004', 'mdc-103', 'mdc-106', 'mdc-020', 'mdc-007'],
-  hamburgeria: ['mdc-105', 'mdc-010', 'mdc-011', 'mdc-007'],
-  'kebab-piadineria': ['mdc-013', 'mdc-012'],
-  sushi: ['mdc-015', 'mdc-104', 'mdc-009', 'mdc-006'],
+  bar: ['mdc-112', 'mdc-113', 'mdc-004', 'mdc-103', 'mdc-106', 'mdc-020', 'mdc-007'],
+  hamburgeria: ['mdc-105', 'mdc-010', 'mdc-011', 'mdc-113'],
+  'kebab-piadineria': ['mdc-109', 'mdc-110', 'mdc-107', 'mdc-108', 'mdc-013', 'mdc-012'],
+  sushi: ['mdc-111', 'mdc-015', 'mdc-104', 'mdc-009', 'mdc-115', 'mdc-006'],
 };
 const sectorCard = (code) => {
   const t = V2_THEMES[code], c = CATALOG[code];

@@ -7,14 +7,16 @@
   "kicker": "Burger e street food",
   "tagline": "Carne schiacciata sulla piastra rovente, pane brioche fatto da noi.",
   "hours": "Tutti i giorni 12–15 · 18:30–24",
-  "address": "Via Zamboni 33",
+  "address": "Via del Pratello 41",
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
     "kicker": "Burgers and street food",
-    "tagline": "Beef smashed on a scorching griddle, brioche buns baked in-house.",
+    "tagline": "Beef smashed on a red-hot griddle, brioche buns baked in-house.",
     "hours": "Every day 12–3 pm · 6:30 pm–midnight"
    },
    "fr": {
@@ -34,7 +36,7 @@
    {
     "id": "burger",
     "title": "Burger",
-    "subtitle": "Doppia carne, pane brioche, patatine incluse",
+    "subtitle": "Doppia carne smash, pane brioche, patatine incluse",
     "items": [
      {
       "id": "b1",
@@ -74,7 +76,8 @@
       "allergens": [
        "glutine",
        "latte",
-       "sesamo"
+       "sesamo",
+       "senape"
       ],
       "i18n": {
        "en": {
@@ -93,9 +96,9 @@
      },
      {
       "id": "b3",
-      "name": "Hot Hot Hot",
-      "description": "Doppio manzo, jalapeño, pepper jack, maionese al chipotle",
-      "price": 13,
+      "name": "Hot Mess",
+      "description": "Jalapeño, pepper jack, maionese al chipotle",
+      "price": 12.5,
       "allergens": [
        "glutine",
        "latte",
@@ -103,46 +106,98 @@
        "sesamo"
       ],
       "spicy": true,
-      "flags": [
-       "novita"
-      ],
       "i18n": {
        "en": {
-        "name": "Hot Hot Hot",
-        "description": "Double beef, jalapeño, pepper jack, chipotle mayo"
+        "name": "Hot Mess",
+        "description": "Jalapeño, pepper jack, chipotle mayo"
        },
        "fr": {
-        "name": "Hot Hot Hot",
-        "description": "Double bœuf, jalapeño, pepper jack, mayonnaise au chipotle"
+        "name": "Hot Mess",
+        "description": "Jalapeño, pepper jack, mayonnaise au chipotle"
        },
        "es": {
-        "name": "Hot Hot Hot",
-        "description": "Doble ternera, jalapeño, pepper jack, mayonesa de chipotle"
+        "name": "Hot Mess",
+        "description": "Jalapeño, pepper jack, mayonesa de chipotle"
        }
       }
      },
      {
       "id": "b4",
-      "name": "Green Smash",
-      "description": "Burger di ceci e barbabietola, avocado, insalata",
+      "name": "Truffle Smash",
+      "description": "Fontina, funghi, crema al tartufo",
+      "price": 14,
+      "allergens": [
+       "glutine",
+       "latte",
+       "sesamo"
+      ],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Truffle Smash",
+        "description": "Fontina, mushrooms, truffle cream"
+       },
+       "fr": {
+        "name": "Truffle Smash",
+        "description": "Fontina, champignons, crème de truffe"
+       },
+       "es": {
+        "name": "Truffle Smash",
+        "description": "Fontina, setas, crema de trufa"
+       }
+      }
+     },
+     {
+      "id": "b5",
+      "name": "Chicken Crunch",
+      "description": "Pollo fritto, cavolo, salsa ranch",
       "price": 12,
       "allergens": [
        "glutine",
+       "uova",
+       "latte",
        "sesamo"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chicken Crunch",
+        "description": "Fried chicken, slaw, ranch sauce"
+       },
+       "fr": {
+        "name": "Chicken Crunch",
+        "description": "Poulet frit, chou, sauce ranch"
+       },
+       "es": {
+        "name": "Chicken Crunch",
+        "description": "Pollo frito, col, salsa ranch"
+       }
+      }
+     },
+     {
+      "id": "b6",
+      "name": "Veggie Smash",
+      "description": "Burger di ceci e barbabietola, cheddar vegano",
+      "price": 11,
+      "allergens": [
+       "glutine",
+       "sesamo",
+       "soia"
       ],
       "diet": "vegan",
       "i18n": {
        "en": {
-        "name": "Green Smash",
-        "description": "Chickpea and beetroot patty, avocado, lettuce"
+        "name": "Veggie Smash",
+        "description": "Chickpea and beetroot patty, vegan cheddar"
        },
        "fr": {
-        "name": "Green Smash",
-        "description": "Galette de pois chiches et betterave, avocat, salade"
+        "name": "Veggie Smash",
+        "description": "Steak de pois chiches et betterave, cheddar végan"
        },
        "es": {
-        "name": "Green Smash",
-        "description": "Hamburguesa de garbanzos y remolacha, aguacate, lechuga"
+        "name": "Veggie Smash",
+        "description": "Hamburguesa de garbanzos y remolacha, cheddar vegano"
        }
       }
      }
@@ -150,15 +205,110 @@
     "i18n": {
      "en": {
       "title": "Burgers",
-      "subtitle": "Double patty, brioche bun, fries included"
+      "subtitle": "Double smash patty, brioche bun, fries included"
      },
      "fr": {
       "title": "Burgers",
-      "subtitle": "Double steak, pain brioché, frites incluses"
+      "subtitle": "Double steak smash, pain brioché, frites comprises"
      },
      "es": {
       "title": "Hamburguesas",
-      "subtitle": "Doble carne, pan brioche, patatas incluidas"
+      "subtitle": "Doble carne smash, pan brioche, patatas incluidas"
+     }
+    }
+   },
+   {
+    "id": "panini",
+    "title": "Hot dog e panini",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "h1",
+      "name": "Hot dog classico",
+      "description": "Würstel di manzo, senape, cipolla croccante",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "senape"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Classic hot dog",
+        "description": "Beef frank, mustard, crispy onion"
+       },
+       "fr": {
+        "name": "Hot dog classique",
+        "description": "Saucisse de bœuf, moutarde, oignon croustillant"
+       },
+       "es": {
+        "name": "Perrito clásico",
+        "description": "Salchicha de ternera, mostaza, cebolla crujiente"
+       }
+      }
+     },
+     {
+      "id": "h2",
+      "name": "Chili dog",
+      "description": "Con chili di carne e cheddar fuso",
+      "price": 8.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Chili dog",
+        "description": "With beef chili and melted cheddar"
+       },
+       "fr": {
+        "name": "Chili dog",
+        "description": "Au chili de viande et cheddar fondu"
+       },
+       "es": {
+        "name": "Chili dog",
+        "description": "Con chili de carne y cheddar fundido"
+       }
+      }
+     },
+     {
+      "id": "h3",
+      "name": "Pulled pork",
+      "description": "Maiale sfilacciato 12 ore, salsa BBQ, cavolo",
+      "price": 11,
+      "allergens": [
+       "glutine",
+       "uova",
+       "senape"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pulled pork",
+        "description": "12-hour pulled pork, BBQ sauce, slaw"
+       },
+       "fr": {
+        "name": "Pulled pork",
+        "description": "Porc effiloché 12 heures, sauce BBQ, chou"
+       },
+       "es": {
+        "name": "Pulled pork",
+        "description": "Cerdo desmechado 12 horas, salsa BBQ, col"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Hot dogs and sandwiches",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Hot dogs et sandwichs",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Perritos y bocadillos",
+      "subtitle": ""
      }
     }
    },
@@ -169,78 +319,127 @@
     "items": [
      {
       "id": "f1",
-      "name": "Patatine stick",
-      "description": "Con sale affumicato",
+      "name": "Patatine smash",
+      "description": "Con buccia, sale affumicato",
       "price": 4,
       "allergens": [],
       "diet": "vegan",
       "i18n": {
        "en": {
-        "name": "Fries",
-        "description": "With smoked salt"
+        "name": "Smash fries",
+        "description": "Skin-on, smoked salt"
        },
        "fr": {
-        "name": "Frites",
-        "description": "Au sel fumé"
+        "name": "Frites smash",
+        "description": "Avec la peau, sel fumé"
        },
        "es": {
-        "name": "Patatas fritas",
-        "description": "Con sal ahumada"
+        "name": "Patatas smash",
+        "description": "Con piel, sal ahumada"
        }
       }
      },
      {
       "id": "f2",
       "name": "Cheese fries",
-      "description": "Patatine, cheddar fuso, bacon",
-      "price": 7,
+      "description": "Salsa cheddar e bacon",
+      "price": 6.5,
       "allergens": [
        "latte"
       ],
       "i18n": {
        "en": {
         "name": "Cheese fries",
-        "description": "Fries, melted cheddar, bacon"
+        "description": "Cheddar sauce and bacon"
        },
        "fr": {
-        "name": "Cheese fries",
-        "description": "Frites, cheddar fondu, bacon"
+        "name": "Frites au fromage",
+        "description": "Sauce cheddar et bacon"
        },
        "es": {
-        "name": "Cheese fries",
-        "description": "Patatas, cheddar fundido, bacon"
+        "name": "Patatas con queso",
+        "description": "Salsa cheddar y bacon"
        }
       }
      },
      {
       "id": "f3",
-      "name": "Alette piccanti",
-      "description": "Sei pezzi, salsa buffalo",
-      "price": 8,
+      "name": "Onion rings",
+      "description": "Otto pezzi, salsa barbecue",
+      "price": 5,
       "allergens": [
-       "latte",
-       "sedano"
+       "glutine",
+       "latte"
+      ],
+      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Onion rings",
+        "description": "Eight pieces, barbecue sauce"
+       },
+       "fr": {
+        "name": "Rondelles d’oignon",
+        "description": "Huit pièces, sauce barbecue"
+       },
+       "es": {
+        "name": "Aros de cebolla",
+        "description": "Ocho piezas, salsa barbacoa"
+       }
+      }
+     },
+     {
+      "id": "f4",
+      "name": "Chicken nuggets",
+      "description": "Sei pezzi, salsa honey mustard",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "uova",
+       "senape"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chicken nuggets",
+        "description": "Six pieces, honey mustard sauce"
+       },
+       "fr": {
+        "name": "Nuggets de poulet",
+        "description": "Six pièces, sauce miel-moutarde"
+       },
+       "es": {
+        "name": "Nuggets de pollo",
+        "description": "Seis piezas, salsa de miel y mostaza"
+       }
+      }
+     },
+     {
+      "id": "f5",
+      "name": "Alette piccanti",
+      "description": "Sei alette, salsa buffalo",
+      "price": 7.5,
+      "allergens": [
+       "latte"
       ],
       "spicy": true,
       "i18n": {
        "en": {
         "name": "Hot wings",
-        "description": "Six pieces, buffalo sauce"
+        "description": "Six wings, buffalo sauce"
        },
        "fr": {
-        "name": "Ailes épicées",
-        "description": "Six pièces, sauce buffalo"
+        "name": "Ailes piquantes",
+        "description": "Six ailes, sauce buffalo"
        },
        "es": {
         "name": "Alitas picantes",
-        "description": "Seis piezas, salsa buffalo"
+        "description": "Seis alitas, salsa búfalo"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Sides",
+      "title": "Fried",
       "subtitle": ""
      },
      "fr": {
@@ -254,26 +453,25 @@
     }
    },
    {
-    "id": "bibite",
-    "title": "Da bere",
+    "id": "dolci",
+    "title": "Dolci",
     "subtitle": "",
     "items": [
      {
       "id": "d1",
       "name": "Milkshake",
       "description": "Vaniglia, cioccolato o fragola",
-      "price": 6,
+      "price": 5.5,
       "allergens": [
        "latte"
       ],
-      "diet": "veg",
       "i18n": {
        "en": {
         "name": "Milkshake",
         "description": "Vanilla, chocolate or strawberry"
        },
        "fr": {
-        "name": "Milkshake",
+        "name": "Milk-shake",
         "description": "Vanille, chocolat ou fraise"
        },
        "es": {
@@ -284,8 +482,80 @@
      },
      {
       "id": "d2",
+      "name": "Brownie caldo",
+      "description": "Con gelato alla vaniglia",
+      "price": 5.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Warm brownie",
+        "description": "With vanilla ice cream"
+       },
+       "fr": {
+        "name": "Brownie chaud",
+        "description": "Avec glace vanille"
+       },
+       "es": {
+        "name": "Brownie caliente",
+        "description": "Con helado de vainilla"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Cheesecake New York",
+      "description": "Con frutti rossi",
+      "price": 5.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "New York cheesecake",
+        "description": "With red berries"
+       },
+       "fr": {
+        "name": "Cheesecake new-yorkais",
+        "description": "Aux fruits rouges"
+       },
+       "es": {
+        "name": "Tarta de queso New York",
+        "description": "Con frutos rojos"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Postres",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "bere",
+    "title": "Da bere",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "r1",
       "name": "Birra alla spina",
-      "description": "Lager, 0,4 l",
+      "description": "Lager artigianale, 0,4 l",
       "price": 5,
       "allergens": [
        "glutine"
@@ -293,37 +563,101 @@
       "i18n": {
        "en": {
         "name": "Draught beer",
-        "description": "Lager, 0.4 l"
+        "description": "Craft lager, 0.4 l"
        },
        "fr": {
         "name": "Bière pression",
-        "description": "Lager, 0,4 l"
+        "description": "Lager artisanale, 0,4 l"
        },
        "es": {
         "name": "Cerveza de barril",
-        "description": "Lager, 0,4 l"
+        "description": "Lager artesanal, 0,4 l"
        }
       }
      },
      {
-      "id": "d3",
-      "name": "Lemonade della casa",
+      "id": "r2",
+      "name": "IPA alla spina",
+      "description": "0,4 l",
+      "price": 6,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Draught IPA",
+        "description": "0.4 l"
+       },
+       "fr": {
+        "name": "IPA pression",
+        "description": "0,4 l"
+       },
+       "es": {
+        "name": "IPA de barril",
+        "description": "0,4 l"
+       }
+      }
+     },
+     {
+      "id": "r3",
+      "name": "Limonata della casa",
       "description": "Limone, zenzero, menta",
       "price": 4,
       "allergens": [],
-      "diet": "vegan",
       "i18n": {
        "en": {
         "name": "House lemonade",
         "description": "Lemon, ginger, mint"
        },
        "fr": {
-        "name": "Limonade maison",
+        "name": "Citronnade maison",
         "description": "Citron, gingembre, menthe"
        },
        "es": {
         "name": "Limonada de la casa",
         "description": "Limón, jengibre, menta"
+       }
+      }
+     },
+     {
+      "id": "r4",
+      "name": "Bibite",
+      "description": "Cola, aranciata, tè freddo",
+      "price": 3,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Soft drinks",
+        "description": "Cola, orange soda, iced tea"
+       },
+       "fr": {
+        "name": "Boissons fraîches",
+        "description": "Cola, orangeade, thé glacé"
+       },
+       "es": {
+        "name": "Refrescos",
+        "description": "Cola, naranjada, té frío"
+       }
+      }
+     },
+     {
+      "id": "r5",
+      "name": "Acqua",
+      "description": "0,5 l",
+      "price": 1.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Water",
+        "description": "0.5 l"
+       },
+       "fr": {
+        "name": "Eau",
+        "description": "0,5 l"
+       },
+       "es": {
+        "name": "Agua",
+        "description": "0,5 l"
        }
       }
      }

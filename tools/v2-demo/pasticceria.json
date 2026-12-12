@@ -1,5 +1,5 @@
 {
- "slug": "caffe-vetrina",
+ "slug": "pasticceria",
  "name": "Caffè Vetrina",
  "city": "Firenze",
  "lang": "it",
@@ -7,10 +7,12 @@
   "kicker": "Bar e pasticceria",
   "tagline": "Lievitati sfornati ogni mattina, caffè tostato in piccoli lotti.",
   "hours": "Tutti i giorni 7–20",
-  "address": "Borgo degli Albizi 12",
+  "address": "Via de’ Tornabuoni 5",
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
     "kicker": "Café and pastry shop",
@@ -24,7 +26,7 @@
    },
    "es": {
     "kicker": "Cafetería y pastelería",
-    "tagline": "Bollería recién horneada cada mañana, café tostado en pequeños lotes.",
+    "tagline": "Bollería horneada cada mañana, café tostado en pequeños lotes.",
     "hours": "Todos los días 7–20 h"
    }
   }
@@ -34,13 +36,13 @@
    {
     "id": "colazione",
     "title": "Colazione",
-    "subtitle": "Dalle 7, finché ce n’è",
+    "subtitle": "Dalle 7 alle 11:30",
     "items": [
      {
       "id": "c1",
-      "name": "Cornetto",
-      "description": "Vuoto, alla crema o all’albicocca",
-      "price": 1.6,
+      "name": "Cornetto vuoto",
+      "description": "Burro francese, 36 ore di lievitazione",
+      "price": 1.5,
       "allergens": [
        "glutine",
        "uova",
@@ -49,52 +51,127 @@
       "diet": "veg",
       "i18n": {
        "en": {
-        "name": "Cornetto",
-        "description": "Plain, custard or apricot"
+        "name": "Plain croissant",
+        "description": "French butter, 36-hour rise"
        },
        "fr": {
-        "name": "Cornetto",
-        "description": "Nature, à la crème ou à l’abricot"
+        "name": "Croissant nature",
+        "description": "Beurre français, 36 heures de pousse"
        },
        "es": {
-        "name": "Cornetto",
-        "description": "Solo, de crema o de albaricoque"
+        "name": "Cruasán solo",
+        "description": "Mantequilla francesa, 36 horas de fermentación"
        }
       }
      },
      {
       "id": "c2",
-      "name": "Bomba alla crema",
-      "description": "Fritta e zuccherata",
-      "price": 2.2,
+      "name": "Cornetto alla crema",
+      "description": "Crema pasticcera alla vaniglia",
+      "price": 1.8,
       "allergens": [
        "glutine",
        "uova",
        "latte"
       ],
       "diet": "veg",
-      "flags": [
-       "consigliato"
-      ],
       "i18n": {
        "en": {
-        "name": "Custard doughnut",
-        "description": "Fried and sugared"
+        "name": "Custard croissant",
+        "description": "Vanilla pastry cream"
        },
        "fr": {
-        "name": "Beignet à la crème",
-        "description": "Frit et sucré"
+        "name": "Croissant à la crème",
+        "description": "Crème pâtissière à la vanille"
        },
        "es": {
-        "name": "Bomba de crema",
-        "description": "Frita y azucarada"
+        "name": "Cruasán de crema",
+        "description": "Crema pastelera de vainilla"
        }
       }
      },
      {
       "id": "c3",
-      "name": "Toast",
-      "description": "Prosciutto cotto e formaggio",
+      "name": "Cornetto al pistacchio",
+      "description": "Crema di pistacchio di Bronte",
+      "price": 2.2,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pistachio croissant",
+        "description": "Bronte pistachio cream"
+       },
+       "fr": {
+        "name": "Croissant à la pistache",
+        "description": "Crème de pistache de Bronte"
+       },
+       "es": {
+        "name": "Cruasán de pistacho",
+        "description": "Crema de pistacho de Bronte"
+       }
+      }
+     },
+     {
+      "id": "c4",
+      "name": "Bombolone",
+      "description": "Fritto al momento, zucchero e crema",
+      "price": 2,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Bombolone",
+        "description": "Fried to order, sugar and custard"
+       },
+       "fr": {
+        "name": "Bombolone",
+        "description": "Frit à la minute, sucre et crème"
+       },
+       "es": {
+        "name": "Bombolone",
+        "description": "Frito al momento, azúcar y crema"
+       }
+      }
+     },
+     {
+      "id": "c5",
+      "name": "Brioche vegana",
+      "description": "Alla marmellata di albicocche",
+      "price": 1.8,
+      "allergens": [
+       "glutine"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Vegan brioche",
+        "description": "With apricot jam"
+       },
+       "fr": {
+        "name": "Brioche végane",
+        "description": "À la confiture d’abricot"
+       },
+       "es": {
+        "name": "Brioche vegana",
+        "description": "Con mermelada de albaricoque"
+       }
+      }
+     },
+     {
+      "id": "c6",
+      "name": "Toast prosciutto e formaggio",
+      "description": "Pan carré, cotto, fontina",
       "price": 4,
       "allergens": [
        "glutine",
@@ -102,174 +179,65 @@
       ],
       "i18n": {
        "en": {
-        "name": "Toast",
-        "description": "Ham and cheese"
+        "name": "Ham and cheese toastie",
+        "description": "White bread, ham, fontina"
        },
        "fr": {
-        "name": "Toast",
-        "description": "Jambon et fromage"
+        "name": "Croque jambon fromage",
+        "description": "Pain de mie, jambon, fontina"
        },
        "es": {
-        "name": "Tostada",
-        "description": "Jamón cocido y queso"
+        "name": "Sándwich mixto",
+        "description": "Pan de molde, jamón cocido, fontina"
        }
       }
      }
     ],
-    "from": 7,
-    "to": 11,
     "i18n": {
      "en": {
       "title": "Breakfast",
-      "subtitle": "From 7 am, while stocks last"
+      "subtitle": "From 7 to 11:30 am"
      },
      "fr": {
       "title": "Petit-déjeuner",
-      "subtitle": "Dès 7h, jusqu’à épuisement"
+      "subtitle": "De 7h à 11h30"
      },
      "es": {
       "title": "Desayuno",
-      "subtitle": "Desde las 7, hasta agotar existencias"
+      "subtitle": "De 7 a 11:30 h"
      }
     }
    },
    {
-    "id": "pasticceria",
-    "title": "Pasticceria",
-    "subtitle": "Fatta qui dietro, ogni giorno",
-    "items": [
-     {
-      "id": "p1",
-      "name": "Torta della nonna",
-      "description": "Frolla, crema, pinoli",
-      "price": 4.5,
-      "allergens": [
-       "glutine",
-       "uova",
-       "latte",
-       "frutta"
-      ],
-      "diet": "veg",
-      "i18n": {
-       "en": {
-        "name": "Grandma’s tart",
-        "description": "Shortcrust, custard, pine nuts"
-       },
-       "fr": {
-        "name": "Tarte de grand-mère",
-        "description": "Pâte sablée, crème, pignons"
-       },
-       "es": {
-        "name": "Tarta de la abuela",
-        "description": "Masa quebrada, crema, piñones"
-       }
-      }
-     },
-     {
-      "id": "p2",
-      "name": "Bignè al pistacchio",
-      "description": "Tre pezzi",
-      "price": 4,
-      "allergens": [
-       "glutine",
-       "uova",
-       "latte",
-       "frutta"
-      ],
-      "diet": "veg",
-      "flags": [
-       "novita"
-      ],
-      "i18n": {
-       "en": {
-        "name": "Pistachio cream puffs",
-        "description": "Three pieces"
-       },
-       "fr": {
-        "name": "Choux à la pistache",
-        "description": "Trois pièces"
-       },
-       "es": {
-        "name": "Profiteroles de pistacho",
-        "description": "Tres piezas"
-       }
-      }
-     },
-     {
-      "id": "p3",
-      "name": "Crostata di frutta",
-      "description": "Frutta di stagione, crema leggera",
-      "price": 4.5,
-      "allergens": [
-       "glutine",
-       "uova",
-       "latte"
-      ],
-      "diet": "veg",
-      "flags": [
-       "stagione"
-      ],
-      "i18n": {
-       "en": {
-        "name": "Fruit tart",
-        "description": "Seasonal fruit, light custard"
-       },
-       "fr": {
-        "name": "Tarte aux fruits",
-        "description": "Fruits de saison, crème légère"
-       },
-       "es": {
-        "name": "Tarta de frutas",
-        "description": "Fruta de temporada, crema ligera"
-       }
-      }
-     }
-    ],
-    "i18n": {
-     "en": {
-      "title": "Pastries",
-      "subtitle": "Made right here, every day"
-     },
-     "fr": {
-      "title": "Pâtisserie",
-      "subtitle": "Faite ici même, chaque jour"
-     },
-     "es": {
-      "title": "Pastelería",
-      "subtitle": "Hecha aquí mismo, cada día"
-     }
-    }
-   },
-   {
-    "id": "caffe",
+    "id": "caffetteria",
     "title": "Caffetteria",
-    "subtitle": "",
+    "subtitle": "Miscela della casa, anche decaffeinato",
     "items": [
      {
       "id": "k1",
       "name": "Espresso",
-      "description": "Miscela della casa o monorigine",
+      "description": "",
       "price": 1.3,
       "allergens": [],
       "i18n": {
        "en": {
         "name": "Espresso",
-        "description": "House blend or single origin"
+        "description": ""
        },
        "fr": {
-        "name": "Espresso",
-        "description": "Mélange maison ou pure origine"
+        "name": "Expresso",
+        "description": ""
        },
        "es": {
         "name": "Espresso",
-        "description": "Mezcla de la casa u origen único"
+        "description": ""
        }
       }
      },
      {
       "id": "k2",
       "name": "Cappuccino",
-      "description": "Anche con latte vegetale",
+      "description": "Anche con latte d’avena",
       "price": 1.8,
       "allergens": [
        "latte"
@@ -277,39 +245,103 @@
       "i18n": {
        "en": {
         "name": "Cappuccino",
-        "description": "Plant milk also available"
+        "description": "Oat milk too"
        },
        "fr": {
         "name": "Cappuccino",
-        "description": "Aussi au lait végétal"
+        "description": "Aussi au lait d’avoine"
        },
        "es": {
         "name": "Capuchino",
-        "description": "También con bebida vegetal"
+        "description": "También con leche de avena"
        }
       }
      },
      {
       "id": "k3",
-      "name": "Cioccolata calda",
-      "description": "Densa, con panna a parte",
-      "price": 3.5,
+      "name": "Marocchino",
+      "description": "Espresso, cacao, schiuma di latte",
+      "price": 2,
       "allergens": [
        "latte"
       ],
-      "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Marocchino",
+        "description": "Espresso, cocoa, milk foam"
+       },
+       "fr": {
+        "name": "Marocchino",
+        "description": "Expresso, cacao, mousse de lait"
+       },
+       "es": {
+        "name": "Marocchino",
+        "description": "Espresso, cacao, espuma de leche"
+       }
+      }
+     },
+     {
+      "id": "k4",
+      "name": "Caffè shakerato",
+      "description": "Con ghiaccio e zucchero di canna",
+      "price": 3.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Shaken iced coffee",
+        "description": "With ice and cane sugar"
+       },
+       "fr": {
+        "name": "Café frappé",
+        "description": "Avec glace et sucre de canne"
+       },
+       "es": {
+        "name": "Café agitado",
+        "description": "Con hielo y azúcar de caña"
+       }
+      }
+     },
+     {
+      "id": "k5",
+      "name": "Cioccolata calda",
+      "description": "Densa, con panna",
+      "price": 4,
+      "allergens": [
+       "latte"
+      ],
       "i18n": {
        "en": {
         "name": "Hot chocolate",
-        "description": "Thick, cream on the side"
+        "description": "Thick, with cream"
        },
        "fr": {
         "name": "Chocolat chaud",
-        "description": "Épais, chantilly à part"
+        "description": "Épais, avec chantilly"
        },
        "es": {
         "name": "Chocolate caliente",
-        "description": "Espeso, nata aparte"
+        "description": "Espeso, con nata"
+       }
+      }
+     },
+     {
+      "id": "k6",
+      "name": "Tè e tisane",
+      "description": "Selezione di foglie sfuse",
+      "price": 3.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Tea and infusions",
+        "description": "Loose-leaf selection"
+       },
+       "fr": {
+        "name": "Thés et infusions",
+        "description": "Sélection de feuilles en vrac"
+       },
+       "es": {
+        "name": "Tés e infusiones",
+        "description": "Selección de hojas sueltas"
        }
       }
      }
@@ -317,14 +349,427 @@
     "i18n": {
      "en": {
       "title": "Coffee",
-      "subtitle": ""
+      "subtitle": "House blend, decaf too"
      },
      "fr": {
-      "title": "Caféterie",
-      "subtitle": ""
+      "title": "Cafés",
+      "subtitle": "Mélange maison, aussi décaféiné"
      },
      "es": {
       "title": "Cafetería",
+      "subtitle": "Mezcla de la casa, también descafeinado"
+     }
+    }
+   },
+   {
+    "id": "pasticceria",
+    "title": "Pasticceria",
+    "subtitle": "Monoporzioni e torte al taglio",
+    "items": [
+     {
+      "id": "p1",
+      "name": "Torta della nonna",
+      "description": "Frolla, crema al limone, pinoli",
+      "price": 4,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte",
+       "frutta"
+      ],
+      "flags": [
+       "consigliato"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Grandma’s cake",
+        "description": "Shortcrust, lemon custard, pine nuts"
+       },
+       "fr": {
+        "name": "Gâteau de la grand-mère",
+        "description": "Pâte sablée, crème au citron, pignons"
+       },
+       "es": {
+        "name": "Tarta de la abuela",
+        "description": "Masa quebrada, crema de limón, piñones"
+       }
+      }
+     },
+     {
+      "id": "p2",
+      "name": "Tiramisù",
+      "description": "Al cucchiaio, mascarpone e savoiardi",
+      "price": 5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Tiramisù",
+        "description": "By the spoon, mascarpone and ladyfingers"
+       },
+       "fr": {
+        "name": "Tiramisù",
+        "description": "À la cuillère, mascarpone et boudoirs"
+       },
+       "es": {
+        "name": "Tiramisú",
+        "description": "A cucharadas, mascarpone y bizcochos"
+       }
+      }
+     },
+     {
+      "id": "p3",
+      "name": "Cheesecake ai frutti di bosco",
+      "description": "",
+      "price": 4.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Berry cheesecake",
+        "description": ""
+       },
+       "fr": {
+        "name": "Cheesecake aux fruits des bois",
+        "description": ""
+       },
+       "es": {
+        "name": "Tarta de queso con frutos del bosque",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "p4",
+      "name": "Sacher",
+      "description": "Cioccolato fondente e albicocca",
+      "price": 4.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sachertorte",
+        "description": "Dark chocolate and apricot"
+       },
+       "fr": {
+        "name": "Sachertorte",
+        "description": "Chocolat noir et abricot"
+       },
+       "es": {
+        "name": "Tarta Sacher",
+        "description": "Chocolate negro y albaricoque"
+       }
+      }
+     },
+     {
+      "id": "p5",
+      "name": "Bignè assortiti",
+      "description": "Crema, cioccolato, caffè, al pezzo",
+      "price": 1.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Assorted cream puffs",
+        "description": "Custard, chocolate, coffee, each"
+       },
+       "fr": {
+        "name": "Choux assortis",
+        "description": "Crème, chocolat, café, à la pièce"
+       },
+       "es": {
+        "name": "Lionesas surtidas",
+        "description": "Crema, chocolate, café, por unidad"
+       }
+      }
+     },
+     {
+      "id": "p6",
+      "name": "Cannolo siciliano",
+      "description": "Ricotta di pecora, scorza d’arancia",
+      "price": 3.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Sicilian cannolo",
+        "description": "Sheep’s ricotta, orange peel"
+       },
+       "fr": {
+        "name": "Cannolo sicilien",
+        "description": "Ricotta de brebis, zeste d’orange"
+       },
+       "es": {
+        "name": "Canoli siciliano",
+        "description": "Requesón de oveja, piel de naranja"
+       }
+      }
+     },
+     {
+      "id": "p7",
+      "name": "Cupcake del giorno",
+      "description": "Chiedi il gusto al banco",
+      "price": 3.5,
+      "allergens": [
+       "glutine",
+       "uova",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Cupcake of the day",
+        "description": "Ask at the counter"
+       },
+       "fr": {
+        "name": "Cupcake du jour",
+        "description": "Demandez au comptoir"
+       },
+       "es": {
+        "name": "Cupcake del día",
+        "description": "Pregunta en el mostrador"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Pastries",
+      "subtitle": "Single portions and cakes by the slice"
+     },
+     "fr": {
+      "title": "Pâtisserie",
+      "subtitle": "Entremets individuels et gâteaux à la part"
+     },
+     "es": {
+      "title": "Pastelería",
+      "subtitle": "Porciones individuales y tartas por porción"
+     }
+    }
+   },
+   {
+    "id": "biscotteria",
+    "title": "Biscotteria",
+    "subtitle": "Al peso o in sacchetto regalo",
+    "items": [
+     {
+      "id": "g1",
+      "name": "Cantucci alle mandorle",
+      "description": "Sacchetto da 200 g",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "uova",
+       "frutta"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Almond cantucci",
+        "description": "200 g bag"
+       },
+       "fr": {
+        "name": "Cantucci aux amandes",
+        "description": "Sachet de 200 g"
+       },
+       "es": {
+        "name": "Cantucci de almendra",
+        "description": "Bolsa de 200 g"
+       }
+      }
+     },
+     {
+      "id": "g2",
+      "name": "Brutti ma buoni",
+      "description": "Nocciole e albume, al pezzo",
+      "price": 0.8,
+      "allergens": [
+       "uova",
+       "frutta"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Brutti ma buoni",
+        "description": "Hazelnut and egg white, each"
+       },
+       "fr": {
+        "name": "Brutti ma buoni",
+        "description": "Noisettes et blanc d’œuf, à la pièce"
+       },
+       "es": {
+        "name": "Brutti ma buoni",
+        "description": "Avellana y clara de huevo, por unidad"
+       }
+      }
+     },
+     {
+      "id": "g3",
+      "name": "Macaron",
+      "description": "Sei gusti, al pezzo",
+      "price": 1.6,
+      "allergens": [
+       "uova",
+       "frutta",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Macaron",
+        "description": "Six flavours, each"
+       },
+       "fr": {
+        "name": "Macaron",
+        "description": "Six parfums, à la pièce"
+       },
+       "es": {
+        "name": "Macaron",
+        "description": "Seis sabores, por unidad"
+       }
+      }
+     },
+     {
+      "id": "g4",
+      "name": "Ciambelline al vino",
+      "description": "Sacchetto da 150 g",
+      "price": 4.5,
+      "allergens": [
+       "glutine",
+       "solfiti"
+      ],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Wine rings",
+        "description": "150 g bag"
+       },
+       "fr": {
+        "name": "Couronnes au vin",
+        "description": "Sachet de 150 g"
+       },
+       "es": {
+        "name": "Rosquillas al vino",
+        "description": "Bolsa de 150 g"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Biscuits",
+      "subtitle": "By weight or in a gift bag"
+     },
+     "fr": {
+      "title": "Biscuiterie",
+      "subtitle": "Au poids ou en sachet cadeau"
+     },
+     "es": {
+      "title": "Galletas",
+      "subtitle": "Al peso o en bolsa de regalo"
+     }
+    }
+   },
+   {
+    "id": "gelateria",
+    "title": "Gelati e coppe",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "i1",
+      "name": "Cono due gusti",
+      "description": "Con panna a richiesta",
+      "price": 3,
+      "allergens": [
+       "latte",
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Two-scoop cone",
+        "description": "Whipped cream on request"
+       },
+       "fr": {
+        "name": "Cornet deux boules",
+        "description": "Chantilly sur demande"
+       },
+       "es": {
+        "name": "Cucurucho de dos bolas",
+        "description": "Nata a petición"
+       }
+      }
+     },
+     {
+      "id": "i2",
+      "name": "Coppetta tre gusti",
+      "description": "",
+      "price": 4,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Three-scoop cup",
+        "description": ""
+       },
+       "fr": {
+        "name": "Coupe trois boules",
+        "description": ""
+       },
+       "es": {
+        "name": "Tarrina de tres bolas",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "i3",
+      "name": "Affogato al caffè",
+      "description": "Fiordilatte ed espresso caldo",
+      "price": 4.5,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Affogato",
+        "description": "Fior di latte and hot espresso"
+       },
+       "fr": {
+        "name": "Affogato au café",
+        "description": "Fior di latte et expresso chaud"
+       },
+       "es": {
+        "name": "Affogato",
+        "description": "Fior di latte y espresso caliente"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Gelato and sundaes",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Glaces et coupes",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Helados y copas",
       "subtitle": ""
      }
     }
@@ -332,69 +777,109 @@
    {
     "id": "aperitivo",
     "title": "Aperitivo",
-    "subtitle": "Dalle 18",
+    "subtitle": "Dalle 17, con stuzzichini",
     "items": [
      {
       "id": "a1",
       "name": "Spritz",
-      "description": "Con stuzzichini",
+      "description": "Aperol o Campari",
+      "price": 7,
+      "allergens": [
+       "solfiti"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Spritz",
+        "description": "Aperol or Campari"
+       },
+       "fr": {
+        "name": "Spritz",
+        "description": "Aperol ou Campari"
+       },
+       "es": {
+        "name": "Spritz",
+        "description": "Aperol o Campari"
+       }
+      }
+     },
+     {
+      "id": "a2",
+      "name": "Calice di prosecco",
+      "description": "",
       "price": 6,
       "allergens": [
        "solfiti"
       ],
       "i18n": {
        "en": {
-        "name": "Spritz",
-        "description": "With nibbles"
+        "name": "Glass of prosecco",
+        "description": ""
        },
        "fr": {
-        "name": "Spritz",
-        "description": "Avec amuse-bouches"
+        "name": "Verre de prosecco",
+        "description": ""
        },
        "es": {
-        "name": "Spritz",
-        "description": "Con aperitivos"
+        "name": "Copa de prosecco",
+        "description": ""
        }
       }
      },
      {
-      "id": "a2",
-      "name": "Calice di vino",
-      "description": "Bianco o rosso toscano",
+      "id": "a3",
+      "name": "Analcolico alla frutta",
+      "description": "Pesca, lime, soda",
       "price": 5,
-      "allergens": [
-       "solfiti"
-      ],
+      "allergens": [],
       "i18n": {
        "en": {
-        "name": "Glass of wine",
-        "description": "Tuscan white or red"
+        "name": "Fruit mocktail",
+        "description": "Peach, lime, soda"
        },
        "fr": {
-        "name": "Verre de vin",
-        "description": "Blanc ou rouge de Toscane"
+        "name": "Cocktail sans alcool aux fruits",
+        "description": "Pêche, citron vert, soda"
        },
        "es": {
-        "name": "Copa de vino",
-        "description": "Blanco o tinto toscano"
+        "name": "Cóctel sin alcohol de fruta",
+        "description": "Melocotón, lima, soda"
+       }
+      }
+     },
+     {
+      "id": "a4",
+      "name": "Spremuta d’arancia",
+      "description": "",
+      "price": 4,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Fresh orange juice",
+        "description": ""
+       },
+       "fr": {
+        "name": "Jus d’orange pressé",
+        "description": ""
+       },
+       "es": {
+        "name": "Zumo de naranja natural",
+        "description": ""
        }
       }
      }
     ],
-    "from": 18,
-    "to": 20,
     "i18n": {
      "en": {
       "title": "Aperitivo",
-      "subtitle": "From 6 pm"
+      "subtitle": "From 5 pm, with nibbles"
      },
      "fr": {
       "title": "Apéritif",
-      "subtitle": "Dès 18h"
+      "subtitle": "Dès 17h, avec amuse-bouches"
      },
      "es": {
       "title": "Aperitivo",
-      "subtitle": "Desde las 18"
+      "subtitle": "Desde las 17 h, con picoteo"
      }
     }
    }

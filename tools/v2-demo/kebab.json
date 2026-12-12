@@ -1,5 +1,5 @@
 {
- "slug": "bosforo",
+ "slug": "kebab",
  "name": "Bosforo Kebab",
  "city": "Bologna",
  "lang": "it",
@@ -11,6 +11,8 @@
   "phone": "+39 000 000 0000",
   "website": "https://example.com",
   "instagram": "https://instagram.com/example",
+  "facebook": "https://facebook.com/example",
+  "whatsapp": "+39 000 000 0000",
   "i18n": {
    "en": {
     "kicker": "Kebab and street food",
@@ -92,9 +94,128 @@
      },
      {
       "id": "k3",
+      "name": "Dürüm pollo",
+      "description": "Pollo marinato al limone, cipolla rossa, sumac",
+      "price": 7,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Chicken dürüm",
+        "description": "Lemon-marinated chicken, red onion, sumac"
+       },
+       "fr": {
+        "name": "Dürüm poulet",
+        "description": "Poulet mariné au citron, oignon rouge, sumac"
+       },
+       "es": {
+        "name": "Dürüm de pollo",
+        "description": "Pollo marinado al limón, cebolla roja, zumaque"
+       }
+      }
+     },
+     {
+      "id": "k4",
+      "name": "Kebab al piatto",
+      "description": "Carne, riso, insalata, patatine e salse",
+      "price": 11,
+      "allergens": [
+       "latte",
+       "sesamo"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Kebab plate",
+        "description": "Meat, rice, salad, fries and sauces"
+       },
+       "fr": {
+        "name": "Assiette kebab",
+        "description": "Viande, riz, salade, frites et sauces"
+       },
+       "es": {
+        "name": "Kebab al plato",
+        "description": "Carne, arroz, ensalada, patatas y salsas"
+       }
+      }
+     },
+     {
+      "id": "k5",
+      "name": "Box kebab",
+      "description": "Carne, patatine e salse in vaschetta",
+      "price": 8,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Kebab box",
+        "description": "Meat, fries and sauces in a box"
+       },
+       "fr": {
+        "name": "Box kebab",
+        "description": "Viande, frites et sauces en barquette"
+       },
+       "es": {
+        "name": "Caja de kebab",
+        "description": "Carne, patatas y salsas en caja"
+       }
+      }
+     },
+     {
+      "id": "k6",
+      "name": "Iskender",
+      "description": "Kebab su pane pide, salsa di pomodoro, burro e yogurt",
+      "price": 13,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "flags": [
+       "novita"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Iskender",
+        "description": "Kebab on pide bread, tomato sauce, butter and yogurt"
+       },
+       "fr": {
+        "name": "Iskender",
+        "description": "Kebab sur pain pide, sauce tomate, beurre et yaourt"
+       },
+       "es": {
+        "name": "Iskender",
+        "description": "Kebab sobre pan pide, salsa de tomate, mantequilla y yogur"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Kebab",
+      "subtitle": "In pita or dürüm wrap"
+     },
+     "fr": {
+      "title": "Kebab",
+      "subtitle": "En pain pita ou en dürüm"
+     },
+     "es": {
+      "title": "Kebab",
+      "subtitle": "En pan de pita o en dürüm"
+     }
+    }
+   },
+   {
+    "id": "griglia",
+    "title": "Dalla griglia",
+    "subtitle": "Spiedini sulla brace di carbone",
+    "items": [
+     {
+      "id": "g1",
       "name": "Adana kebab",
       "description": "Spiedino di agnello speziato, bulgur",
-      "price": 10,
+      "price": 12,
       "allergens": [
        "glutine"
       ],
@@ -113,20 +234,92 @@
         "description": "Brocheta de cordero especiada, bulgur"
        }
       }
+     },
+     {
+      "id": "g2",
+      "name": "Shish tavuk",
+      "description": "Spiedino di pollo allo yogurt, riso pilaf",
+      "price": 11,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Shish tavuk",
+        "description": "Yogurt chicken skewer, pilaf rice"
+       },
+       "fr": {
+        "name": "Shish tavuk",
+        "description": "Brochette de poulet au yaourt, riz pilaf"
+       },
+       "es": {
+        "name": "Shish tavuk",
+        "description": "Brocheta de pollo al yogur, arroz pilaf"
+       }
+      }
+     },
+     {
+      "id": "g3",
+      "name": "Köfte",
+      "description": "Polpette di manzo alla griglia, peperoni",
+      "price": 11,
+      "allergens": [
+       "glutine",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Köfte",
+        "description": "Grilled beef meatballs, peppers"
+       },
+       "fr": {
+        "name": "Köfte",
+        "description": "Boulettes de bœuf grillées, poivrons"
+       },
+       "es": {
+        "name": "Köfte",
+        "description": "Albóndigas de ternera a la parrilla, pimientos"
+       }
+      }
+     },
+     {
+      "id": "g4",
+      "name": "Grigliata mista",
+      "description": "Adana, shish, köfte, per due",
+      "price": 26,
+      "allergens": [
+       "glutine",
+       "latte",
+       "uova"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Mixed grill",
+        "description": "Adana, shish, köfte, for two"
+       },
+       "fr": {
+        "name": "Grillade mixte",
+        "description": "Adana, shish, köfte, pour deux"
+       },
+       "es": {
+        "name": "Parrillada mixta",
+        "description": "Adana, shish, köfte, para dos"
+       }
+      }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Kebab",
-      "subtitle": "In pita or dürüm wrap"
+      "title": "From the grill",
+      "subtitle": "Skewers over charcoal"
      },
      "fr": {
-      "title": "Kebab",
-      "subtitle": "En pain pita ou en dürüm"
+      "title": "Du gril",
+      "subtitle": "Brochettes sur braise de charbon"
      },
      "es": {
-      "title": "Kebab",
-      "subtitle": "En pan de pita o en dürüm"
+      "title": "De la parrilla",
+      "subtitle": "Brochetas a la brasa de carbón"
      }
     }
    },
@@ -162,36 +355,84 @@
      },
      {
       "id": "v2",
-      "name": "Halloumi alla griglia",
-      "description": "Verdure, menta, melograno",
+      "name": "Dürüm halloumi",
+      "description": "Halloumi alla piastra, verdure, menta",
       "price": 7.5,
       "allergens": [
-       "latte",
-       "glutine"
+       "glutine",
+       "latte"
       ],
       "diet": "veg",
+      "i18n": {
+       "en": {
+        "name": "Halloumi dürüm",
+        "description": "Grilled halloumi, vegetables, mint"
+       },
+       "fr": {
+        "name": "Dürüm halloumi",
+        "description": "Halloumi grillé, légumes, menthe"
+       },
+       "es": {
+        "name": "Dürüm de halloumi",
+        "description": "Halloumi a la plancha, verduras, menta"
+       }
+      }
+     },
+     {
+      "id": "v3",
+      "name": "Piatto mezze",
+      "description": "Hummus, baba ganoush, tabulè, falafel, pane",
+      "price": 12,
+      "allergens": [
+       "glutine",
+       "sesamo"
+      ],
+      "diet": "vegan",
       "flags": [
-       "novita"
+       "consigliato"
       ],
       "i18n": {
        "en": {
-        "name": "Grilled halloumi",
-        "description": "Vegetables, mint, pomegranate"
+        "name": "Mezze plate",
+        "description": "Hummus, baba ganoush, tabbouleh, falafel, bread"
        },
        "fr": {
-        "name": "Halloumi grillé",
-        "description": "Légumes, menthe, grenade"
+        "name": "Assiette mezzé",
+        "description": "Houmous, baba ganoush, taboulé, falafels, pain"
        },
        "es": {
-        "name": "Halloumi a la plancha",
-        "description": "Verduras, menta, granada"
+        "name": "Plato de mezze",
+        "description": "Hummus, baba ganoush, tabulé, falafel, pan"
+       }
+      }
+     },
+     {
+      "id": "v4",
+      "name": "Lahmacun",
+      "description": "Pizza turca sottile, carne macinata, prezzemolo, limone",
+      "price": 6,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Lahmacun",
+        "description": "Thin Turkish pizza, minced meat, parsley, lemon"
+       },
+       "fr": {
+        "name": "Lahmacun",
+        "description": "Pizza turque fine, viande hachée, persil, citron"
+       },
+       "es": {
+        "name": "Lahmacun",
+        "description": "Pizza turca fina, carne picada, perejil, limón"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Falafel and veggie",
+      "title": "Falafel and veg",
       "subtitle": ""
      },
      "fr": {
@@ -199,107 +440,386 @@
       "subtitle": ""
      },
      "es": {
-      "title": "Falafel y veggie",
+      "title": "Falafel y veg",
       "subtitle": ""
      }
     }
    },
    {
-    "id": "piatti",
-    "title": "Al piatto",
-    "subtitle": "Con riso, insalata e patatine",
+    "id": "contorni",
+    "title": "Contorni e salse",
+    "subtitle": "",
     "items": [
      {
-      "id": "p1",
-      "name": "Piatto kebab",
-      "description": "Doppia carne",
-      "price": 11,
+      "id": "s1",
+      "name": "Patatine fritte",
+      "description": "",
+      "price": 3.5,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Fries",
+        "description": ""
+       },
+       "fr": {
+        "name": "Frites",
+        "description": ""
+       },
+       "es": {
+        "name": "Patatas fritas",
+        "description": ""
+       }
+      }
+     },
+     {
+      "id": "s2",
+      "name": "Patatine kebab",
+      "description": "Con carne, salsa yogurt e piccante",
+      "price": 6.5,
+      "allergens": [
+       "latte"
+      ],
+      "spicy": true,
+      "i18n": {
+       "en": {
+        "name": "Kebab fries",
+        "description": "With meat, yogurt and hot sauce"
+       },
+       "fr": {
+        "name": "Frites kebab",
+        "description": "Avec viande, sauce yaourt et piquante"
+       },
+       "es": {
+        "name": "Patatas kebab",
+        "description": "Con carne, salsa de yogur y picante"
+       }
+      }
+     },
+     {
+      "id": "s3",
+      "name": "Riso pilaf",
+      "description": "Al burro con orzo tostato",
+      "price": 3.5,
+      "allergens": [
+       "glutine",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Pilaf rice",
+        "description": "Buttered with toasted orzo"
+       },
+       "fr": {
+        "name": "Riz pilaf",
+        "description": "Au beurre et orzo grillé"
+       },
+       "es": {
+        "name": "Arroz pilaf",
+        "description": "Con mantequilla y orzo tostado"
+       }
+      }
+     },
+     {
+      "id": "s4",
+      "name": "Insalata çoban",
+      "description": "Pomodoro, cetriolo, cipolla, prezzemolo",
+      "price": 4.5,
+      "allergens": [],
+      "diet": "vegan",
+      "i18n": {
+       "en": {
+        "name": "Çoban salad",
+        "description": "Tomato, cucumber, onion, parsley"
+       },
+       "fr": {
+        "name": "Salade çoban",
+        "description": "Tomate, concombre, oignon, persil"
+       },
+       "es": {
+        "name": "Ensalada çoban",
+        "description": "Tomate, pepino, cebolla, perejil"
+       }
+      }
+     },
+     {
+      "id": "s5",
+      "name": "Salse",
+      "description": "Yogurt, aglio, piccante, tahina",
+      "price": 0.5,
       "allergens": [
        "latte",
        "sesamo"
       ],
       "i18n": {
        "en": {
-        "name": "Kebab plate",
-        "description": "Double meat"
+        "name": "Sauces",
+        "description": "Yogurt, garlic, hot, tahini"
        },
        "fr": {
-        "name": "Assiette kebab",
-        "description": "Double viande"
+        "name": "Sauces",
+        "description": "Yaourt, ail, piquante, tahini"
        },
        "es": {
-        "name": "Plato de kebab",
-        "description": "Doble carne"
-       }
-      }
-     },
-     {
-      "id": "p2",
-      "name": "Iskender",
-      "description": "Kebab su pane, salsa di pomodoro, yogurt, burro",
-      "price": 12,
-      "allergens": [
-       "glutine",
-       "latte"
-      ],
-      "i18n": {
-       "en": {
-        "name": "Iskender",
-        "description": "Kebab on bread, tomato sauce, yogurt, butter"
-       },
-       "fr": {
-        "name": "Iskender",
-        "description": "Kebab sur pain, sauce tomate, yaourt, beurre"
-       },
-       "es": {
-        "name": "Iskender",
-        "description": "Kebab sobre pan, salsa de tomate, yogur, mantequilla"
-       }
-      }
-     },
-     {
-      "id": "p3",
-      "name": "Baklava",
-      "description": "Tre pezzi, pistacchio",
-      "price": 4,
-      "allergens": [
-       "glutine",
-       "frutta",
-       "latte"
-      ],
-      "diet": "veg",
-      "i18n": {
-       "en": {
-        "name": "Baklava",
-        "description": "Three pieces, pistachio"
-       },
-       "fr": {
-        "name": "Baklava",
-        "description": "Trois pièces, pistache"
-       },
-       "es": {
-        "name": "Baklava",
-        "description": "Tres piezas, pistacho"
+        "name": "Salsas",
+        "description": "Yogur, ajo, picante, tahini"
        }
       }
      }
     ],
     "i18n": {
      "en": {
-      "title": "Plates",
-      "subtitle": "With rice, salad and fries"
+      "title": "Sides and sauces",
+      "subtitle": ""
      },
      "fr": {
-      "title": "Assiettes",
-      "subtitle": "Avec riz, salade et frites"
+      "title": "Accompagnements et sauces",
+      "subtitle": ""
      },
      "es": {
-      "title": "Platos",
-      "subtitle": "Con arroz, ensalada y patatas"
+      "title": "Guarniciones y salsas",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "dolci",
+    "title": "Dolci",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "d1",
+      "name": "Baklava",
+      "description": "Pasta fillo, pistacchi, sciroppo",
+      "price": 4,
+      "allergens": [
+       "glutine",
+       "frutta",
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Baklava",
+        "description": "Filo pastry, pistachios, syrup"
+       },
+       "fr": {
+        "name": "Baklava",
+        "description": "Pâte filo, pistaches, sirop"
+       },
+       "es": {
+        "name": "Baklava",
+        "description": "Pasta filo, pistachos, almíbar"
+       }
+      }
+     },
+     {
+      "id": "d2",
+      "name": "Künefe",
+      "description": "Kadaifi croccante e formaggio filante, caldo",
+      "price": 6,
+      "allergens": [
+       "glutine",
+       "latte",
+       "frutta"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Künefe",
+        "description": "Crisp kadaifi and melting cheese, warm"
+       },
+       "fr": {
+        "name": "Künefe",
+        "description": "Kadaïf croustillant et fromage fondant, chaud"
+       },
+       "es": {
+        "name": "Künefe",
+        "description": "Kadaifi crujiente y queso fundido, caliente"
+       }
+      }
+     },
+     {
+      "id": "d3",
+      "name": "Lokum",
+      "description": "Quattro pezzi, rosa e pistacchio",
+      "price": 3,
+      "allergens": [
+       "frutta"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Lokum",
+        "description": "Four pieces, rose and pistachio"
+       },
+       "fr": {
+        "name": "Loukoum",
+        "description": "Quatre pièces, rose et pistache"
+       },
+       "es": {
+        "name": "Lokum",
+        "description": "Cuatro piezas, rosa y pistacho"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Desserts",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Postres",
+      "subtitle": ""
+     }
+    }
+   },
+   {
+    "id": "bere",
+    "title": "Da bere",
+    "subtitle": "",
+    "items": [
+     {
+      "id": "b1",
+      "name": "Ayran",
+      "description": "Yogurt salato da bere",
+      "price": 2.5,
+      "allergens": [
+       "latte"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Ayran",
+        "description": "Salted yogurt drink"
+       },
+       "fr": {
+        "name": "Ayran",
+        "description": "Yaourt salé à boire"
+       },
+       "es": {
+        "name": "Ayran",
+        "description": "Yogur salado para beber"
+       }
+      }
+     },
+     {
+      "id": "b2",
+      "name": "Tè turco",
+      "description": "Nel bicchierino a tulipano",
+      "price": 2,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Turkish tea",
+        "description": "In a tulip glass"
+       },
+       "fr": {
+        "name": "Thé turc",
+        "description": "Dans le petit verre tulipe"
+       },
+       "es": {
+        "name": "Té turco",
+        "description": "En vasito de tulipán"
+       }
+      }
+     },
+     {
+      "id": "b3",
+      "name": "Bibite",
+      "description": "In lattina",
+      "price": 2.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Soft drinks",
+        "description": "Can"
+       },
+       "fr": {
+        "name": "Boissons fraîches",
+        "description": "Canette"
+       },
+       "es": {
+        "name": "Refrescos",
+        "description": "Lata"
+       }
+      }
+     },
+     {
+      "id": "b4",
+      "name": "Birra",
+      "description": "Efes, 0,33 l",
+      "price": 4,
+      "allergens": [
+       "glutine"
+      ],
+      "i18n": {
+       "en": {
+        "name": "Beer",
+        "description": "Efes, 0.33 l"
+       },
+       "fr": {
+        "name": "Bière",
+        "description": "Efes, 0,33 l"
+       },
+       "es": {
+        "name": "Cerveza",
+        "description": "Efes, 0,33 l"
+       }
+      }
+     },
+     {
+      "id": "b5",
+      "name": "Acqua",
+      "description": "0,5 l",
+      "price": 1.5,
+      "allergens": [],
+      "i18n": {
+       "en": {
+        "name": "Water",
+        "description": "0.5 l"
+       },
+       "fr": {
+        "name": "Eau",
+        "description": "0,5 l"
+       },
+       "es": {
+        "name": "Agua",
+        "description": "0,5 l"
+       }
+      }
+     }
+    ],
+    "i18n": {
+     "en": {
+      "title": "Drinks",
+      "subtitle": ""
+     },
+     "fr": {
+      "title": "Boissons",
+      "subtitle": ""
+     },
+     "es": {
+      "title": "Bebidas",
+      "subtitle": ""
      }
     }
    }
   ],
-  "extras": {}
+  "extras": {
+   "note": "Carne **halal**. Pane pita anche **senza glutine** su richiesta.",
+   "i18n": {
+    "en": {
+     "note": "**Halal** meat. Pita also **gluten-free** on request."
+    },
+    "fr": {
+     "note": "Viande **halal**. Pain pita aussi **sans gluten** sur demande."
+    },
+    "es": {
+     "note": "Carne **halal**. Pan de pita también **sin gluten** bajo pedido."
+    }
+   }
+  }
  }
 }

@@ -73,12 +73,12 @@
    "fr": "bistrot frais, menu en 4 langues"
   },
   "desc": {
-   "it": "Bistrot fresco: testata verde a righe con gli spicchi d’arancia e di lime, bordo arancio e schede leggere.",
-   "en": "Fresh bistro: striped green header with orange and lime slices, an orange border and light cards.",
-   "es": "Bistró fresco: cabecera verde a rayas con gajos de naranja y lima, borde naranja y fichas ligeras.",
-   "pt": "Bistrô fresco: cabeçalho verde às riscas com gomos de laranja e lima, orla laranja e cartões leves.",
-   "de": "Frisches Bistro: grün gestreifter Kopf mit Orangen- und Limettenscheiben, orangefarbener Rand und leichte Karten.",
-   "fr": "Bistrot frais : en-tête vert rayé avec quartiers d’orange et de citron vert, bordure orange et fiches légères."
+   "it": "Bistrot fresco: in testata la tenda da bistrot a righe verdi e arancio con la balza a smerli, il nome centrato sulla carta e schede leggere.",
+   "en": "Fresh bistro: the header is a green and orange striped bistro awning with a scalloped edge, the name centred on the paper and light cards.",
+   "es": "Bistró fresco: en la cabecera, el toldo de bistró a rayas verdes y naranjas con el borde festoneado, el nombre centrado sobre el papel y fichas ligeras.",
+   "pt": "Bistrô fresco: no cabeçalho, o toldo de bistrô às riscas verdes e laranja com a orla recortada, o nome centrado no papel e cartões leves.",
+   "de": "Frisches Bistro: im Kopf die grün-orange gestreifte Bistro-Markise mit gewelltem Saum, der Name mittig auf dem Papier und leichte Karten.",
+   "fr": "Bistrot frais : en en-tête, le store de bistrot rayé vert et orange au bord festonné, le nom centré sur le papier et des fiches légères."
   },
   "tags": {
    "it": [
@@ -415,12 +415,12 @@
    "fr": "burger, style labo, menu en 4 langues"
   },
   "desc": {
-   "it": "Hamburgeria da laboratorio: testata su carta millimetrata, quote tecniche sotto il nome e il timbro «testato»; prezzi su bollini rossi.",
-   "en": "Lab-style burger bar: graph-paper header, technical dimensions under the name and a “tested” stamp; prices on red stickers.",
-   "es": "Hamburguesería de laboratorio: cabecera en papel milimetrado, cotas técnicas bajo el nombre y el sello «probado»; precios en pegatinas rojas.",
-   "pt": "Hamburgueria de laboratório: cabeçalho em papel milimétrico, cotas técnicas sob o nome e o carimbo «testado»; preços em autocolantes vermelhos.",
-   "de": "Burgerladen im Labor-Stil: Kopf auf Millimeterpapier, technische Maße unter dem Namen und ein „Getestet“-Stempel; Preise auf roten Stickern.",
-   "fr": "Burger façon labo : en-tête sur papier millimétré, cotes techniques sous le nom et tampon « testé » ; prix sur pastilles rouges."
+   "it": "Hamburgeria pop: fondo rosso a retino come un fumetto, l’esplosione gialla, il nome bianco col contorno nero e lo slogan nella nuvoletta; prezzi su bollini rossi.",
+   "en": "Pop burger bar: a red halftone background like a comic, a yellow burst, the name in white with a black outline and the slogan in a speech bubble; prices on red stickers.",
+   "es": "Hamburguesería pop: fondo rojo de trama como un cómic, la explosión amarilla, el nombre blanco con contorno negro y el eslogan en un bocadillo; precios en pegatinas rojas.",
+   "pt": "Hamburgueria pop: fundo vermelho com retícula como uma banda desenhada, a explosão amarela, o nome branco com contorno preto e o slogan num balão; preços em autocolantes vermelhos.",
+   "de": "Pop-Burgerladen: roter Rastergrund wie im Comic, gelbe Explosion, der Name weiß mit schwarzer Kontur und der Slogan in der Sprechblase; Preise auf roten Stickern.",
+   "fr": "Burger pop : fond rouge tramé comme une BD, l’explosion jaune, le nom blanc au contour noir et le slogan dans une bulle ; prix sur pastilles rouges."
   },
   "tags": {
    "it": [
