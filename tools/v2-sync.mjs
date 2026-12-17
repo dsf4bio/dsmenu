@@ -64,6 +64,12 @@ const SITE = {
   fr: { title: 'Modèle de menu digital (exemple)', band: 'MODÈLE DE DÉMONSTRATION · plats, prix et informations sont fictifs', locale: 'fr_FR', cta: 'Essayez-le sur votre téléphone, 30 jours gratuits.' },
 };
 const MENU_LANG = { it: 'it', fr: 'fr', en: 'en', es: 'es', de: 'en', pt: 'en' };
+const SHARE_TEXT = {
+  de: { share: 'Speisekarte teilen', copyLink: 'Link kopieren', linkCopied: 'Link kopiert',
+    copyFailed: 'Automatisches Kopieren nicht möglich. Link auswählen und kopieren.' },
+  pt: { share: 'Partilhar o menu', copyLink: 'Copiar ligação', linkCopied: 'Ligação copiada',
+    copyFailed: 'Não foi possível copiar automaticamente. Selecione e copie a ligação.' },
+};
 const page = (code, l) => (l === 'it' ? `/${code}` : `/${l}/${code}`);
 const abs = (code, l) => `https://dsfabio.com${page(code, l)}`;
 
@@ -73,7 +79,7 @@ for (const code of CODES) {
   demo.info = { instagram: 'https://instagram.com/example', facebook: 'https://facebook.com/example', whatsapp: '+39 000 000 0000', ...(demo.info || {}) };
   for (const l of SITE_LANGS) {
     const S = SITE[l];
-    let h = renderV2({ ...structuredClone(demo), ...(theme.venue || {}), slug: code, theme: code }, { theme: code, lang: MENU_LANG[l], basePath: '/x', demoLogo: theme.logo });
+    let h = renderV2({ ...structuredClone(demo), ...(theme.venue || {}), slug: code, theme: code }, { theme: code, lang: MENU_LANG[l], basePath: '/x', demoLogo: theme.logo, shareText: SHARE_TEXT[l], sharePath: page(code, l) });
     for (const ml of ['it', 'fr', 'en', 'es']) h = h.split(`href="/x${ml === 'it' ? '' : `?lang=${ml}`}"`).join(`href="${page(code, ml)}"`);
     h = h.replace(/"langUrls":\{[^}]*\}/, `"langUrls":${JSON.stringify(Object.fromEntries(['it', 'fr', 'en', 'es'].map((ml) => [ml, page(code, ml)])))}`);
     const title = `${theme.label} · ${S.title} | DS Service`;

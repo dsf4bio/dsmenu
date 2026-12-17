@@ -41,7 +41,7 @@
   /* ---------- condivisione della pagina aperta ---------- */
   var shareOpen = $('[data-share-open]'), shareDlg = $('#share');
   if (shareOpen && shareDlg) {
-    var shareUrl = new URL(location.href);
+    var shareUrl = new URL(C.sharePath || location.href, location.href);
     shareUrl.hash = '';
     var shareLink = shareUrl.href;
     var shareStatus = $('[data-share-status]', shareDlg), shareInput = $('[data-share-link]', shareDlg);

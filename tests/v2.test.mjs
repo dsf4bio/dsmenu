@@ -177,6 +177,16 @@ test('condivisione: URL corrente, copia e ripiego quando gli appunti non sono di
   assert.equal(input.selected, true);
 });
 
+test('demo: testi di condivisione nella lingua del sito senza cambiare la lingua del menu', () => {
+  const shareText = { share: 'Speisekarte teilen', copyLink: 'Link kopieren', linkCopied: 'Link kopiert', copyFailed: 'Fehler' };
+  const h = renderV2(clone(), { theme: THEMES[0], lang: 'en', shareText, sharePath: '/de/mdc-101' });
+  assert.match(h, /<html lang="en"/);
+  assert.match(h, /aria-label="Speisekarte teilen"/);
+  assert.match(h, />Link kopieren<\/span>/);
+  assert.match(h, /"linkCopied":"Link kopiert"/);
+  assert.match(h, /"sharePath":"\/de\/mdc-101"/);
+});
+
 test('etichette tradotte se ci sono; segno "new" dell\'editor = Novità', () => {
   const r = clone();
   r.data.sections[0].items[0].i18n.en.labels = ['To share'];

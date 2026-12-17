@@ -322,13 +322,13 @@ function footer(r, ctx) {
 /**
  * @param r      risposta di menu_public / menu_preview / lia_preview_public
  * @param opts   { theme, lang (richiesta con ?lang=), preview (non indicizzata), band (fascia ANTEPRIMA), basePath,
- *                demoLogo (solo pagine dimostrative: /assets/loghi/<nome>.svg) }
+ *                demoLogo (solo pagine dimostrative: /assets/loghi/<nome>.svg), shareText e sharePath (solo demo) }
  */
-export function renderV2(r, { theme: themeName, lang: wanted, preview = false, band = preview, basePath, demoLogo } = {}) {
+export function renderV2(r, { theme: themeName, lang: wanted, preview = false, band = preview, basePath, demoLogo, shareText, sharePath } = {}) {
   const theme = V2_THEMES[themeName];
   const base = baseLang(r.lang);
   const lang = UI_LANGS.includes(wanted) ? wanted : base;
-  const t = T[lang];
+  const t = shareText ? { ...T[lang], ...shareText } : T[lang];
   const path0 = basePath || `/${r.slug}`;
   const ctx = { lang, base, t, theme, basePath: path0, price: priceFmt(lang), demoLogo: typeof demoLogo === 'string' && /^\/assets\/loghi\/[a-z0-9-]+\.svg$/.test(demoLogo) ? demoLogo : '' };
   const { index, body } = sections(r, ctx);
@@ -348,6 +348,7 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
   // per il telefono: solo le scritte che servono allo script
   const client = {
     slug: r.slug, lang, base,
+    ...(sharePath ? { sharePath } : {}),
     t: { hidden1: t.hidden1, hiddenN: t.hiddenN, allergens: t.allergens, noAllergens: t.noAllergens, add: t.add, added: t.added,
       remove: t.remove, noResults: t.noResults, readIn: Object.fromEntries(UI_LANGS.map((l) => [l, T[l].readIn])), close: t.close,
       linkCopied: t.linkCopied, copyFailed: t.copyFailed },
