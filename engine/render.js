@@ -95,6 +95,7 @@ function masthead(r, ctx) {
   const logo = logoSrc ? `<img class="mast-logo" src="${esc(logoSrc)}" alt="" width="64" height="64" decoding="async">` : '';
   // niente copertina: la testata è il nome del locale, composto dal modello
   return `<header class="mast">
+  <button type="button" class="share-open" data-share-open aria-label="${t.share}" aria-haspopup="dialog" aria-controls="share" hidden>${UI_ICONS.share}</button>
   <div class="mast-top">
     <p class="mast-kicker">${logo}${kicker.html ? withLang(kicker, base) : `<span>${t.menu}</span>`}</p>
     ${langSwitch(lang, ctx.basePath, base)}
@@ -245,7 +246,19 @@ function filtersDialog(ctx) {
 
 function otherDialogs(ctx) {
   const { t } = ctx;
-  return `<dialog class="sheet sheet-dish" id="dish" aria-labelledby="dish-t">
+  return `<dialog class="sheet" id="share" aria-labelledby="share-t">
+  <div class="sheet-in">
+    <header class="sheet-h"><h2 id="share-t">${t.share}</h2><button type="button" class="sheet-x" data-close aria-label="${t.close}">${UI_ICONS.close}</button></header>
+    <div class="share-options">
+      <a data-share-facebook target="_blank" rel="noopener noreferrer">${SOCIAL_ICONS.facebook}<span>Facebook</span></a>
+      <a data-share-whatsapp target="_blank" rel="noopener noreferrer">${SOCIAL_ICONS.whatsapp}<span>WhatsApp</span></a>
+      <button type="button" data-share-copy>${UI_ICONS.web}<span>${t.copyLink}</span></button>
+    </div>
+    <p class="share-status" data-share-status role="status" aria-live="polite"></p>
+    <input class="share-link" data-share-link aria-label="${t.copyLink}" type="text" readonly hidden>
+  </div>
+</dialog>
+<dialog class="sheet sheet-dish" id="dish" aria-labelledby="dish-t">
   <div class="sheet-in">
     <header class="sheet-h"><p class="sd-k0" data-dish-sec></p><button type="button" class="sheet-x" data-close aria-label="${t.close}">${UI_ICONS.close}</button></header>
     <div data-dish-body></div>
@@ -336,7 +349,8 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
   const client = {
     slug: r.slug, lang, base,
     t: { hidden1: t.hidden1, hiddenN: t.hiddenN, allergens: t.allergens, noAllergens: t.noAllergens, add: t.add, added: t.added,
-      remove: t.remove, noResults: t.noResults, readIn: Object.fromEntries(UI_LANGS.map((l) => [l, T[l].readIn])), close: t.close },
+      remove: t.remove, noResults: t.noResults, readIn: Object.fromEntries(UI_LANGS.map((l) => [l, T[l].readIn])), close: t.close,
+      linkCopied: t.linkCopied, copyFailed: t.copyFailed },
     al: ALLERGEN_NAMES[lang], locale: lang,
     langUrls: Object.fromEntries(UI_LANGS.map((l) => [l, l === base ? path0 : `${path0}?lang=${l}`])),
   };

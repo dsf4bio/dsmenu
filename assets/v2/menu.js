@@ -38,6 +38,37 @@
     $$('[data-close]', dl).forEach(function (b) { b.addEventListener('click', function () { closeDlg(dl); }); });
   });
 
+  /* ---------- condivisione della pagina aperta ---------- */
+  var shareOpen = $('[data-share-open]'), shareDlg = $('#share');
+  if (shareOpen && shareDlg) {
+    var shareUrl = new URL(location.href);
+    shareUrl.hash = '';
+    var shareLink = shareUrl.href;
+    var shareStatus = $('[data-share-status]', shareDlg), shareInput = $('[data-share-link]', shareDlg);
+    $('[data-share-facebook]', shareDlg).href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(shareLink);
+    $('[data-share-whatsapp]', shareDlg).href = 'https://wa.me/?text=' + encodeURIComponent(shareLink);
+    shareInput.value = shareLink;
+    shareOpen.hidden = false;
+    shareOpen.addEventListener('click', function () {
+      shareStatus.textContent = '';
+      shareInput.hidden = true;
+      openDlg(shareDlg);
+    });
+    $('[data-share-copy]', shareDlg).addEventListener('click', function () {
+      function manualCopy() {
+        shareStatus.textContent = T.copyFailed;
+        shareInput.hidden = false;
+        shareInput.focus();
+        shareInput.select();
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manualCopy(); return; }
+      navigator.clipboard.writeText(shareLink).then(function () {
+        shareInput.hidden = true;
+        shareStatus.textContent = T.linkCopied;
+      }, manualCopy);
+    });
+  }
+
   /* ---------- indice: sezione attiva ---------- */
   var idxLinks = $$('.idx a');
   var idxNav = $('.idx');

@@ -26,6 +26,7 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
   - `engine/i18n.js` – tutte le scritte fisse in **italiano, francese, inglese e spagnolo**, a chiavi.
     Il selettore in alto porta a `/<nome-locale>?lang=fr|en|es`; ogni lingua ha il suo indirizzo collegato alle altre (`hreflang`).
     La lingua di partenza è quella del cliente; un telefono in un'altra lingua riceve un suggerimento, mai un cambio automatico.
+  - Il pulsante di condivisione in alto a destra offre Facebook, WhatsApp e copia del link, nell'ordine. Condivide l'indirizzo della pagina aperta (anche le anteprime hanno link segreti).
   - Traduzioni dei piatti (le prepara Robert quando legge il PDF, si correggono dal gestionale): `sezione.i18n.<lingua>.{title, subtitle}`,
     `piatto.i18n.<lingua>.{name, description, labels}`, `info.i18n.<lingua>.{tagline, kicker, hours}`, `extras.i18n.<lingua>.note`,
     `extras.tasting.i18n.<lingua>.{title, note, items}`. Se una traduzione manca si vede il testo originale, segnato con la sua lingua.

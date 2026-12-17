@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { T, UI_LANGS, ALLERGEN_KEYS, ALLERGEN_NAMES } from '../engine/i18n.js';
 import { ALLERGEN_ICONS } from '../engine/icons.js';
 import { V2_THEMES } from '../engine/themes.js';
@@ -48,6 +49,10 @@ for (const theme of THEMES) {
       // scritte fisse nella lingua giusta
       assert.ok(h.includes(T[lang].filtersTitle));
       assert.ok(h.includes(T[lang].al.replace(/’/g, '&#39;').slice(0, 30)) || h.includes(T[lang].al.slice(0, 30)));
+      assert.match(h, new RegExp(`<button type="button" class="share-open"[^>]*aria-label="${T[lang].share}"`));
+      const share = h.match(/<dialog class="sheet" id="share"[\s\S]*?<\/dialog>/)[0];
+      assert.deepEqual([...share.matchAll(/data-share-(facebook|whatsapp|copy)(?:\s|>)/g)].map((m) => m[1]), ['facebook', 'whatsapp', 'copy']);
+      assert.ok(share.includes(T[lang].copyLink));
       // un solo h1, tutte le sezioni e tutti i piatti
       assert.equal(h.match(/<h1/g).length, 1);
       assert.equal(h.match(/<section class="sec"/g).length, 5);
@@ -124,6 +129,52 @@ test('anteprima: non indicizzata, senza canonical, con fascia; senza fascia se r
   assert.match(h, /ANTEPRIMA · versione 3/);
   assert.match(h, /href="\/anteprima\/abc\?lang=fr"/);
   assert.doesNotMatch(page(renderV2(clone(), { theme: THEMES[0], preview: true, band: false })), /preview-band/);
+});
+
+test('condivisione: URL corrente, copia e ripiego quando gli appunti non sono disponibili', async () => {
+  const element = () => ({
+    hidden: true, textContent: '', listeners: {},
+    addEventListener(type, fn) { this.listeners[type] = fn; },
+    focus() { this.focused = true; }, select() { this.selected = true; },
+  });
+  const open = element(), dialog = element(), facebook = element(), whatsapp = element();
+  const copy = element(), status = element(), input = element();
+  dialog.showModal = () => { dialog.open = true; };
+  const inside = { '[data-share-facebook]': facebook, '[data-share-whatsapp]': whatsapp,
+    '[data-share-copy]': copy, '[data-share-status]': status, '[data-share-link]': input };
+  dialog.querySelector = (s) => inside[s] || null;
+  dialog.querySelectorAll = () => [];
+  const doc = {
+    documentElement: { classList: { add() {}, remove() {} } },
+    querySelector: (s) => ({ '[data-share-open]': open, '#share': dialog })[s] || null,
+    querySelectorAll: (s) => s === 'dialog' ? [dialog] : [],
+    addEventListener() {}, getElementById() { return null; },
+  };
+  const url = 'https://example.test/anteprima/segreta?lang=fr&tema=mdc-101';
+  let copied;
+  const navigator = { clipboard: { writeText: async (v) => { copied = v; } } };
+  const window = { __DSM: { t: T.fr }, matchMedia: null };
+  window.self = window.top = window;
+  runInNewContext(readFileSync(new URL('../assets/v2/menu.js', import.meta.url), 'utf8'), {
+    document: doc, window, navigator, location: { href: `${url}#menu` }, URL,
+    localStorage: { getItem() { return null; }, setItem() {} }, addEventListener() {}, Intl,
+  });
+  assert.equal(open.hidden, false);
+  assert.equal(new URL(facebook.href).searchParams.get('u'), url);
+  assert.equal(new URL(whatsapp.href).searchParams.get('text'), url);
+  open.listeners.click();
+  assert.equal(dialog.open, true);
+  copy.listeners.click();
+  await new Promise(setImmediate);
+  assert.equal(copied, url);
+  assert.equal(status.textContent, T.fr.linkCopied);
+  navigator.clipboard.writeText = async () => { throw new Error('denied'); };
+  copy.listeners.click();
+  await new Promise(setImmediate);
+  assert.equal(status.textContent, T.fr.copyFailed);
+  assert.equal(input.hidden, false);
+  assert.equal(input.value, url);
+  assert.equal(input.selected, true);
 });
 
 test('etichette tradotte se ci sono; segno "new" dell\'editor = Novità', () => {

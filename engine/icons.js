@@ -38,6 +38,7 @@ export const UI_ICONS = {
   search: svg('<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/>'),
   filter: svg('<path d="M4 6h16M7 12h10M10 18h4"/>'),
   close: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
+  share: svg('<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
   check: svg('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
   // cuore «mi piace»: vuoto e pieno (rosso quando il piatto è nella mia scelta)

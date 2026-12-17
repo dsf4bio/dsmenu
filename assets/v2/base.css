@@ -31,6 +31,18 @@ abbr[title]{text-decoration:none}
 .skip:focus{top:var(--s-3)}
 .preview-band{position:sticky;top:0;z-index:60;background:#c2410c;color:#fff;text-align:center;font:600 13px/1.3 var(--f-ui);padding:8px 12px}
 
+/* ---------- condivisione ---------- */
+.mast{position:relative}
+html.js .mast .mast-top{padding-right:52px;flex-wrap:wrap}
+.mast.mast>.share-open{position:absolute;z-index:5;top:var(--s-4);right:var(--gutter);display:grid;place-items:center;width:44px;max-width:none;height:44px;margin:0;border:0;border-radius:var(--r-pill);background:var(--ink);color:var(--bg)}
+.share-open svg{width:22px;height:22px}
+.share-options{display:grid;gap:var(--s-2)}
+.share-options a,.share-options button{display:flex;align-items:center;gap:var(--s-3);min-height:48px;width:100%;padding:var(--s-2) var(--s-3);border:1px solid var(--line);border-radius:var(--r-2);background:var(--bg);color:var(--ink);font:600 1rem/1.4 var(--f-ui);text-align:left;text-decoration:none}
+.share-options svg{width:22px;height:22px}
+.share-status{font:400 .9rem/1.4 var(--f-ui)}
+.share-status:not(:empty){margin-top:var(--s-3)}
+.share-link{width:100%;margin-top:var(--s-2);padding:var(--s-2);font:400 .9rem/1.4 var(--f-ui)}
+
 /* ---------- barra con indice, ricerca ed esigenze ---------- */
 .bar{position:sticky;top:0;z-index:40;display:grid;grid-template-columns:1fr auto;align-items:center;min-height:var(--bar-h)}
 .idx{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
@@ -124,7 +136,7 @@ abbr[title]{text-decoration:none}
 .foot-soc a{display:grid;place-items:center;width:44px;height:44px}.foot-soc svg{width:20px;height:20px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.bar,.picks-bar,.lang-hint,.dish-add,dialog,.skip,.langs{display:none!important}.dish{break-inside:avoid}}
+@media print{.bar,.picks-bar,.lang-hint,.dish-add,dialog,.skip,.langs,.share-open{display:none!important}.dish{break-inside:avoid}}
 
 /* ---------- cuore «mi piace» sui piatti: uguale in tutti i modelli ----------
    (classe ripetuta: vale sopra gli stili dei singoli modelli) */
