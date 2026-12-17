@@ -53,6 +53,10 @@ for (const theme of THEMES) {
       const share = h.match(/<dialog class="sheet" id="share"[\s\S]*?<\/dialog>/)[0];
       assert.deepEqual([...share.matchAll(/data-share-(facebook|whatsapp|copy)(?:\s|>)/g)].map((m) => m[1]), ['facebook', 'whatsapp', 'copy']);
       assert.ok(share.includes(T[lang].copyLink));
+      const picks = h.match(/<dialog class="sheet" id="picks"[\s\S]*?<\/dialog>/)[0];
+      assert.doesNotMatch(picks, /data-picks-total|Totale indicativo|Estimated total/);
+      assert.doesNotMatch(h, /data-picks-sum|data-p="/);
+      assert.match(h, /class="dish-p"/);
       // un solo h1, tutte le sezioni e tutti i piatti
       assert.equal(h.match(/<h1/g).length, 1);
       assert.equal(h.match(/<section class="sec"/g).length, 5);

@@ -136,7 +136,7 @@ function dish(it, i, sid, ctx) {
     ? `<ul class="al" aria-label="${t.allergens}: ${esc(alNames.join(', '))}">${al.map((a) => `<li title="${ALLERGEN_NAMES[lang][a]}">${ctx.theme.allergens === 'text' ? '' : ALLERGEN_ICONS[a]}<span class="al-t">${ALLERGEN_NAMES[lang][a]}</span></li>`).join('')}</ul>` : '';
   // piatto solo testo: nome, descrizione, prezzo, allergeni (e le piccole etichette di testo)
   const q = fold([name.text, desc.text, it.name, it.description, ...labels, ...alNames].join(' '));
-  const html = `<li class="dish${so ? ' is-so' : ''}" id="${id}" data-al="${al.join(' ')}"${it.diet === 'vegan' ? ' data-diet="vegan"' : veg ? ' data-diet="veg"' : ''}${it.spicy ? ' data-hot' : ''} data-p="${p}" data-q="${esc(q)}">
+  const html = `<li class="dish${so ? ' is-so' : ''}" id="${id}" data-al="${al.join(' ')}"${it.diet === 'vegan' ? ' data-diet="vegan"' : veg ? ' data-diet="veg"' : ''}${it.spicy ? ' data-hot' : ''} data-q="${esc(q)}">
   <article class="dish-in" aria-labelledby="${id}-n">${ic ? `
     <span class="dish-ic" aria-hidden="true">${ic}</span>` : ''}
     <div class="dish-head">
@@ -269,12 +269,11 @@ function otherDialogs(ctx) {
     <header class="sheet-h"><h2 id="picks-t">${t.myList}</h2><button type="button" class="sheet-x" data-close aria-label="${t.close}">${UI_ICONS.close}</button></header>
     <p class="picks-empty" data-picks-empty>${t.myListEmpty}</p>
     <ul class="picks" data-picks-list role="list"></ul>
-    <p class="picks-total" data-picks-total hidden><span>${t.total}</span><strong></strong></p>
     <p class="sheet-hint">${t.showWaiter}</p>
     <footer class="sheet-f"><button type="button" class="btn-ghost" data-picks-clear>${t.clear}</button><button type="button" class="btn" data-close>${t.close}</button></footer>
   </div>
 </dialog>
-<button type="button" class="picks-bar" data-picks-open hidden aria-haspopup="dialog">${UI_ICONS.list}<span>${t.myList}</span><span class="picks-bar-n" data-picks-n></span><span class="picks-bar-t" data-picks-sum></span></button>
+<button type="button" class="picks-bar" data-picks-open hidden aria-haspopup="dialog">${UI_ICONS.list}<span>${t.myList}</span><span class="picks-bar-n" data-picks-n></span></button>
 <aside class="lang-hint" data-lang-hint aria-label="${t.language}" hidden></aside>`;
 }
 
