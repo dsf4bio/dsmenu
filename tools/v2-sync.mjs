@@ -56,12 +56,12 @@ function demoData(code) {
 
 // ---------------------------------------------------------------- pagine dimostrative
 const SITE = {
-  it: { title: 'Modello di menu digitale (esempio)', band: 'MODELLO DIMOSTRATIVO · piatti, prezzi e dati sono di fantasia', locale: 'it_IT', cta: 'Provalo dal telefono, 30 giorni gratis.' },
-  en: { title: 'Digital menu template (example)', band: 'DEMO TEMPLATE · dishes, prices and details are fictional', locale: 'en_GB', cta: 'Try it on your phone, 30 days free.' },
-  es: { title: 'Plantilla de menú digital (ejemplo)', band: 'PLANTILLA DE DEMOSTRACIÓN · platos, precios y datos son ficticios', locale: 'es_ES', cta: 'Pruébala en el móvil, 30 días gratis.' },
-  pt: { title: 'Modelo de menu digital (exemplo)', band: 'MODELO DE DEMONSTRAÇÃO · pratos, preços e dados são fictícios', locale: 'pt_PT', cta: 'Experimente no telemóvel, 30 dias grátis.' },
-  de: { title: 'Vorlage für digitale Speisekarte (Beispiel)', band: 'DEMO-VORLAGE · Gerichte, Preise und Daten sind frei erfunden', locale: 'de_DE', cta: 'Probier sie am Handy aus, 30 Tage gratis.' },
-  fr: { title: 'Modèle de menu digital (exemple)', band: 'MODÈLE DE DÉMONSTRATION · plats, prix et informations sont fictifs', locale: 'fr_FR', cta: 'Essayez-le sur votre téléphone, 30 jours gratuits.' },
+  it: { title: 'Modello di menu digitale (esempio)', band: 'MODELLO DIMOSTRATIVO · piatti, prezzi e dati sono di fantasia', locale: 'it_IT', cta: 'Provalo dal telefono, 32 giorni gratis.' },
+  en: { title: 'Digital menu template (example)', band: 'DEMO TEMPLATE · dishes, prices and details are fictional', locale: 'en_GB', cta: 'Try it on your phone, 32 days free.' },
+  es: { title: 'Plantilla de menú digital (ejemplo)', band: 'PLANTILLA DE DEMOSTRACIÓN · platos, precios y datos son ficticios', locale: 'es_ES', cta: 'Pruébala en el móvil, 32 días gratis.' },
+  pt: { title: 'Modelo de menu digital (exemplo)', band: 'MODELO DE DEMONSTRAÇÃO · pratos, preços e dados são fictícios', locale: 'pt_PT', cta: 'Experimente no telemóvel, 32 dias grátis.' },
+  de: { title: 'Vorlage für digitale Speisekarte (Beispiel)', band: 'DEMO-VORLAGE · Gerichte, Preise und Daten sind frei erfunden', locale: 'de_DE', cta: 'Probier sie am Handy aus, 32 Tage gratis.' },
+  fr: { title: 'Modèle de menu digital (exemple)', band: 'MODÈLE DE DÉMONSTRATION · plats, prix et informations sont fictifs', locale: 'fr_FR', cta: 'Essayez-le sur votre téléphone, 32 jours gratuits.' },
 };
 const MENU_LANG = { it: 'it', fr: 'fr', en: 'en', es: 'es', de: 'en', pt: 'en' };
 const SHARE_TEXT = {

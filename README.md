@@ -10,7 +10,7 @@ si gestiscono dal gestionale (Supabase, migrazione 026): qui ci sono solo il mot
   una modifica pubblicata è online entro un minuto.
 - `/anteprima/<token>` – anteprima di una bozza (link segreto, mai in cache, non indicizzata).
 - `/prova/<codice>` – anteprima preparata da **Lia** per un ristorante che non è ancora cliente (link segreto di 32 caratteri,
-  mai in cache, non indicizzata, scade dopo 30 giorni). In alto la fascia "Attiva gratis 30 giorni" (`assets/lia-prova.js`):
+  mai in cache, non indicizzata, scade dopo 30 giorni). In alto la fascia "Attiva gratis 32 giorni" (`assets/lia-prova.js`):
   il ristoratore scrive il suo nome (e il cellulare se vuole) e il gestionale crea il cliente con QUEL menu già online
   (funzioni `lia_preview_public` e `lia_activate`, migrazione 094 del gestionale). Dopo l'attivazione il link porta al menu vero.
 - `/anteprima/<token>?tema=mdc-XXX&colore=rrggbb` – la stessa anteprima con un altro modello e un altro colore
