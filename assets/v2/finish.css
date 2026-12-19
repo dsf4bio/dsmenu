@@ -7,6 +7,9 @@
 /* selettore delle lingue: sigle più leggibili (nei modelli erano 11-12 px) */
 .langs{font-size:.86rem}
 .langs>svg{width:16px;height:16px}
+/* testo accanto al logo (es. «MENU»): centrato sull'altezza vera delle lettere, non sulla riga di testo
+   (che tiene spazio anche sotto per le gambe di g, p, q), così sta esattamente a metà del logo */
+.mast-kicker:has(.mast-logo)>:not(.mast-logo){text-box:trim-both cap alphabetic}
 /* selettore delle lingue a scomparsa (menu.js aggiunge .langs-dd): chiuso mostra solo la lingua in uso
    con una freccina; toccandolo si aprono le altre. Senza JavaScript restano tutte visibili. */
 .langs-dd{cursor:pointer}
