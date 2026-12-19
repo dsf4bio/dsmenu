@@ -5,3 +5,7 @@
 /* selettore delle lingue: sigle più leggibili (nei modelli erano 11-12 px) */
 .langs{font-size:.86rem}
 .langs>svg{width:16px;height:16px}
+/* pulsanti più slim in tutti i modelli */
+.btn,.btn-ghost{min-height:40px;padding:0 var(--s-4)}
+.act{min-height:36px}
+.picks-bar{min-height:44px}
