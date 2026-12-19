@@ -7,6 +7,14 @@
 /* selettore delle lingue: sigle più leggibili (nei modelli erano 11-12 px) */
 .langs{font-size:.86rem}
 .langs>svg{width:16px;height:16px}
+/* selettore delle lingue a scomparsa (menu.js aggiunge .langs-dd): chiuso mostra solo la lingua in uso
+   con una freccina; toccandolo si aprono le altre. Senza JavaScript restano tutte visibili. */
+.langs-dd{cursor:pointer}
+.langs-dd:not(.open) li:not(.is-cur){display:none}
+.langs-dd::after{content:"";flex:none;align-self:center;display:inline-block;width:5px;height:5px;margin:0 4px 3px 8px;
+  border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.75}
+.langs-dd.open::after{transform:rotate(-135deg);margin-bottom:-3px}
+@media (prefers-reduced-motion:reduce){.langs-dd::after{transition:none}}
 /* pulsanti più slim in tutti i modelli */
 .btn,.btn-ghost{min-height:40px;padding:0 var(--s-4)}
 .act{min-height:36px}
