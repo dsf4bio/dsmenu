@@ -1,7 +1,9 @@
 /* Rifiniture comuni a tutti i modelli: vanno DOPO il CSS del modello (stessa specificità, vince l'ultima). */
-/* pulsante di condivisione: più piccolo e leggero, l'icona a tratto sottile */
-.mast.mast>.share-open{width:38px;height:38px}
-.share-open svg{width:19px;height:19px}
+/* pulsante di condivisione: solo l'icona, senza sfondo, nel colore del testo del modello
+   (un alone leggero del colore di fondo la tiene leggibile anche sopra le decorazioni) */
+.mast.mast>.share-open{width:34px;height:34px;background:transparent!important;border:0!important;box-shadow:none!important;
+  color:var(--ink)!important;filter:drop-shadow(0 0 2px var(--bg)) drop-shadow(0 0 1px var(--bg))}
+.share-open svg{width:20px;height:20px}
 /* selettore delle lingue: sigle più leggibili (nei modelli erano 11-12 px) */
 .langs{font-size:.86rem}
 .langs>svg{width:16px;height:16px}
@@ -15,3 +17,10 @@
 img.mast-logo{width:auto!important;aspect-ratio:1/1!important;max-width:none!important;max-height:none!important;flex:none;box-sizing:border-box!important;
   border-radius:50%!important;object-fit:cover!important;object-position:center!important;padding:0!important;scale:1.05;
   background:#fff!important;border:1px solid rgba(0,0,0,.14)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;mix-blend-mode:normal!important;filter:none!important}
+/* modelli con il logo al centro: la riga in alto lascia lo stesso spazio a sinistra e a destra
+   (prima solo a destra, per il pulsante di condivisione, e il logo finiva 26 px a sinistra del centro)
+   e il logo è il 10% più grande */
+[data-theme="mdc-103"] .mast-top,[data-theme="mdc-107"] .mast-top,[data-theme="mdc-114"] .mast-top{padding-inline:46px!important}
+[data-theme="mdc-103"] img.mast-logo{height:62px!important}
+[data-theme="mdc-107"] img.mast-logo{height:92px!important}
+[data-theme="mdc-114"] img.mast-logo{height:106px!important}
