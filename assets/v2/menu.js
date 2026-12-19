@@ -18,6 +18,25 @@
   var fold = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); };
   d.documentElement.classList.add('js');
 
+  /* ---------- lingue a scomparsa: chiuso si vede solo la lingua in uso, toccandola si aprono le altre ---------- */
+  (function () {
+    var nav = $('.langs');
+    var cur = nav && $('a[aria-current]', nav);
+    if (!nav || !cur || $$('li', nav).length < 2) return;
+    cur.parentNode.classList.add('is-cur');
+    nav.classList.add('langs-dd');
+    cur.setAttribute('aria-expanded', 'false');
+    function set(open) { nav.classList.toggle('open', open); cur.setAttribute('aria-expanded', String(open)); }
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a') : null;
+      if (a && a !== cur) return;                 // un'altra lingua: si cambia pagina
+      e.preventDefault();                         // lingua in uso o mappamondo: apre o chiude
+      set(!nav.classList.contains('open'));
+    });
+    d.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); cur.focus(); } });
+  })();
+
   /* ---------- dialoghi (con ripiego per i browser vecchi) ---------- */
   function openDlg(dl) {
     if (!dl) return;
