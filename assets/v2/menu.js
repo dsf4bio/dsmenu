@@ -18,18 +18,6 @@
   var fold = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); };
   d.documentElement.classList.add('js');
 
-  /* ---------- logo tondo: spazio interno in base alla forma, così il logo intero sta nel cerchio ---------- */
-  $$('img.mast-logo').forEach(function (img) {
-    function fit() {
-      var w = img.naturalWidth, h = img.naturalHeight, s = img.getBoundingClientRect().height;
-      if (!w || !h || !s) return;
-      var r = Math.min(w, h) / Math.max(w, h);           // 1 = quadrato, piccolo = molto allungato
-      var inner = s / Math.sqrt(1 + r * r);             // lato lungo che entra nel cerchio senza tagli
-      img.style.setProperty('--logo-pad', Math.max(2, Math.ceil((s - inner) / 2) + 1) + 'px');
-    }
-    if (img.complete) fit(); else img.addEventListener('load', fit);
-  });
-
   /* ---------- dialoghi (con ripiego per i browser vecchi) ---------- */
   function openDlg(dl) {
     if (!dl) return;

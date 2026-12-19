@@ -10,8 +10,8 @@
 .act{min-height:36px}
 .picks-bar{min-height:44px}
 /* logo del locale: sempre tondo, con un contorno leggero, in ogni modello.
-   Il logo resta intero (contain) dentro il cerchio; menu.js calcola lo spazio interno giusto
-   per la forma del logo (quadrato, rettangolare o tondo) così non viene tagliato. */
+   L'immagine riempie tutto il cerchio (cover: un logo rettangolare viene ritagliato ai lati)
+   e il cerchio è il 5% più grande della misura del modello. */
 img.mast-logo{width:auto!important;aspect-ratio:1/1!important;max-width:none!important;max-height:none!important;flex:none;box-sizing:border-box!important;
-  border-radius:50%!important;object-fit:contain!important;object-position:center!important;padding:var(--logo-pad,6px)!important;
+  border-radius:50%!important;object-fit:cover!important;object-position:center!important;padding:0!important;scale:1.05;
   background:#fff!important;border:1px solid rgba(0,0,0,.14)!important;box-shadow:0 1px 3px rgba(0,0,0,.12)!important;mix-blend-mode:normal!important;filter:none!important}
