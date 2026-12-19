@@ -24,7 +24,7 @@
   // ---- fascia in alto ----
   var bar = el('div', { id: 'lia-bar', role: 'region', 'aria-label': T.region });
   if (D.test) bar.appendChild(el('div', { class: 'lia-test' }, T.test));
-  var go = el('button', { type: 'button', class: 'lia-cta' }, T.cta + ' →');
+  var go = el('button', { type: 'button', class: 'lia-cta' }, T.cta);
   add(bar, add(el('div', { class: 'lia-in' }),
     el('span', { class: 'lia-mark', 'aria-hidden': 'true' }, 'DS'),
     add(el('div', { class: 'lia-txt' }),
@@ -123,7 +123,7 @@
         get.hidden = true; sum.hidden = true; form.hidden = true; top.hidden = true;
         done.hidden = false;
         openBtn.href = url;
-        go.textContent = T.open + ' →';
+        go.textContent = T.open;
         go.onclick = function () { location.href = url; };
         return;
       }
