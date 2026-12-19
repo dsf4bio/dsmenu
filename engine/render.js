@@ -43,7 +43,7 @@ const FLAGS = ['esaurito', 'novita', 'offerta', 'consigliato', 'stagione'];
 const cssCache = new Map();
 function css(name) {
   if (!cssCache.has(name)) {
-    const src = `${asset('base.css')}\n${asset(`themes/${V2_THEMES[name].css}`)}`;
+    const src = `${asset('base.css')}\n${asset(`themes/${V2_THEMES[name].css}`)}\n${asset('finish.css')}`;
     cssCache.set(name, src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').replace(/\n+/g, '\n').trim());
   }
   return cssCache.get(name);

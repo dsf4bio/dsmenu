@@ -1,0 +1,7 @@
+/* Rifiniture comuni a tutti i modelli: vanno DOPO il CSS del modello (stessa specificità, vince l'ultima). */
+/* pulsante di condivisione: più piccolo e leggero, l'icona a tratto sottile */
+.mast.mast>.share-open{width:38px;height:38px}
+.share-open svg{width:19px;height:19px}
+/* selettore delle lingue: sigle più leggibili (nei modelli erano 11-12 px) */
+.langs{font-size:.86rem}
+.langs>svg{width:16px;height:16px}
