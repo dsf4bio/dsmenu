@@ -373,6 +373,8 @@ export function renderV2(r, { theme: themeName, lang: wanted, preview = false, b
 <meta name="twitter:card" content="summary">
 ${preview ? '' : `<link rel="canonical" href="${esc(pageUrl)}">\n`}${alternates}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 ${theme.fonts.map((f) => `<link rel="preload" href="${f}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <style>
 ${css(themeName)}
